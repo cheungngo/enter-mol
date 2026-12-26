@@ -1,0 +1,74 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: infra/docker/Dockerfile.api
+    ports:
+      - "8000:8000"
+    environment:
+      - ENTERMOL_ENV=development
+      - ENTERMOL_REGISTRY_DIR=/app/registry
+      - DATABASE_URL=postgresql+psycopg://entermol:entermol@postgres:5432/entermol
+      - REDIS_URL=redis://redis:6379/0
+      - S3_ENDPOINT_URL=http://minio:9000
+    volumes:
+      - ./registry:/app/registry:ro
+    depends_on:
+      - postgres
+      - redis
+      - minio
+
+  worker:
+    build:
+      context: .
+      dockerfile: infra/docker/Dockerfile.api
+    command: ["python3", "-m", "entermol.worker.scheduler.observatory", "--once"]
+    environment:
+      - ENTERMOL_REGISTRY_DIR=/app/registry
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - api
+      - redis
+
+  web:
+    build:
+      context: .
+      dockerfile: infra/docker/Dockerfile.web
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+    depends_on:
+      - api
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      - POSTGRES_USER=entermol
+      - POSTGRES_PASSWORD=entermol
+      - POSTGRES_DB=entermol
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      - MINIO_ROOT_USER=entermol
+      - MINIO_ROOT_PASSWORD=entermolsecret
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - miniodata:/data
+
+volumes:
+  pgdata:
+  miniodata:

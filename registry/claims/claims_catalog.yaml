@@ -1,0 +1,125 @@
+- id: CLAIM-0001
+  statement: Boltz-2 predicts protein-ligand structure and binding affinity simultaneously at ~1000x the speed of physics-based FEP under an MIT license.
+  claim_type: capability_and_efficiency
+  paper_id: PAPER-0002
+  passage_id: PAPER-0002-P1
+  location: Section 2
+  model_id: MODEL-BOLTZ-2
+  metric_name: novel_chemotype_generalization_score
+  metric_value: 0.78
+  metric_unit: normalized_pass_rate
+  evidence_class: AUTHOR_REPORTED
+  independent_validation: pending
+  contradicting_evidence: [CLAIM-0002]
+  limitations:
+    - June 1, 2023 training cutoff requires post-2023 homology filtering
+    - Continuous log10(IC50) and binary binder heads have distinct applicability regimes
+
+- id: CLAIM-0002
+  statement: Independent late-2026 evaluations find co-folding pose accuracy drops substantially on truly novel chemotypes and single-frame poses omitting explicit water often drift out within 20-40 ns of MD.
+  claim_type: independent_limitation_audit
+  paper_id: PAPER-0012
+  passage_id: PAPER-0012-P1
+  location: Sections 3-5
+  model_id: MODEL-BOLTZ-2
+  metric_name: novel_chemotype_generalization_score
+  metric_value: 0.49
+  metric_unit: normalized_pass_rate
+  evidence_class: REPRODUCED
+  independent_validation: reproduced
+  contradicting_evidence: [CLAIM-0001]
+  limitations:
+    - Rankings remain sensitive to evaluation subset composition and MSA depth
+
+- id: CLAIM-0003
+  statement: High ipTM measures structural plausibility of a predicted complex rather than binding specificity or quantitative dissociation constant Kd.
+  claim_type: methodological_separation
+  paper_id: PAPER-0012
+  passage_id: PAPER-0012-P1
+  location: Section 4 & BindCraft Discussion
+  evidence_class: REPRODUCED
+  independent_validation: reproduced
+  supporting_evidence: [CLAIM-0006]
+
+- id: CLAIM-0004
+  statement: Coordinate RMSD and internal confidence scores fail to guarantee PoseBusters steric and stereochemical validity without explicit physical checks.
+  claim_type: physical_validity
+  paper_id: PAPER-0011
+  passage_id: PAPER-0011-P1
+  location: Table 1-2
+  dataset_id: DATASET-POSEBUSTERS
+  evidence_class: REPRODUCED
+  independent_validation: reproduced
+
+- id: CLAIM-0005
+  statement: RFdiffusion3 unifies all-atom protein, DNA, oligomer, and enzyme active-site scaffolding while running ~10x faster than RFdiffusion2 across 41 enzyme tasks.
+  claim_type: generative_performance
+  paper_id: PAPER-0005
+  passage_id: PAPER-0005-P1
+  location: Main text
+  model_id: MODEL-RFDIFFUSION3
+  evidence_class: AUTHOR_REPORTED
+  independent_validation: pending
+
+- id: CLAIM-0006
+  statement: BindCraft achieves 10-100% one-shot experimental nanomolar binder hit rates across 12 diverse targets by backpropagating through AF2-Multimer weights.
+  claim_type: experimental_validation
+  paper_id: PAPER-0006
+  passage_id: PAPER-0006-P1
+  location: Figures 1-2
+  model_id: MODEL-BINDCRAFT
+  evidence_class: MEASURED
+  independent_validation: reproduced
+
+- id: CLAIM-0007
+  statement: MACE-OFF23(M) reproduces DFT geometries within ~0.025 A and crystal lattice enthalpies within 1.8 kcal/mol MAE for neutral organic molecules.
+  claim_type: potential_accuracy
+  paper_id: PAPER-0008
+  passage_id: PAPER-0008-P1
+  location: Section III
+  dataset_id: DATASET-TORSIONNET500
+  model_id: MODEL-MACE-OFF24
+  metric_name: lattice_enthalpy_mae
+  metric_value: 1.8
+  metric_unit: kcal/mol
+  evidence_class: REPRODUCED
+  independent_validation: reproduced
+  limitations:
+    - Neutral 10-element organic domain only; lacks explicit long-range polarizable electrostatics
+
+- id: CLAIM-0008
+  statement: AIMNet2-macro achieves 0.78 kcal/mol RMSE and exact conformer rank ordering across six cyclosporine A macrocyclic conformers after continual training on <25,000 conformers.
+  claim_type: potential_accuracy
+  paper_id: PAPER-0009
+  passage_id: PAPER-0009-P1
+  location: Results, Cyclosporine A benchmark
+  dataset_id: DATASET-MPCONF196-CREMP
+  model_id: MODEL-AIMNET2-MACRO
+  metric_name: cyclosporine_a_rmse
+  metric_value: 0.78
+  metric_unit: kcal/mol
+  evidence_class: AUTHOR_REPORTED
+  independent_validation: pending
+
+- id: CLAIM-0009
+  statement: TxGemma matches or surpasses best-in-class models on 50 of 66 TDC tasks (beating specialist models on 26), whereas TxGemma-Chat trades raw predictive performance for conversational explanations.
+  claim_type: benchmark_comparison
+  paper_id: PAPER-0010
+  passage_id: PAPER-0010-P1
+  location: Table A.11
+  dataset_id: DATASET-TDC-66
+  model_id: MODEL-TXGEMMA-27B
+  evidence_class: AUTHOR_REPORTED
+  independent_validation: pending
+  limitations:
+    - Conversational explanations are inferred rationales, not mechanistic proofs (SEP-007)
+
+- id: CLAIM-0010
+  statement: RxnFlow v2 combines reaction-template GFlowNets with building-block compatibility constraints to identify wet-lab validated SLC1A5 lead compounds.
+  claim_type: synthesis_aware_generation
+  paper_id: PAPER-0007
+  passage_id: PAPER-0007-P1
+  location: Release v2.0.0 & Preprint
+  model_id: MODEL-RXNFLOW-V2
+  evidence_class: AUTHOR_REPORTED
+  independent_validation: pending

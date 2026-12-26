@@ -1,0 +1,30 @@
+- edge_id: EDGE-001
+  source_id: PAPER-0001
+  target_id: PAPER-0003
+  kind: SOURCE_DEPENDENCY
+  rationale: OpenFold3 reimplements AlphaFold 3 architectural concepts under Apache-2.0 without inheriting AF3 weights as a premise.
+
+- edge_id: EDGE-002
+  source_id: PAPER-0011
+  target_id: PAPER-0012
+  kind: DECLARED_PREREQUISITE
+  rationale: Late-2026 co-folding audits adopt PoseBusters physical plausibility checks as a declared evaluation prerequisite.
+  verified_passage_id: PAPER-0011-P1
+
+- edge_id: EDGE-003
+  source_id: MODEL-BOLTZ-2
+  target_id: PAPER-0012
+  kind: SEPARATION
+  rationale: SEP-002/003/006 separation boundary between single-frame co-folded ipTM/affinity estimates and explicit-water MD / wet-lab Kd.
+
+- edge_id: EDGE-004
+  source_id: CLAIM-0001
+  target_id: CLAIM-0002
+  kind: CONTRADICTION
+  rationale: Divergence between author-reported co-folding benchmark pass rates and post-cutoff novel-chemotype generalization.
+
+- edge_id: EDGE-005
+  source_id: HYP-0001
+  target_id: PAPER-0012
+  kind: EMERGENCE_PROPOSAL
+  rationale: Proposed observational-fibre bridge linking static co-folding clash rates with 40 ns MD water-displacement drift (purple proposal, bar_increment = 0).

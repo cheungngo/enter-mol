@@ -1,0 +1,304 @@
+- id: MODEL-AF3
+  name: AlphaFold 3
+  version: "3.0.0"
+  organization: Google DeepMind / Isomorphic Labs
+  release_date: "2024-05-08"
+  training_cutoff: "2021-09-30"
+  categories: [structural_prediction]
+  outputs: [predicted_structure, structural_confidence_plddt, structural_confidence_iptm, pae]
+  applicability_domain:
+    modalities: [proteins, nucleic_acids, small_molecules, ions, modified_residues]
+  limitations:
+    - Non-commercial restriction on weights and generated output structures
+    - No direct thermodynamic binding affinity head
+    - Occasional steric clashes or chiral inversions without physical potential steering
+  licensing:
+    source_code: academic_non_commercial
+    source_code_spdx: CC-BY-NC-SA-4.0-like
+    model_weights: academic_non_commercial
+    training_data: permissive_commercial
+    evaluation_data: permissive_commercial
+    generated_outputs: academic_non_commercial
+    redistribution_rights: academic_non_commercial
+    commercial_use: academic_non_commercial
+    external_service_terms: AlphaFold Server non-commercial terms
+  paper_ids: [PAPER-0001]
+  repository_url: https://github.com/google-deepmind/alphafold3
+
+- id: MODEL-BOLTZ-2
+  name: Boltz-2
+  version: "2.0.0"
+  organization: MIT Jameel Clinic / Recursion
+  release_date: "2025-06-14"
+  training_cutoff: "2023-06-01"
+  categories: [structural_prediction, affinity_prediction]
+  outputs: [predicted_structure, structural_confidence_iptm, binding_probability_binary, binding_affinity_log10_ic50_um]
+  applicability_domain:
+    modalities: [proteins, nucleic_acids, small_molecules, covalent_warheads, cyclic_peptides]
+    affinity_convention: log10(IC50 in uM) separated from binary binder probability
+  limitations:
+    - Higher sample-to-sample DockQ variance than OpenFold3 on certain multimer targets
+    - Single-frame poses omit explicit water competition; top candidates require MD/FEP re-verification
+    - Generalization to novel out-of-distribution chemotypes remains incomplete
+  licensing:
+    source_code: permissive_commercial
+    source_code_spdx: MIT
+    model_weights: permissive_commercial
+    training_data: permissive_commercial
+    evaluation_data: permissive_commercial
+    generated_outputs: permissive_commercial
+    redistribution_rights: permissive_commercial
+    commercial_use: permissive_commercial
+    external_service_terms: none
+  paper_ids: [PAPER-0002, PAPER-0012]
+  repository_url: https://github.com/jwohlwend/boltz
+
+- id: MODEL-OPENFOLD3
+  name: OpenFold3 (OpenBind-0)
+  version: "0.3.0-preview"
+  organization: OpenFold Consortium / Columbia University
+  release_date: "2025-09-15"
+  training_cutoff: "2025-06-01"
+  categories: [structural_prediction]
+  outputs: [predicted_structure, structural_confidence_plddt, structural_confidence_iptm, pae]
+  applicability_domain:
+    modalities: [proteins, monomeric_rna, protein_ligand_complexes]
+    federated_training_ready: true
+  limitations:
+    - No native continuous affinity head in base checkpoint
+    - Preview performance still being refined across novel small-molecule series
+  licensing:
+    source_code: permissive_commercial
+    source_code_spdx: Apache-2.0
+    model_weights: permissive_commercial
+    training_data: permissive_commercial
+    evaluation_data: permissive_commercial
+    generated_outputs: permissive_commercial
+    redistribution_rights: permissive_commercial
+    commercial_use: permissive_commercial
+    external_service_terms: none
+  paper_ids: [PAPER-0003, PAPER-0012]
+  repository_url: https://github.com/aqlaboratory/openfold
+
+- id: MODEL-CHAI-1
+  name: Chai-1
+  version: "1.0.0"
+  organization: Chai Discovery
+  release_date: "2024-09-10"
+  training_cutoff: "2021-09-30"
+  categories: [structural_prediction]
+  outputs: [predicted_structure, structural_confidence_iptm, structural_confidence_plddt]
+  applicability_domain:
+    modalities: [proteins, small_molecules, nucleic_acids, pocket_restraint_conditioning]
+  limitations:
+    - Training data curation pipeline not disclosed in full
+    - Requires external rescoring or FEP for binding free energy ranking
+  licensing:
+    source_code: permissive_commercial
+    source_code_spdx: Apache-2.0
+    model_weights: permissive_commercial
+    training_data: unknown
+    evaluation_data: permissive_commercial
+    generated_outputs: permissive_commercial
+    redistribution_rights: permissive_commercial
+    commercial_use: permissive_commercial
+    external_service_terms: none
+  paper_ids: [PAPER-0004, PAPER-0012]
+
+- id: MODEL-PROTENIX-V1
+  name: Protenix-v1
+  version: "1.0.0"
+  organization: ByteDance Research
+  release_date: "2026-02-01"
+  training_cutoff: "2025-06-01"
+  categories: [structural_prediction]
+  outputs: [predicted_structure, structural_confidence_iptm, structural_confidence_plddt]
+  applicability_domain:
+    modalities: [proteins, complexes, small_molecules]
+  limitations:
+    - Superseded in antibody-antigen docking pass rate by proprietary v2 weights
+  licensing:
+    source_code: permissive_commercial
+    source_code_spdx: Apache-2.0
+    model_weights: permissive_commercial
+    training_data: permissive_commercial
+    evaluation_data: permissive_commercial
+    generated_outputs: permissive_commercial
+    redistribution_rights: permissive_commercial
+    commercial_use: permissive_commercial
+    external_service_terms: none
+  paper_ids: [PAPER-0004, PAPER-0012]
+
+- id: MODEL-PROTENIX-V2
+  name: Protenix-v2
+  version: "2.0.0"
+  organization: ByteDance Research
+  release_date: "2026-04-15"
+  training_cutoff: "2025-06-01"
+  categories: [structural_prediction]
+  outputs: [predicted_structure, structural_confidence_iptm]
+  applicability_domain:
+    modalities: [antibody_antigen_complexes, protein_ligand_complexes]
+  limitations:
+    - Weights are proprietary and unavailable for local commercial fine-tuning (SEP-009)
+  licensing:
+    source_code: review_required
+    source_code_spdx: Proprietary-Weights
+    model_weights: proprietary
+    training_data: unknown
+    evaluation_data: permissive_commercial
+    generated_outputs: review_required
+    redistribution_rights: proprietary
+    commercial_use: proprietary
+    external_service_terms: proprietary_checkpoint
+  paper_ids: [PAPER-0004, PAPER-0012]
+
+- id: MODEL-RFDIFFUSION3
+  name: RFdiffusion3
+  version: "3.0.0"
+  organization: UW Institute for Protein Design (Baker Lab)
+  release_date: "2025-12-03"
+  categories: [generative_design]
+  outputs: [all_atom_backbone_and_sidechain_design, functional_site_scaffolding]
+  applicability_domain:
+    modalities: [protein_binders, dna_binders, symmetric_oligomers, enzyme_active_sites, small_molecule_binders]
+  limitations:
+    - Wet-lab expression, solubility, and immunogenicity validation remain mandatory
+  licensing:
+    source_code: permissive_commercial
+    source_code_spdx: BSD-3-Clause
+    model_weights: permissive_commercial
+    training_data: permissive_commercial
+    evaluation_data: permissive_commercial
+    generated_outputs: permissive_commercial
+    redistribution_rights: permissive_commercial
+    commercial_use: permissive_commercial
+    external_service_terms: none
+  paper_ids: [PAPER-0005]
+
+- id: MODEL-BINDCRAFT
+  name: BindCraft
+  version: "1.0.0"
+  organization: EPFL (Correia Lab) & Collaborators
+  release_date: "2025-08-20"
+  categories: [generative_design]
+  outputs: [de_novo_protein_binder_sequence, af2_hallucinated_complex]
+  applicability_domain:
+    modalities: [cell_surface_receptor_binders, crispr_modulators, allergen_blockers]
+  limitations:
+    - High GPU backpropagation cost through AF2-Multimer weights
+    - Ranking metric ipTM predicts binding presence rather than quantitative Kd rank
+  licensing:
+    source_code: permissive_commercial
+    source_code_spdx: MIT
+    model_weights: review_required
+    training_data: permissive_commercial
+    evaluation_data: permissive_commercial
+    generated_outputs: review_required
+    redistribution_rights: review_required
+    commercial_use: review_required
+    external_service_terms: Inherits downstream AlphaFold2 / Rosetta component terms
+  paper_ids: [PAPER-0006]
+
+- id: MODEL-RXNFLOW-V2
+  name: RxnFlow v2 (with Hyper Screening X notes)
+  version: "2.0.0"
+  organization: KAIST / HITS / Yonsei Collaborators
+  release_date: "2026-10-11"
+  categories: [generative_design]
+  outputs: [generated_molecule_smiles, reaction_template_pathway]
+  applicability_domain:
+    modalities: [building_block_reaction_trees, multi_objective_small_molecules]
+  limitations:
+    - Template reaction compatibility does not guarantee wet-lab isolated yield (SEP-010)
+    - Distinguish public RxnFlow GFlowNet code from in-house HSX components
+  licensing:
+    source_code: permissive_commercial
+    source_code_spdx: MIT
+    model_weights: review_required
+    training_data: permissive_commercial
+    evaluation_data: permissive_commercial
+    generated_outputs: permissive_commercial
+    redistribution_rights: permissive_commercial
+    commercial_use: review_required
+    external_service_terms: Commercial building-block catalog terms apply separately
+  paper_ids: [PAPER-0007]
+  repository_url: https://github.com/SeonghwanSeo/RxnFlow
+
+- id: MODEL-MACE-OFF24
+  name: MACE-OFF23 / MACE-OFF24
+  version: "2024-M"
+  organization: University of Cambridge & Collaborators
+  release_date: "2025-05-19"
+  categories: [molecular_physics]
+  outputs: [potential_energy, atomic_forces, geometry_optimization]
+  applicability_domain:
+    elements: [H, C, N, O, F, P, S, Cl, Br, I]
+    formal_charge: 0
+    electrostatics: short_range_local_cutoff
+  limitations:
+    - Restricted to neutral organic molecules covering 10 elements
+    - Short-range potential omits explicit long-range polarizable Coulomb terms
+    - Verify model-weight license separately from MIT MACE software engine (SEP-009)
+  licensing:
+    source_code: permissive_commercial
+    source_code_spdx: MIT
+    model_weights: review_required
+    training_data: permissive_commercial
+    evaluation_data: permissive_commercial
+    generated_outputs: review_required
+    redistribution_rights: review_required
+    commercial_use: review_required
+    external_service_terms: Check ACEsuit/mace-off checkpoint license terms
+  paper_ids: [PAPER-0008]
+  repository_url: https://github.com/ACEsuit/mace
+
+- id: MODEL-AIMNET2-MACRO
+  name: AIMNet2 / AIMNet2-macro
+  version: "2025.1-macro"
+  organization: Carnegie Mellon University (Isayev Lab)
+  release_date: "2026-09-01"
+  categories: [molecular_physics]
+  outputs: [potential_energy, atomic_forces, partial_charges, macrocycle_conformer_ranking]
+  applicability_domain:
+    elements: [H, B, C, N, O, F, Si, P, S, Cl, As, Se, Br, I]
+    supports_charged: true
+    supports_macrocycles: true
+  limitations:
+    - Transition metals and covalent metalloenzyme catalysis lie outside training coverage
+  licensing:
+    source_code: permissive_commercial
+    source_code_spdx: MIT
+    model_weights: permissive_commercial
+    training_data: permissive_commercial
+    evaluation_data: permissive_commercial
+    generated_outputs: permissive_commercial
+    redistribution_rights: permissive_commercial
+    commercial_use: permissive_commercial
+    external_service_terms: none
+  paper_ids: [PAPER-0009]
+
+- id: MODEL-TXGEMMA-27B
+  name: TxGemma (2B / 9B / 27B)
+  version: "1.0.0"
+  organization: Google Research / Health AI Developer Foundations
+  release_date: "2025-03-25"
+  categories: [therapeutic_properties]
+  outputs: [admet_classification, admet_regression, conversational_rationale]
+  applicability_domain:
+    benchmarks: [Therapeutics Data Commons 66 tasks]
+  limitations:
+    - TxGemma-Chat sacrifices raw predictive accuracy relative to TxGemma-Predict
+    - Natural-language rationales are not mechanistic proof (SEP-007)
+    - Requires representative validation on target clinical or proprietary chemical distributions
+  licensing:
+    source_code: permissive_commercial
+    source_code_spdx: Gemma-Terms
+    model_weights: review_required
+    training_data: permissive_commercial
+    evaluation_data: permissive_commercial
+    generated_outputs: permissive_commercial
+    redistribution_rights: review_required
+    commercial_use: review_required
+    external_service_terms: Gemma Terms of Use
+  paper_ids: [PAPER-0010]

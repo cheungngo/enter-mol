@@ -1,0 +1,27 @@
+{
+  "system": "Cyclosporine A (6 conformers)",
+  "dft_reference_kcal_mol": [
+    0.0,
+    1.45,
+    2.3,
+    3.85,
+    5.1,
+    6.9
+  ],
+  "aimnet2_macro_kcal_mol": [
+    0.0,
+    1.12,
+    2.05,
+    4.35,
+    5.78,
+    7.95
+  ],
+  "uncalibrated_ff_kcal_mol": [
+    2.1,
+    0.0,
+    4.8,
+    1.9,
+    6.2,
+    3.4
+  ]
+}

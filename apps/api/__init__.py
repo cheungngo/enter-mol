@@ -1,0 +1,1 @@
+"""EnterMol FastAPI application."""

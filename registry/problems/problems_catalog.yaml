@@ -1,0 +1,96 @@
+- id: PROBLEM-001
+  title: Generalization to unfamiliar chemical scaffolds
+  question: How reliably do current molecular co-folding and affinity models extrapolate beyond training chemotypes and temporal PDB cutoffs?
+  domain: structural_and_chemical_generalization
+  is_solved: false
+  bars:
+    - label: Known-like ligand pose recovery
+      segments: [FILLED, FILLED, FILLED, EMPTY]
+      evidence_refs: [PAPER-0001, PAPER-0002, PAPER-0003]
+    - label: Post-cutoff novel chemotype affinity ranking
+      segments: [FILLED, MUTED, EMPTY, EMPTY]
+      evidence_refs: [PAPER-0012]
+      notes: Preprint single-split benchmarks recorded as MUTED pending multi-lab blinded holdouts.
+  explicit_non_claims:
+    - High pass rates on pre-2023 PDB complexes do not close novel-chemotype generalization.
+  related_hypotheses: [HYP-0002]
+
+- id: PROBLEM-002
+  title: Confidence versus physical validity
+  question: Can co-folding models eliminate high-confidence poses that violate steric, bond-length, chiral, or explicit-water stability constraints?
+  domain: structural_intelligence
+  is_solved: false
+  bars:
+    - label: PoseBusters static clash auditing & potential steering
+      segments: [FILLED, FILLED, MUTED, EMPTY]
+      evidence_refs: [PAPER-0002, PAPER-0011]
+    - label: Explicit-water dynamic pocket retention
+      segments: [FILLED, EMPTY, EMPTY]
+      evidence_refs: [PAPER-0012]
+  explicit_non_claims:
+    - High ipTM is not evidence of steric validity or binding specificity.
+  related_hypotheses: [HYP-0001]
+
+- id: PROBLEM-003
+  title: Transferability of machine-learning potentials
+  question: How does MLIP accuracy change across charged species, long-range polarizable environments, metalloenzymes, and condensed-phase solvation?
+  domain: physical_intelligence
+  is_solved: false
+  bars:
+    - label: Neutral organic & continual macrocycle conformers
+      segments: [FILLED, FILLED, MUTED, EMPTY]
+      evidence_refs: [PAPER-0008, PAPER-0009]
+    - label: Long-range polarizable protein-ligand explicit-solvent FEP
+      segments: [MUTED, EMPTY, EMPTY]
+      evidence_refs: [PAPER-0008]
+  explicit_non_claims:
+    - Gas-phase DFT conformer parity does not establish condensed-phase binding free energy accuracy.
+  related_hypotheses: [HYP-0003]
+
+- id: PROBLEM-004
+  title: Therapeutic language-model reliability
+  question: Do therapeutic LLM predictions calibrate across prospective chemical series, and do generated explanations correspond to true biological mechanisms?
+  domain: therapeutic_intelligence
+  is_solved: false
+  bars:
+    - label: Multi-task TDC retrospective parity
+      segments: [FILLED, FILLED, EMPTY]
+      evidence_refs: [PAPER-0010]
+    - label: Prospective causal mechanism verification
+      segments: [MUTED, EMPTY, EMPTY]
+      evidence_refs: [PAPER-0010]
+  explicit_non_claims:
+    - Conversational TxGemma-Chat output is never counted as mechanistic validation (SEP-007).
+  related_hypotheses: [HYP-0004]
+
+- id: PROBLEM-005
+  title: Benchmark contamination
+  question: How much apparent 2024-2026 molecular AI progress derives from scaffold, sequence, or temporal cutoff overlap between training and test sets?
+  domain: benchmark_intelligence
+  is_solved: false
+  bars:
+    - label: Automated cutoff & scaffold leakage detection
+      segments: [FILLED, FILLED, EMPTY]
+      evidence_refs: [PAPER-0011, PAPER-0012]
+    - label: Standardized zero-leakage federated blind evaluation
+      segments: [MUTED, EMPTY, EMPTY]
+      evidence_refs: [PAPER-0003, PAPER-0012]
+  explicit_non_claims:
+    - Leaderboard rankings across mismatched June 2023 vs June 2025 cutoffs are non-comparable.
+  related_hypotheses: [HYP-0002]
+
+- id: PROBLEM-006
+  title: Reproducibility of published performance
+  question: What fraction of reported molecular foundation model claims can be independently recovered using publicly released code, weights, and data?
+  domain: provenance_and_reproducibility
+  is_solved: false
+  bars:
+    - label: Open-weight permissive model releases (MIT / Apache-2.0)
+      segments: [FILLED, FILLED, EMPTY]
+      evidence_refs: [PAPER-0002, PAPER-0003, PAPER-0005]
+    - label: Bit-reproducible training corpus & independent lab replication
+      segments: [FILLED, MUTED, EMPTY, EMPTY]
+      evidence_refs: [PAPER-0012]
+  explicit_non_claims:
+    - Open-source inference code with closed or non-commercial weights does not close commercial reproducibility.
+  related_hypotheses: []

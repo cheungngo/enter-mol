@@ -1,0 +1,164 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "enter-mol"
+version = "0.1.0"
+description = "EnterMol — An Open Molecular Intelligence Research Platform with registered evidence, hard-filter citations, and non-promotional hypothesis ledgers."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [
+  { name = "EnterMol Contributors" }
+]
+keywords = [
+  "computational-chemistry",
+  "bioinformatics",
+  "drug-discovery",
+  "co-folding",
+  "mlip",
+  "scientific-registry",
+  "reproducibility",
+  "evidence-ledger",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+  "Topic :: Scientific/Engineering :: Chemistry",
+]
+dependencies = [
+  "numpy>=1.26.0",
+  "scipy>=1.11.0",
+  "pydantic>=2.6.0",
+  "PyYAML>=6.0",
+  "packaging>=23.0",
+]
+
+[project.optional-dependencies]
+api = [
+  "fastapi>=0.110.0",
+  "uvicorn>=0.29.0",
+  "httpx>=0.23.0",
+]
+chemistry = [
+  "rdkit>=2024.3.1",
+  "polars>=1.0.0",
+  "duckdb>=1.0.0",
+  "scikit-learn>=1.4.0",
+]
+physics = [
+  "ase>=3.23.0",
+  "mdtraj>=1.10.0",
+]
+dev = [
+  "pytest>=8.0.0",
+  "httpx>=0.23.0",
+  "ruff>=0.6.0",
+  "pyright>=1.1.380",
+]
+
+[project.scripts]
+entermol = "entermol.cli.main:main"
+
+[tool.setuptools]
+packages = [
+  "entermol",
+  "entermol.core",
+  "entermol.core.entities",
+  "entermol.core.schemas",
+  "entermol.core.units",
+  "entermol.core.validation",
+  "entermol.core.provenance",
+  "entermol.chemistry",
+  "entermol.chemistry.identity",
+  "entermol.chemistry.descriptors",
+  "entermol.chemistry.fingerprints",
+  "entermol.chemistry.similarity",
+  "entermol.chemistry.visualization",
+  "entermol.structure",
+  "entermol.structure.parsers",
+  "entermol.structure.alignment",
+  "entermol.structure.confidence",
+  "entermol.structure.validation",
+  "entermol.structure.comparison",
+  "entermol.physics",
+  "entermol.physics.energy",
+  "entermol.physics.conformers",
+  "entermol.physics.trajectories",
+  "entermol.physics.forcefields",
+  "entermol.physics.reference",
+  "entermol.therapeutics",
+  "entermol.therapeutics.properties",
+  "entermol.therapeutics.datasets",
+  "entermol.therapeutics.calibration",
+  "entermol.therapeutics.evaluation",
+  "entermol.literature",
+  "entermol.literature.connectors",
+  "entermol.literature.extraction",
+  "entermol.literature.citations",
+  "entermol.literature.retrieval",
+  "entermol.literature.indexing",
+  "entermol.evidence",
+  "entermol.evidence.claims",
+  "entermol.evidence.contradictions",
+  "entermol.evidence.verification",
+  "entermol.evidence.lineage",
+  "entermol.registry",
+  "entermol.registry.models",
+  "entermol.registry.datasets",
+  "entermol.registry.publications",
+  "entermol.registry.licenses",
+  "entermol.registry.artifacts",
+  "entermol.benchmarks",
+  "entermol.benchmarks.metrics",
+  "entermol.benchmarks.splits",
+  "entermol.benchmarks.statistics",
+  "entermol.benchmarks.reports",
+  "entermol.agents",
+  "entermol.agents.literature",
+  "entermol.agents.evidence",
+  "entermol.agents.reviewer",
+  "entermol.agents.reporting",
+  "entermol.visualization",
+  "entermol.visualization.charts",
+  "entermol.visualization.molecular",
+  "entermol.visualization.graphs",
+  "entermol.adapters",
+  "entermol.adapters.boltz",
+  "entermol.adapters.openfold",
+  "entermol.adapters.chai",
+  "entermol.adapters.protenix",
+  "entermol.adapters.mace",
+  "entermol.adapters.aimnet",
+  "entermol.adapters.openmm",
+  "entermol.adapters.txgemma",
+  "entermol.api",
+  "entermol.api.routes",
+  "entermol.api.services",
+  "entermol.api.middleware",
+  "entermol.cli",
+  "entermol.worker",
+  "entermol.worker.cpu",
+  "entermol.worker.gpu",
+  "entermol.worker.scheduler",
+]
+
+[tool.setuptools.package-dir]
+"entermol" = "packages"
+"entermol.adapters" = "adapters"
+"entermol.api" = "apps/api"
+"entermol.cli" = "apps/cli"
+"entermol.worker" = "apps/worker"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

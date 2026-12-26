@@ -1,0 +1,9 @@
+benchmark_id: BENCH-COFOLD-2026-01
+title: Post-AF3 All-Atom Co-Folding Multi-Endpoint Audit
+dataset_id: DATASET-POSEBUSTERS
+policy: multi_endpoint_no_scalar_leaderboard
+endpoints:
+  - pose_accuracy_rmsd_le_2a
+  - posebusters_physical_validity
+  - md_40ns_pocket_retention
+  - commercial_license_clearance

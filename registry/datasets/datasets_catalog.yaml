@@ -1,0 +1,55 @@
+- id: DATASET-POSEBUSTERS
+  name: PoseBusters Benchmark Set
+  version: "v2"
+  domain: protein_ligand_docking
+  task_type: pose_accuracy_and_physical_validity
+  sample_count: 428
+  measurement_type: MEASURED
+  split_strategy: temporal_pdb_holdout_and_sequence_identity
+  temporal_cutoff: "2021-09-30"
+  known_leakage_risks:
+    - Models trained with 2023-2025 cutoffs (Boltz-2, OpenBind-0, Protenix) overlap post-2021 PoseBusters entries unless re-filtered by date and homology.
+  license_spdx: CC-BY-4.0
+
+- id: DATASET-TDC-66
+  name: Therapeutics Data Commons 66-Task Suite
+  version: "2025.03"
+  domain: admet_and_dti
+  task_type: multi_task_classification_and_regression
+  sample_count: 66
+  measurement_type: MEASURED
+  split_strategy: scaffold_and_cold_target_splits
+  known_leakage_risks:
+    - Analog series scaffold overlap across public ChEMBL-derived assays can inflate apparent generalization.
+  license_spdx: Mixed-Commercial-Filtered
+
+- id: DATASET-MPCONF196-CREMP
+  name: MPCONF196 & CREMP Macrocyclic Peptide Conformer Suite
+  version: "1.0"
+  domain: quantum_conformer_energetics
+  task_type: conformer_relative_energy_and_forces
+  sample_count: 196
+  measurement_type: COMPUTED
+  split_strategy: sequence_disjoint_macrocycles
+  license_spdx: CC-BY-4.0
+
+- id: DATASET-TORSIONNET500
+  name: TorsionNet-500 Drug Fragment Dihedral Profiles
+  version: "1.0"
+  domain: quantum_torsion_barriers
+  task_type: dihedral_energy_scan
+  sample_count: 500
+  measurement_type: COMPUTED
+  split_strategy: fragment_disjoint
+  license_spdx: MIT
+
+- id: DATASET-ABAG-2026
+  name: Post-Cutoff Antibody-Antigen Docking Holdout
+  version: "2026.11"
+  domain: antibody_antigen_cofolding
+  task_type: complex_dockq_evaluation
+  sample_count: 120
+  measurement_type: MEASURED
+  split_strategy: post_june_2025_date_and_cdr_homology_holdout
+  temporal_cutoff: "2025-06-01"
+  license_spdx: CC-BY-4.0

@@ -1,0 +1,59 @@
+- id: EQ-0001
+  name: Reflection-Corrected Kabsch Coordinate RMSD
+  domain: structural_intelligence
+  latex: '\mathrm{RMSD}(\mathbf{P}, \mathbf{Q}) = \min_{\mathbf{R} \in SO(3), \mathbf{t}} \sqrt{\frac{1}{N} \sum_{i=1}^{N} \|\mathbf{R}\mathbf{p}_i + \mathbf{t} - \mathbf{q}_i\|_2^2}'
+  variables:
+    P: Mobile atomic coordinates (N x 3)
+    Q: Reference atomic coordinates (N x 3)
+    R: Proper rotation matrix with det(R) = +1
+  scope_and_assumptions:
+    - Requires 1-to-1 atom correspondence and finite coordinates
+    - Sensitive to global hinge motion; pair with superposition-free lDDT
+  paper_ids: [PAPER-0011]
+
+- id: EQ-0002
+  name: Zhang-Skolnick Global TM-Score
+  domain: structural_intelligence
+  latex: '\mathrm{TM\text{-}score} = \max \left[ \frac{1}{L_N} \sum_{i=1}^{L_{\mathrm{ali}}} \frac{1}{1 + (d_i / d_0(L_N))^2} \right], \quad d_0(L_N) = 1.24\sqrt[3]{L_N - 15} - 1.8'
+  variables:
+    L_N: Length of target reference structure
+    d_i: Distance between aligned residue pair i
+  scope_and_assumptions:
+    - Length-independent global fold similarity in (0, 1]
+  paper_ids: [PAPER-0001, PAPER-0012]
+
+- id: EQ-0003
+  name: Boltzmann Conformer Ensemble Population & Bioactive Strain Penalty
+  domain: physical_intelligence
+  latex: 'p_i = \frac{\exp(-\Delta E_i / k_B T)}{\sum_{j} \exp(-\Delta E_j / k_B T)}, \quad \Delta G_{\mathrm{strain}}(b) = -k_B T \ln p_b'
+  variables:
+    Delta_E_i: Conformer energy relative to global minimum (kcal/mol)
+    p_b: Equilibrium Boltzmann weight of bioactive pose b
+  scope_and_assumptions:
+    - Rigid-rotor harmonic-oscillator entropy differences neglected unless vibrational Hessian supplied
+  paper_ids: [PAPER-0008, PAPER-0009]
+
+- id: EQ-0004
+  name: Observational Fibre Impurity & Empirical Modulus of Continuity
+  domain: benchmark_intelligence
+  latex: '\Delta_{\mathrm{fibre}}(\Phi, y) = \sup_{o \in \mathcal{O}} \operatorname{diam}\big(y(\Phi^{-1}(o))\big), \quad \omega(\delta) = \sup\big\{|y(x_1) - y(x_2)| : d_{\mathcal{O}}(\Phi(x_1), \Phi(x_2)) \le \delta\big\}'
+  variables:
+    Phi: Observation or molecular representation map (e.g. 2D fingerprint or static pose score)
+    y: Target physical or biological measurement
+    delta: Observation-space neighborhood radius
+  scope_and_assumptions:
+    - Inspired by Enter Calculus Companion observational fibre identifiability
+    - Non-zero exact fibre impurity (omega(0) > 0) proves non-identifiability (e.g. chiral activity cliffs on achiral fingerprints)
+  paper_ids: [PAPER-0011, PAPER-0012]
+
+- id: EQ-0005
+  name: Hard-Filtered Reciprocal Rank Fusion (RRF)
+  domain: literature_intelligence
+  latex: '\mathrm{RRF}(d \mid \mathcal{S}) = \mathbb{I}[d \in \mathcal{R}_{\mathcal{S}}] \sum_{m \in \{\mathrm{BM25}, \mathrm{char4}\}} \frac{1}{k + r_m(d)}'
+  variables:
+    R_S: Hard-filtered admissible passage subset defined by user manuscript/evidence selection S
+    r_m: Rank of passage d within admissible subset under retriever m
+    k: Rank smoothing constant (60)
+  scope_and_assumptions:
+    - Out-of-scope documents receive exact zero admissibility rather than a soft score penalty
+  paper_ids: [PAPER-0012]
