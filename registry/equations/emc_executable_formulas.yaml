@@ -89,7 +89,7 @@
   - universal_3d_over_2d_superiority
   - prospective_wet_lab_roi
 - equation_id: EMC-EMAB-001
-  name: Total-variation minimax hypothesis discrimination error
+  name: Equal-prior Bayes discrimination error and minimax lower bound
   version: 1.0.0
   domain: enter_molecular_calculus
   latex: e^*(P_0, P_1) = \frac{1 - \operatorname{TV}(P_0, P_1)}{2}
@@ -100,6 +100,7 @@
   - equal prior probabilities pi_0 = pi_1 = 1/2
   - normalized distributions P_0, P_1
   does_not_establish:
+  - exact_randomized_minimax_error_under_asymmetric_laws
   - unequal_prior_decision_optimality
   - misspecified_likelihood_identifiability
 - equation_id: EMC-EMIT-001
@@ -140,10 +141,11 @@
     function: evaluate_closure_deficit
   requirements:
   - explicit registered premise set P(C)
-  - non-negative priority weights w_i
+  - finite non-negative priority weights w_i >= 0
   does_not_establish:
   - truth_of_unlisted_premises
   - partial_closure_override_of_strict_gate
+  - optionality_of_zero_weight_premises
 - equation_id: EMC-MDC-001
   name: Covariance-aware double-mutant / substituent nonadditivity Z-statistic
   version: 1.0.0

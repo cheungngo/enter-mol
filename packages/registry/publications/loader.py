@@ -1,10 +1,11 @@
-"""Central `ScientificRegistry` v0.8.0 (`ENTER-MOL-Λ5` · `EC-2026 · EMOL04–EMOL08`) loading and cross-validating all YAML records in `registry/`."""
+"""Central `ScientificRegistry` v0.9.0 (`ENTER-MOL-Λ6` · `EC-2026 · EMOL04–EMOL09`) loading and cross-validating all YAML records in `registry/`."""
 from __future__ import annotations
 
 import os
 from pathlib import Path
 import yaml
 
+from entermol.calculus.contracts import verify_algorithm_contracts
 from entermol.calculus.formula_registry import verify_all_executable_formulas
 from entermol.core.entities.models import (
     ConditionalBridgeContract,
@@ -37,7 +38,7 @@ def _default_registry_dir() -> Path:
 
 
 class ScientificRegistry:
-    """Versioned Scientific Evidence Registry at the center of EnterMol v0.8.0 (`ENTER-MOL-Λ5`)."""
+    """Versioned Scientific Evidence Registry at the center of EnterMol v0.9.0 (`ENTER-MOL-Λ6`)."""
 
     def __init__(
         self,
@@ -69,6 +70,10 @@ class ScientificRegistry:
         invariance_contracts: dict[str, dict[str, object]] | None = None,
         emc_manuscripts: dict[str, dict[str, object]] | None = None,
         emol_suites: dict[str, dict[str, object]] | None = None,
+        algorithm_contracts: dict[str, dict[str, object]] | None = None,
+        resolution_ladder_v1: dict[str, dict[str, object]] | None = None,
+        resolution_ladder_v2: dict[str, dict[str, object]] | None = None,
+        representation_compatibility: dict[str, dict[str, object]] | None = None,
     ) -> None:
         self.models = models
         self.papers = papers
@@ -98,6 +103,10 @@ class ScientificRegistry:
         self.invariance_contracts = invariance_contracts or {}
         self.emc_manuscripts = emc_manuscripts or {}
         self.emol_suites = emol_suites or {}
+        self.algorithm_contracts = algorithm_contracts or {}
+        self.resolution_ladder_v1 = resolution_ladder_v1 or {}
+        self.resolution_ladder_v2 = resolution_ladder_v2 or {}
+        self.representation_compatibility = representation_compatibility or {}
 
     @classmethod
     def load(cls, registry_dir: Path | None = None) -> ScientificRegistry:
@@ -194,6 +203,10 @@ class ScientificRegistry:
         counterexamples = _load_dict_collection("counterexamples/counterexamples_catalog.yaml")
         invariance_contracts = _load_dict_collection("invariance.yaml")
         emc_manuscripts = _load_dict_collection("manuscripts/emc_manuscripts_series.yaml")
+        algorithm_contracts = _load_dict_collection("algorithm_contracts/algorithm_contracts_v2.yaml")
+        resolution_ladder_v1 = _load_dict_collection("representations/resolution_ladder_v1.yaml")
+        resolution_ladder_v2 = _load_dict_collection("representations/resolution_ladder_v2.yaml")
+        representation_compatibility = _load_dict_collection("representations/compatibility.yaml")
 
         reg = cls(
             models=models,
@@ -224,6 +237,10 @@ class ScientificRegistry:
             invariance_contracts=invariance_contracts,
             emc_manuscripts=emc_manuscripts,
             emol_suites=emol_suites,
+            algorithm_contracts=algorithm_contracts,
+            resolution_ladder_v1=resolution_ladder_v1,
+            resolution_ladder_v2=resolution_ladder_v2,
+            representation_compatibility=representation_compatibility,
         )
         reg.verify_integrity()
         return reg
@@ -241,7 +258,7 @@ class ScientificRegistry:
         raise EpistemicInvariantError(f"Unregistered model identifier or slug: {id_or_slug!r}")
 
     def verify_integrity(self, strict: bool = False) -> dict[str, object]:
-        """Cross-check foreign keys, global ID uniqueness, 80 separation rules, executable EMC formulas, and standing ledger locks."""
+        """Cross-check foreign keys, global ID uniqueness, 100 separation rules, executable EMC formulas, and standing ledger locks."""
         global_ids: set[str] = set()
         for bucket_name, bucket in (
             ("models", self.models),
@@ -271,6 +288,10 @@ class ScientificRegistry:
             ("invariance_contracts", self.invariance_contracts),
             ("emc_manuscripts", self.emc_manuscripts),
             ("emol_suites", self.emol_suites),
+            ("algorithm_contracts", self.algorithm_contracts),
+            ("resolution_ladder_v1", self.resolution_ladder_v1),
+            ("resolution_ladder_v2", self.resolution_ladder_v2),
+            ("representation_compatibility", self.representation_compatibility),
         ):
             for k in bucket:
                 if k in global_ids:
@@ -321,6 +342,7 @@ class ScientificRegistry:
                 raise EpistemicInvariantError(f"EMOL suite {suite_id} violated BAR_INCREMENT = 0.")
 
         exec_formulas_check = verify_all_executable_formulas(self.equations)
+        alg_contracts_check = verify_algorithm_contracts()
 
         if strict:
             for e in self.connections:
@@ -331,12 +353,13 @@ class ScientificRegistry:
 
         return {
             "verified": True,
-            "version": "0.8.0",
-            "release_codename": "ENTER-MOL-Λ5",
-            "programme_id": "EC-2026 · EMOL04–EMOL08",
+            "version": "0.9.0",
+            "release_codename": "ENTER-MOL-Λ6",
+            "programme_id": "EC-2026 · EMOL04–EMOL09",
             "separation_rules_enforced": len(SEPARATION_RULES),
             "logical_modules_registered": len(LOGICAL_MODULE_REGISTRY),
             "executable_formulas_verified": exec_formulas_check["executable_count"],
+            "algorithm_contracts_verified": alg_contracts_check["contracts_verified"],
             "counts": {
                 "models": len(self.models),
                 "papers": len(self.papers),
@@ -366,6 +389,10 @@ class ScientificRegistry:
                 "invariance_contracts": len(self.invariance_contracts),
                 "emc_manuscripts": len(self.emc_manuscripts),
                 "emol_suites": len(self.emol_suites),
+                "algorithm_contracts": len(self.algorithm_contracts),
+                "resolution_ladder_v1": len(self.resolution_ladder_v1),
+                "resolution_ladder_v2": len(self.resolution_ladder_v2),
+                "representation_compatibility": len(self.representation_compatibility),
             },
             "automatic_contradiction_resolution": False,
             "bar_increment_lock": 0,

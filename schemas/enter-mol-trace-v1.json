@@ -44,10 +44,13 @@
         "compatibility": {
           "type": "string",
           "enum": [
+            "IDENTICAL_HOST",
+            "COMPATIBLE_HOST",
             "COMPATIBLE",
             "CONDITIONAL",
             "INCOMPATIBLE",
-            "UNREGISTERED"
+            "UNREGISTERED",
+            "UNEVALUATED"
           ]
         }
       }
@@ -93,6 +96,7 @@
           "type": "string",
           "enum": [
             "IDENTIFIED_ON_SAMPLE",
+            "NO_SAMPLE_COLLISION",
             "PARTIAL",
             "AMBIGUOUS",
             "UNCOMPUTED"

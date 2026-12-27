@@ -1,10 +1,10 @@
 cff-version: 1.2.0
-title: "EnterMol (ENTER-MOL-Λ5): Next-Generation Molecular Calculus, TRACE Inference & Drug Discovery Intelligence"
+title: "EnterMol (ENTER-MOL-Λ6): Next-Generation Molecular Calculus, TRACE Inference & Drug Discovery Intelligence"
 message: "If you use EnterMol in scientific research, please cite this software and verify primary sources independently."
 type: software
 authors:
   - name: "EnterMol Contributors"
-version: "0.8.0"
+version: "0.9.0"
 date-released: "2026-12-27"
 license: "MIT"
 repository-code: "https://github.com/cheungngo/enter-mol"

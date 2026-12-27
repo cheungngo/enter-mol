@@ -166,8 +166,8 @@ def test_all_json_schemas_parse_and_declare_draft_schema(schema_file: str) -> No
 def test_registry_v04_collections_loaded() -> None:
     reg = ScientificRegistry.load()
     info = reg.verify_integrity(strict=True)
-    assert info["release_codename"] == "ENTER-MOL-Λ5"
-    assert info["separation_rules_enforced"] == 80
+    assert info["release_codename"] == "ENTER-MOL-Λ6"
+    assert info["separation_rules_enforced"] == 100
     assert info["counts"]["algorithms"] == 27
     assert info["counts"]["representations"] == 9
     assert info["counts"]["emol04_studies"] == 27

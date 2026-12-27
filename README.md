@@ -1,49 +1,49 @@
-# λ EnterMol `v0.8.0` (`ENTER-MOL-Λ5` · `EC-2026 · EMOL04–EMOL08`)
+# λ EnterMol `v0.9.0` (`ENTER-MOL-Λ6` · `EC-2026 · EMOL04–EMOL09`)
 
-**Typed Recovery, Ambiguity & Evidence Intelligence Platform for Molecular Science and Drug Discovery**
+**Contract-Checked Typed Recovery, Ambiguity & Evidence Intelligence Platform for Molecular Science and Drug Discovery**
 
-EnterMol (`v0.8.0`, release codename **`ENTER-MOL-Λ5`**) is an identifiability-aware, uncertainty-calibrated computational molecular science and translational drug-discovery platform inspired by **[Enter Calculus Companion (`enter.grok.me`)](https://enter.grok.me/)**. Rather than asking only *what a model predicts*, EnterMol determines **which scientific quantities are recoverable from the observations, what information was discarded by standardization or representation compression, whether heterogeneous assay networks are connected, where conformal coverage degrades under chemical-space shift, and which counterexamples or unresolved premises block over-interpretation**.
+EnterMol (`v0.9.0`, release codename **`ENTER-MOL-Λ6`**) is a contract-checked computational molecular science and translational drug-discovery platform grounded on the epistemic discipline of **[Enter Calculus Companion (`enter.grok.me`)](https://enter.grok.me/)**:
+
+> **A computation that cannot establish its conclusion returns a precise description of the missing premise or mathematical obstruction — it never manufactures a successful conclusion.**
 
 ## Tri-Repository Architecture
 
 | Repository | Scientific Role |
 |---|---|
 | **`enter-genomics`** (11 packages) | What human genetic, single-cell, spatial, colocalization, MR, and TWAS evidence suggests |
-| **`enter-mol`** (`v0.8.0` · `ENTER-MOL-Λ5`) | What molecular identities, assays, structures, ensembles, PK/PD exposure, safety tensors, and computational models establish |
+| **`enter-mol`** (`v0.9.0` · `ENTER-MOL-Λ6`) | What molecular identities, assays, structures, ensembles, PK/PD exposure, safety tensors, and contract-checked models establish |
 | **`enter-conjectures`** | Which scientific hypotheses and open problems remain supported, contradicted, or unresolved (`BAR_INCREMENT = 0`) |
 
-## Core Λ4 / Λ5 Capabilities
+## Key Advances in `v0.9.0` (`ENTER-MOL-Λ6` — Scientific Correctness & Evidence Integrity)
 
-1. **Flagship `TRACE` Unified Inference Engine (`entermol.calculus.trace`, schema `enter-mol-trace/1.0`)**:
-   Evaluates $\mathfrak{P} = (X, O, Y, \Phi, H, L, \mathcal{D}) \mapsto \mathfrak{C} = (\hat{Y}, B, U, G, S, P, V)$ across 10 chained steps (`audit_identity` $\to$ `audit_measurement` $\to$ `audit_comparability` $\to$ `identify_fibres` $\to$ `estimate_recovery_bounds` $\to$ `audit_distribution_shift` $\to$ `evaluate_calibration` $\to$ `find_counterexamples` $\to$ `check_premises` $\to$ `certificate`).
-2. **Enter Molecular Calculus (`packages/calculus/`, `EMC-I`..`EMC-XII`)**:
-   - **`EMOC` & `MQL`**: Observation channels & partial-order Molecular Quotient Lattice (`exact`, `stereochemical`, `tautomer`, `parent`, `connectivity`, `representation`).
-   - **`MRD` & `EMRL`**: Pythagorean recoverability deficit $\Delta_{\mathrm{rec}}$ separated from finite-sample fitted-model error across the 9-rung Resolution Ladder (`R0..R8`).
-   - **`EMAB`, `EMIT` & `EMNA`**: Total-variation / Hellinger minimax hypothesis bounds (`Math02-B`/`Math02-C`), scalar invariance vs $SO(3)$ force equivariance (`Math01-A`), and workflow operator commutators $[T_a, T_b]_d(x)$ (`SEP-079`).
-   - **`EMIBA`, `EMRA`, `EMCD` & `EMCE`**: Multi-estimator information bottleneck disagreement audit, redundancy-discounted CPU resource allocation (`Math03-A`), strict Boolean premise closure vs weighted deficit (`SEP-080`), and delta-debugging scientific counterexample minimization.
-3. **36 Logical Scientific Modules (`M01`..`M36`, `entermol.namespaces`)**:
-   Spanning standardization (`M01`), asymmetric multiscale chemical-space coverage & TwoNN dimension (`M02`), molecular difference calculus `MDC`, activity-cliff cause decomposition `ACDE` & LE/LipE size-bias auditing (`M03`–`M05`), interval selectivity `POSC` (`M06`), 12-endpoint `AHA` & bipartite Assay Connectivity Certificates (`M07`), 4PL profile-likelihood response fibres `PRF` (`M08`), `TCR` weighted graph Hodge cycle decomposition & Bhatia–Davis state-quotient `MSQ` (`M09`–`M13`), pH $\log D$ / $f_u$ error magnification / NCA / hysteresis / flip-flop oral Bateman `EER` (`M14`–`M18`), CYP phenoconversion / CPIC PGx / $10\times 6$ `SETT` safety tensor / PS-only FAERS disproportionality (`M19`–`M22`), 11-package `enter-genomics` `GPBC` target bridges & typed `MCG` network composition (`M23`–`M26`), 11-modality `MCES` contracts (`M27`), and natural products, synthesis, formulation, translation, clinical, FTO-guarded patent landscape, VOI economics, study power, and the 21-workspace Companion (`M28`–`M36`).
-4. **Executable Formula Registry & 18 Registered Manuscripts (`EMC01-A`..`EMC06-C`)**:
-   Every `EMC-*` equation in `registry/equations/emc_executable_formulas.yaml` resolves to a live tested Python callable with explicit `requirements` and `does_not_establish` boundaries.
-5. **Standing Epistemic Guardrails**:
-   80 executable separation rules (`SEP-001`..`SEP-080`), `BAR_INCREMENT = 0`, `automatic_resolution = False`, zero runtime `assert` statements in production packages (`python3 -O` safe), and zero silent zero-imputation traps.
+1. **Contract-Checked `TRACE` 2.0 (`entermol.calculus.trace` & `entermol.calculus.contracts`)**:
+   - **Immutable Input Snapshot (`SEP-095`)**: Canonical SHA-256 `input_snapshot_digest` binds every audit stage and auto-invalidates stale caches if inputs change.
+   - **Zero Silent Synthetic Fallback (`SEP-081`)**: `TRACE.problem()` raises `FileNotFoundError` on missing files; synthetic demonstrations use `TRACE.demo()` (`data_origin: "SYNTHETIC_FIXTURE"`, `research_use: "DEMONSTRATION_ONLY"`).
+   - **Provenance-Tracked Calibration & Host/Identity Honesty (`SEP-082`–`SEP-085`, `SEP-093`, `SEP-094`)**: `observed_coverage` and split flags default to `None` (`UNEVALUATED`); supports typed `CoverageEvidence`; registry-verifies hosts; keeps unperformed audits `UNEVALUATED`; excludes censored records from point-valued fibres; rejects missing `rep_key` rows; and dispatches loss-matched bounds (`squared_error`, `rmse`, `absolute_error`, `minimax_error`, `classification_error`).
+   - **Established Results & Open Obstructions (`SEP-100`)**: Every certificate separates `established_results` from structured `open_obstructions` under `ScientificStatus`.
+2. **Mathematically Exact Enter Molecular Calculus (`packages/calculus/`, `ALG-007`–`ALG-020`)**:
+   - **Full IEEE-754 Precision (`SEP-088`)**: Intermediate rounding is removed across `SIE 2.1`, `EMOC`, `MRD`, `EMRL`, `EMAB`, and `EMCD` so exact identities ($\Delta_{\mathrm{rec}} = 2/9$) hold to machine precision ($10^{-15}$).
+   - **Nested-Only Pythagorean `MRD` & Partial-Order `EMRL/2.0` (`SEP-086`, `SEP-087`, `SEP-097`)**: Non-nested representations report `empirical_risk_contrast` with `empirical_recoverability_deficit = None` and `information_gain_g_k = None`; versioned `resolution_ladder_v1.yaml` (`EMRL/1.0`) and `resolution_ladder_v2.yaml` (`EMRL/2.0`) prevent `R1` ambiguity.
+   - **Streaming vs Sorting `SIE 2.1` (`ALG-017`)**: Separates $O(n)$/$O(k)$ streaming Welford/minimax (`audit_fibres_streaming_l2_minimax`) from $O(n\log n)$/$O(n)$ exact-median MAE (`audit_fibres_exact_median`).
+   - **Equal-Prior Bayes vs Minimax `EMAB` (`SEP-089`, `SEP-090`)** and **Non-Fallback Two-Stage `EMCE` + 1-Minimal Reducer (`SEP-091`, `SEP-092`, `SEP-098`, `SEP-099`)**.
+3. **100 Executable Separation Rules (`SEP-001`..`SEP-100`)**, **36 Logical Scientific Modules (`M01`..`M36`)**, **32 Live-Verified Executable Equations**, **18 Registered `EMC01-A`..`EMC06-C` Manuscript Specs**, and **21 Companion Workspaces**.
 
 ## Quickstart & Verification
 
 ```bash
-# Editable install
 python3 -m pip install -e ".[api,dev]"
 
-# Verify registry integrity, 80 separation rules, executable EMC-* formulas & zero AST traps
+# Verify registry integrity, 100 separation rules, 9 Λ6 AlgorithmContracts, 32 executable equations & 0 AST traps
 python3 -m entermol.cli.main verify-ledger --strict
 
-# Emit a flagship TRACE scientific certificate (enter-mol-trace/1.0)
-python3 -m entermol.cli.main trace
+# Inspect Λ6 AlgorithmContracts, ScientificStatus enum & enter.grok.me executable principles
+python3 -m entermol.cli.main contracts
 
-# Audit scalar invariance & SO(3) force equivariance against registry/invariance.yaml
-python3 -m entermol.cli.main invariance audit --contract registry/invariance.yaml
+# Run explicit demonstration TRACE certificate (SYNTHETIC_FIXTURE / DEMONSTRATION_ONLY)
+python3 -m entermol.cli.main trace --demo
 
-# Run full test suite in both standard and optimized (-O) Python modes
+# Run regression & full dual-mode pytest suites
+python3 -m pytest tests/regression/ -v
 python3 -m pytest
 python3 -O -m pytest
 ```

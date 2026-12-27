@@ -113,7 +113,8 @@ def test_mrd_pythagorean_recoverability_deficit_and_non_nested_rejection() -> No
 
     non_nested = compute_recoverability_deficit(["A", "A", "B"], ["X", "Y", "Y"], [1.0, 2.0, 3.0])
     assert non_nested["nested_information_verified"] is False
-    assert non_nested["pythagorean_identity_holds"] is False
+    assert non_nested["pythagorean_identity_holds"] is None
+    assert non_nested["empirical_recoverability_deficit"] is None
 
 
 def test_emrl_9_rung_resolution_ladder() -> None:

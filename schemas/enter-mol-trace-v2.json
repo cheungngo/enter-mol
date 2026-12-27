@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://entermol.org/schemas/enter-mol-trace-v2.json",
+  "title": "EnterMol \u039b6 Contract-Checked TRACE 2.0 Scientific Certificate",
+  "type": "object",
+  "required": [
+    "schema",
+    "claim_id",
+    "host",
+    "identity",
+    "identifiability",
+    "generalization",
+    "calibration",
+    "evidence",
+    "verdict",
+    "contract_version",
+    "input_snapshot_digest",
+    "data_origin",
+    "scientific_status",
+    "established_results",
+    "open_obstructions"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "enter-mol-trace/1.0"
+    },
+    "claim_id": {
+      "type": "string"
+    },
+    "problem": {
+      "type": "object"
+    },
+    "target_estimate": {
+      "type": "object"
+    },
+    "host": {
+      "type": "object",
+      "required": [
+        "registered",
+        "compatibility"
+      ],
+      "properties": {
+        "host_id": {
+          "type": "string"
+        },
+        "registered": {
+          "type": "boolean"
+        },
+        "compatibility": {
+          "type": "string",
+          "enum": [
+            "IDENTICAL_HOST",
+            "COMPATIBLE_HOST",
+            "COMPATIBLE",
+            "CONDITIONAL",
+            "INCOMPATIBLE",
+            "UNREGISTERED",
+            "UNEVALUATED"
+          ]
+        }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "required": [
+        "policy",
+        "status"
+      ],
+      "properties": {
+        "policy": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      }
+    },
+    "identifiability": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "exact_bound": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "approximate_diagnostic": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "population_guarantee": {
+          "type": "boolean",
+          "const": false
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "IDENTIFIED_ON_SAMPLE",
+            "NO_SAMPLE_COLLISION",
+            "PARTIAL",
+            "AMBIGUOUS",
+            "UNCOMPUTED"
+          ]
+        }
+      }
+    },
+    "generalization": {
+      "type": "object",
+      "required": [
+        "random_split",
+        "scaffold_split",
+        "temporal_split"
+      ],
+      "properties": {
+        "random_split": {
+          "type": "string"
+        },
+        "scaffold_split": {
+          "type": "string"
+        },
+        "temporal_split": {
+          "type": "string"
+        }
+      }
+    },
+    "calibration": {
+      "type": "object",
+      "required": [
+        "nominal",
+        "status"
+      ],
+      "properties": {
+        "nominal": {
+          "type": "number"
+        },
+        "observed": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "coverage_deficit": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "status": {
+          "type": "string"
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "independent_replication",
+        "unresolved_premises"
+      ],
+      "properties": {
+        "independent_replication": {
+          "type": "boolean"
+        },
+        "unresolved_premises": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "counterexamples_found": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "verdict": {
+      "type": "object",
+      "required": [
+        "research_use",
+        "clinical_use",
+        "automatic_resolution",
+        "bar_increment"
+      ],
+      "properties": {
+        "research_use": {
+          "type": "string"
+        },
+        "clinical_use": {
+          "type": "string"
+        },
+        "automatic_resolution": {
+          "type": "boolean",
+          "const": false
+        },
+        "bar_increment": {
+          "type": "integer",
+          "const": 0
+        }
+      }
+    },
+    "contract_version": {
+      "type": "string",
+      "const": "enter-mol-trace/2.0-lambda6"
+    },
+    "contract_id": {
+      "type": "string"
+    },
+    "input_snapshot_digest": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "data_origin": {
+      "type": "string",
+      "enum": [
+        "USER_SUPPLIED",
+        "SYNTHETIC_FIXTURE"
+      ]
+    },
+    "scientific_status": {
+      "type": "string",
+      "enum": [
+        "VERIFIED",
+        "CONDITIONAL",
+        "PARTIAL",
+        "UNEVALUATED",
+        "NOT_IDENTIFIABLE",
+        "INCOMPATIBLE",
+        "CONTRADICTED",
+        "INVALID_INPUT",
+        "NUMERICAL_FAILURE",
+        "DEMONSTRATION_ONLY"
+      ]
+    },
+    "established_results": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "open_obstructions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  }
+}

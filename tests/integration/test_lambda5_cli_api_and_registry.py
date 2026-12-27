@@ -24,9 +24,9 @@ client = TestClient(app)
 
 
 def test_release_metadata_v080_lambda5() -> None:
-    assert __version__ == "0.8.0"
-    assert RELEASE_CODENAME == "ENTER-MOL-Λ5"
-    assert "EMOL04" in PROGRAMME_ID and "EMOL08" in PROGRAMME_ID
+    assert __version__ == "0.9.0"
+    assert RELEASE_CODENAME == "ENTER-MOL-Λ6"
+    assert "EMOL04" in PROGRAMME_ID and "EMOL09" in PROGRAMME_ID
 
 
 @pytest.mark.parametrize(
@@ -92,7 +92,7 @@ def test_lambda5_fastapi_v2_endpoints_and_21_workspaces() -> None:
     assert r_prog.status_code == 200
     body = r_prog.json()
     assert body["provenance"]["bar_increment"] == 0
-    assert body["result"]["release_codename"] == "ENTER-MOL-Λ5"
+    assert body["result"]["release_codename"] == "ENTER-MOL-Λ6"
     assert body["result"]["manuscripts_count"] == 18
     assert body["result"]["workspaces_count"] == 21
 

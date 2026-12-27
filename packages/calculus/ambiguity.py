@@ -1,9 +1,10 @@
-"""EMC-VI / Algorithm D — Enter Molecular Ambiguity Bounds (EMAB, `Math02-B` & `Math02-C`).
+"""EMC-VI / Algorithm D — Enter Molecular Ambiguity Bounds (EMAB, `ALG-011`, `ALG-012`, `ALG-013`).
 
-Computes total-variation and Hellinger hypothesis indistinguishability lower bounds:
-    e* = (1 - TV(P_0, P_1)) / 2
-for discrete, empirical-sample, and Gaussian observation distributions, plus m-replicate
-distinguishability decay (`Math02-B`).
+Computes the equal-prior optimal Bayes binary discrimination error and minimax lower bound:
+    e_Bayes = (1 - TV(P_0, P_1)) / 2,
+explicitly distinguishing equal-prior Bayes error from exact randomized minimax error (`SEP-089`),
+strictly rejecting invalid/non-finite probability arrays and replicate counts (`ALG-012`),
+and separating binned histogram plug-in estimates from population distributions (`SEP-090`).
 """
 from __future__ import annotations
 
@@ -13,28 +14,45 @@ import numpy as np
 from entermol.core.schemas.lifted import EpistemicInvariantError
 
 
+def validate_distribution(values: list[float] | np.ndarray) -> np.ndarray:
+    """Strictly validate a 1-D finite non-negative probability vector summing to 1 (`ALG-012`)."""
+    try:
+        p = np.asarray(values, dtype=float)
+    except Exception as exc:
+        raise EpistemicInvariantError(f"Could not convert distribution to float array: {exc}") from exc
+
+    if p.ndim != 1 or p.size == 0:
+        raise EpistemicInvariantError("Expected a non-empty 1-D probability vector.")
+    if not np.isfinite(p).all():
+        raise EpistemicInvariantError("Probabilities must be finite (no NaN or Inf).")
+    if np.any(p < 0.0):
+        raise EpistemicInvariantError("Negative probabilities are invalid.")
+
+    total = float(np.sum(p))
+    if not math.isclose(total, 1.0, rel_tol=0.0, abs_tol=1e-10):
+        raise EpistemicInvariantError(f"Probabilities must sum to 1.0 within 1e-10 (got {total}).")
+
+    return p / total
+
+
 def discrete_tv_ambiguity_bound(
     p0_probs: list[float],
     p1_probs: list[float],
     m_replicates: int = 1,
 ) -> dict[str, object]:
-    """Exact discrete Total Variation & Hellinger minimax binary discrimination bound."""
-    p0 = np.asarray(p0_probs, dtype=float)
-    p1 = np.asarray(p1_probs, dtype=float)
-    if p0.size == 0 or p0.size != p1.size or m_replicates < 1:
-        raise EpistemicInvariantError("Invalid discrete distributions or m_replicates in EMAB.")
-    if np.any(p0 < -1e-12) or np.any(p1 < -1e-12):
-        raise EpistemicInvariantError("Probabilities cannot be negative.")
-    s0, s1 = float(np.sum(p0)), float(np.sum(p1))
-    if abs(s0 - 1.0) > 1e-6 or abs(s1 - 1.0) > 1e-6:
-        raise EpistemicInvariantError("p0_probs and p1_probs must each sum to 1.0.")
-    p0 = np.clip(p0, 0.0, 1.0) / s0
-    p1 = np.clip(p1, 0.0, 1.0) / s1
+    """Equal-prior Bayes discrimination error & IID Hellinger m-replicate minimax lower bound."""
+    if isinstance(m_replicates, bool) or not isinstance(m_replicates, int) or m_replicates < 1:
+        raise EpistemicInvariantError("Replicate count m_replicates must be a positive integer.")
+
+    p0 = validate_distribution(p0_probs)
+    p1 = validate_distribution(p1_probs)
+    if p0.size != p1.size:
+        raise EpistemicInvariantError(f"Distribution support size mismatch: {p0.size} != {p1.size}.")
 
     tv = 0.5 * float(np.sum(np.abs(p0 - p1)))
     e_star = 0.5 * (1.0 - tv)
 
-    # Hellinger affinity rho = sum sqrt(p0_i * p1_i); for m i.i.d. observations rho_m = rho^m
+    # Hellinger affinity rho = sum sqrt(p0_i * p1_i); under m IID replicates rho_m = rho^m
     affinity = float(np.sum(np.sqrt(p0 * p1)))
     affinity_m = min(1.0, max(0.0, affinity)) ** m_replicates
     tv_upper_m = math.sqrt(max(0.0, 1.0 - affinity_m * affinity_m))
@@ -44,12 +62,18 @@ def discrete_tv_ambiguity_bound(
         "algorithm": "EMAB",
         "emc_branch": "EMC-VI",
         "enter_principles": ["Math02-B", "Math02-C"],
-        "total_variation_distance": round(tv, 8),
-        "hellinger_affinity": round(affinity, 8),
-        "single_observation_min_bayes_error": round(e_star, 8),
+        "total_variation_distance": tv,
+        "hellinger_affinity": affinity,
+        "equal_prior_bayes_error": e_star,
+        "minimax_error_lower_bound": e_star,
+        "exact_minimax_error": None,
+        "prior_assumption": "EQUAL_PRIORS",
+        "single_observation_min_bayes_error": e_star,
         "m_replicates": m_replicates,
-        "m_replicate_min_bayes_error_lower_bound": round(min_error_m_lower_bound, 8),
-        "indistinguishable": tv < 1e-9,
+        "replicate_independence_assumption": "IID_OBSERVATIONS",
+        "m_replicate_min_bayes_error_lower_bound": min_error_m_lower_bound,
+        "indistinguishable": tv < 1e-12,
+        "applicable_rules": ["SEP-088", "SEP-089"],
     }
 
 
@@ -60,11 +84,16 @@ def empirical_sample_ambiguity_bound(
     n_bootstrap: int = 200,
     seed: int = 42,
 ) -> dict[str, object]:
-    """Estimate TV ambiguity bound e* = (1 - TV(P_0, P_1))/2 from finite samples with bootstrap CI."""
+    """Exploratory histogram plug-in TV ambiguity estimator with explicit binning caveats (`ALG-013`, `SEP-090`)."""
+    if isinstance(n_bins, bool) or not isinstance(n_bins, int) or n_bins < 2:
+        raise EpistemicInvariantError("n_bins must be an integer >= 2.")
+    if isinstance(n_bootstrap, bool) or not isinstance(n_bootstrap, int) or n_bootstrap < 1:
+        raise EpistemicInvariantError("n_bootstrap must be a positive integer >= 1.")
+
     x0 = np.asarray(samples_h0, dtype=float)
     x1 = np.asarray(samples_h1, dtype=float)
-    if x0.size < 4 or x1.size < 4 or n_bins < 2:
-        raise EpistemicInvariantError("empirical_sample_ambiguity_bound requires >= 4 observations per hypothesis.")
+    if x0.ndim != 1 or x1.ndim != 1 or x0.size < 4 or x1.size < 4:
+        raise EpistemicInvariantError("empirical_sample_ambiguity_bound requires 1-D samples of length >= 4.")
     if not (np.isfinite(x0).all() and np.isfinite(x1).all()):
         raise EpistemicInvariantError("Non-finite observations in empirical_sample_ambiguity_bound.")
 
@@ -73,10 +102,23 @@ def empirical_sample_ambiguity_bound(
     if hi <= lo:
         return {
             "algorithm": "EMAB",
+            "emc_branch": "EMC-VI",
+            "n_h0": int(x0.size),
+            "n_h1": int(x1.size),
+            "n_bins": n_bins,
+            "bin_edges": [lo, hi],
             "estimated_tv": 0.0,
             "estimated_min_bayes_error": 0.5,
             "min_bayes_error_ci95": [0.5, 0.5],
             "distribution_estimated": True,
+            "estimation_method": "HISTOGRAM_PLUGIN",
+            "observation_contract": "BINNED_SAMPLE",
+            "population_guarantee": False,
+            "binning_sensitive": True,
+            "interval_method": "PERCENTILE_BOOTSTRAP",
+            "interval_coverage_verified": False,
+            "prior_assumption": "EQUAL_PRIORS",
+            "applicable_rules": ["SEP-089", "SEP-090"],
         }
 
     edges = np.linspace(lo - 1e-9, hi + 1e-9, n_bins + 1)
@@ -105,8 +147,17 @@ def empirical_sample_ambiguity_bound(
         "n_h0": int(x0.size),
         "n_h1": int(x1.size),
         "n_bins": n_bins,
-        "estimated_tv": round(tv_pt, 6),
-        "estimated_min_bayes_error": round(err_pt, 6),
-        "min_bayes_error_ci95": [round(ci_lo, 6), round(ci_hi, 6)],
+        "bin_edges": [float(e) for e in edges.tolist()],
+        "estimated_tv": tv_pt,
+        "estimated_min_bayes_error": err_pt,
+        "min_bayes_error_ci95": [ci_lo, ci_hi],
         "distribution_estimated": True,
+        "estimation_method": "HISTOGRAM_PLUGIN",
+        "observation_contract": "BINNED_SAMPLE",
+        "population_guarantee": False,
+        "binning_sensitive": True,
+        "interval_method": "PERCENTILE_BOOTSTRAP",
+        "interval_coverage_verified": False,
+        "prior_assumption": "EQUAL_PRIORS",
+        "applicable_rules": ["SEP-089", "SEP-090"],
     }

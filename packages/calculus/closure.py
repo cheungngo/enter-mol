@@ -1,14 +1,37 @@
-"""EMC-XI & EMC-XII / Algorithms H & J — Enter Molecular Closure Deficit (EMCD, `SEP-080`)
-and Enter Molecular Counterexample Engine (EMCE, Section 18).
+"""EMC-XI & EMC-XII / Algorithms H & J — Enter Molecular Closure Deficit (EMCD, `SEP-080`, `SEP-099`)
+and Enter Molecular Counterexample Engine (EMCE, `ALG-014`, `ALG-015`, `ALG-016`).
 """
 from __future__ import annotations
 
 from dataclasses import dataclass
+import math
+import re
 from typing import Callable
 
 from entermol.core.schemas.lifted import EpistemicInvariantError
 
 VALID_PREMISE_STATES = frozenset({"verified", "missing", "contradicted", "incompatible"})
+
+_GENERIC_CLAIM_STOPWORDS = frozenset(
+    {
+        "always",
+        "never",
+        "every",
+        "implies",
+        "establishes",
+        "determines",
+        "predicts",
+        "higher",
+        "lower",
+        "under",
+        "measured",
+        "scientific",
+        "additional",
+        "increase",
+        "improves",
+        "similar",
+    }
+)
 
 
 @dataclass(frozen=True)
@@ -21,19 +44,26 @@ class PremiseCheckItem:
     def __post_init__(self) -> None:
         if self.state not in VALID_PREMISE_STATES:
             raise EpistemicInvariantError(f"Invalid premise state {self.state!r} on {self.premise_id!r}.")
-        if self.weight <= 0.0:
-            raise EpistemicInvariantError(f"Premise weight must be > 0 on {self.premise_id!r}.")
+        if isinstance(self.weight, bool) or not math.isfinite(float(self.weight)) or float(self.weight) < 0.0:
+            raise EpistemicInvariantError(f"Premise weight must be finite and nonnegative on {self.premise_id!r}.")
 
 
 def evaluate_closure_deficit(claim_id: str, premises: list[PremiseCheckItem]) -> dict[str, object]:
-    """Algorithm H (EMCD): Closed(C) = AND_i [v(p_i) == verified]; D(C) never overrides Closed(C)."""
+    """Algorithm H (EMCD): Closed(C) = AND_i [v(p_i) == verified]; zero weight never exempts a premise (`SEP-099`)."""
     if not premises:
         raise EpistemicInvariantError("evaluate_closure_deficit requires >= 1 required premise.")
     counts = {st: sum(1 for p in premises if p.state == st) for st in VALID_PREMISE_STATES}
-    strict_closed = counts["verified"] == len(premises)
-    total_w = sum(p.weight for p in premises)
-    unresolved_w = sum(p.weight for p in premises if p.state != "verified")
+    strict_closed = all(p.state == "verified" for p in premises)
+    total_w = sum(float(p.weight) for p in premises)
+    unresolved_w = sum(float(p.weight) for p in premises if p.state != "verified")
     completion_frac = counts["verified"] / float(len(premises))
+    normalized_deficit = (unresolved_w / total_w) if total_w > 0.0 else None
+
+    rules: list[str] = []
+    if not strict_closed:
+        rules.append("SEP-080")
+        if any(p.weight == 0.0 and p.state != "verified" for p in premises):
+            rules.append("SEP-099")
 
     return {
         "algorithm": "EMCD",
@@ -44,11 +74,11 @@ def evaluate_closure_deficit(claim_id: str, premises: list[PremiseCheckItem]) ->
         "missing": counts["missing"],
         "contradicted": counts["contradicted"],
         "incompatible": counts["incompatible"],
-        "completion_fraction": round(completion_frac, 4),
-        "weighted_closure_deficit": round(unresolved_w, 6),
-        "normalized_closure_deficit": round(unresolved_w / total_w, 6),
+        "completion_fraction": completion_frac,
+        "weighted_closure_deficit": unresolved_w,
+        "normalized_closure_deficit": normalized_deficit,
         "closed": strict_closed,
-        "applicable_rules": [] if strict_closed else ["SEP-080"],
+        "applicable_rules": rules,
         "bar_increment": 0,
     }
 
@@ -62,6 +92,7 @@ class RegisteredCounterexampleWitness:
     refuted_universal_assertion: str
     applicable_rule: str
     source_study_id: str
+    domain_keywords: tuple[str, ...] = ()
 
 
 BUILT_IN_COUNTEREXAMPLES: tuple[RegisteredCounterexampleWitness, ...] = (
@@ -73,6 +104,7 @@ BUILT_IN_COUNTEREXAMPLES: tuple[RegisteredCounterexampleWitness, ...] = (
         refuted_universal_assertion="High 2D Tanimoto similarity guarantees small potency change.",
         applicable_rule="SEP-004",
         source_study_id="EMOL03vE",
+        domain_keywords=("fingerprint", "tanimoto", "similarity", "cliff", "chembl204"),
     ),
     RegisteredCounterexampleWitness(
         witness_id="CE-SHIFT-EMOL03VQ",
@@ -82,6 +114,7 @@ BUILT_IN_COUNTEREXAMPLES: tuple[RegisteredCounterexampleWitness, ...] = (
         refuted_universal_assertion="Exchangeable split-conformal coverage persists unconditionally under scaffold shift.",
         applicable_rule="SEP-050",
         source_study_id="EMOL03vQ",
+        domain_keywords=("conformal", "coverage", "scaffold", "shift", "calibration"),
     ),
     RegisteredCounterexampleWitness(
         witness_id="CE-SINGLETON-OVERFIT",
@@ -91,6 +124,7 @@ BUILT_IN_COUNTEREXAMPLES: tuple[RegisteredCounterexampleWitness, ...] = (
         refuted_universal_assertion="Zero empirical fibre collision bound guarantees lower out-of-sample error.",
         applicable_rule="SEP-049",
         source_study_id="EMOL04vD",
+        domain_keywords=("structural", "conformer", "fitted-model", "singleton", "accuracy"),
     ),
     RegisteredCounterexampleWitness(
         witness_id="CE-BULK-VS-SINGLECELL",
@@ -100,6 +134,7 @@ BUILT_IN_COUNTEREXAMPLES: tuple[RegisteredCounterexampleWitness, ...] = (
         refuted_universal_assertion="Bulk tissue expression change recovers cell-type-specific directionality.",
         applicable_rule="SEP-032",
         source_study_id="EMOL03vP",
+        domain_keywords=("bulk", "cell-type-specific", "single-cell", "snrna", "expression"),
     ),
     RegisteredCounterexampleWitness(
         witness_id="CE-ALERT-NONTOXIC",
@@ -109,6 +144,7 @@ BUILT_IN_COUNTEREXAMPLES: tuple[RegisteredCounterexampleWitness, ...] = (
         refuted_universal_assertion="Presence of a 2D structural alert suffices to establish measured toxicity.",
         applicable_rule="SEP-055",
         source_study_id="EMOL03vO",
+        domain_keywords=("alert", "pains", "toxicity", "dili"),
     ),
     RegisteredCounterexampleWitness(
         witness_id="CE-SHARED-LINEAGE-25",
@@ -118,6 +154,7 @@ BUILT_IN_COUNTEREXAMPLES: tuple[RegisteredCounterexampleWitness, ...] = (
         refuted_universal_assertion="Three analyses on the same underlying dataset constitute three independent replications.",
         applicable_rule="SEP-061",
         source_study_id="EMOL03vY",
+        domain_keywords=("publications", "independent", "lineage", "replication"),
     ),
     RegisteredCounterexampleWitness(
         witness_id="CE-PARETO-CONST-AXIS",
@@ -127,6 +164,7 @@ BUILT_IN_COUNTEREXAMPLES: tuple[RegisteredCounterexampleWitness, ...] = (
         refuted_universal_assertion="Deterministic point-estimate Pareto membership establishes validated superiority.",
         applicable_rule="SEP-060",
         source_study_id="EMOL03vU",
+        domain_keywords=("pareto", "frontier", "superiority"),
     ),
 )
 
@@ -145,7 +183,9 @@ def find_counterexamples(
         "domain_size": len(in_dom),
         "counterexample_count": len(violators),
         "universal_claim_refuted_on_sample": len(violators) > 0,
+        "universal_claim_proven": False,
         "counterexamples": violators,
+        "applicable_rules": ["SEP-091", "SEP-092"],
     }
 
 
@@ -153,44 +193,85 @@ def minimize_counterexample(
     failing_subset: list[str],
     still_fails_fn: Callable[[list[str]], bool],
 ) -> list[str]:
-    """Delta-debugging 1-minimal counterexample reducer: remove any element not needed to trigger failure."""
-    if not failing_subset or not still_fails_fn(failing_subset):
-        raise EpistemicInvariantError("minimize_counterexample requires an initially failing non-empty subset.")
+    """Restarting single-deletion reducer guaranteeing 1-minimality (not global minimum cardinality, `ALG-015`, `SEP-098`)."""
     current = list(failing_subset)
-    idx = 0
-    while idx < len(current):
-        candidate = current[:idx] + current[idx + 1 :]
-        if candidate and still_fails_fn(candidate):
-            current = candidate
-        else:
-            idx += 1
-    return current
+    if not current or not still_fails_fn(current):
+        raise EpistemicInvariantError("Expected an initially failing non-empty subset.")
+
+    while True:
+        changed = False
+        for index in range(len(current)):
+            candidate = current[:index] + current[index + 1 :]
+            if candidate and still_fails_fn(candidate):
+                current = candidate
+                changed = True
+                break
+        if not changed:
+            return current
 
 
 def challenge_universal_statement(query: str) -> list[dict[str, object]]:
-    """Match a proposed universal scientific statement against registered counterexample witnesses."""
-    ql = query.lower()
+    """Retrieve registered candidate counterexample witnesses matching `query`; returns `[]` when unmatched (`ALG-014`)."""
+    if not isinstance(query, str) or not query.strip():
+        return []
+    ql = query.strip().lower()
+    query_words = {
+        tok
+        for tok in re.split(r"[^a-z0-9_-]+", ql)
+        if len(tok) >= 4 and tok not in _GENERIC_CLAIM_STOPWORDS
+    }
+
     matched: list[dict[str, object]] = []
     for w in BUILT_IN_COUNTEREXAMPLES:
-        tokens = [tok for tok in w.target_claim_pattern.lower().split() if len(tok) >= 5]
-        if any(tok in ql for tok in tokens) or w.source_study_id.lower() in ql:
+        exact_id_hit = w.witness_id.lower() in ql or w.source_study_id.lower() in ql
+        exact_pattern_hit = w.target_claim_pattern.lower() in ql
+        kw_hits = [kw for kw in w.domain_keywords if kw in query_words or kw in ql]
+        if exact_id_hit or exact_pattern_hit or len(kw_hits) >= 1:
             matched.append(
                 {
                     "witness_id": w.witness_id,
                     "target_claim_pattern": w.target_claim_pattern,
                     "domain_entity": w.domain_entity,
-                    "observed_facts": w.observed_facts,
+                    "observed_facts": dict(w.observed_facts),
                     "refuted_universal_assertion": w.refuted_universal_assertion,
                     "applicable_rule": w.applicable_rule,
                     "source_study_id": w.source_study_id,
+                    "matched_keywords": kw_hits,
+                    "retrieval_role": "CANDIDATE_WITNESS",
+                    "logical_evaluation": "VERIFIED_REGISTERED_STATEMENT" if exact_pattern_hit else "PENDING_PREDICATE_CHECK",
                 }
             )
-    return matched or [
-        {
-            "witness_id": w.witness_id,
-            "target_claim_pattern": w.target_claim_pattern,
-            "applicable_rule": w.applicable_rule,
-            "source_study_id": w.source_study_id,
-        }
-        for w in BUILT_IN_COUNTEREXAMPLES[:3]
-    ]
+    return matched
+
+
+def evaluate_claim_counterexamples(
+    query: str,
+    records: list[dict[str, object]] | None = None,
+    in_domain_fn: Callable[[dict[str, object]], bool] | None = None,
+    predicate_fn: Callable[[dict[str, object]], bool] | None = None,
+) -> dict[str, object]:
+    """Two-stage Section 7 counterexample pipeline separating candidate retrieval from predicate refutation (`SEP-091`, `SEP-092`)."""
+    candidates = challenge_universal_statement(query)
+    verified: list[dict[str, object]] = []
+    logical_eval = "NOT_EVALUATED"
+
+    if records is not None and in_domain_fn is not None and predicate_fn is not None:
+        sample_check = find_counterexamples(records, in_domain_fn, predicate_fn)
+        verified = list(sample_check["counterexamples"])  # type: ignore[arg-type]
+        logical_eval = "REFUTED_ON_DOMAIN_SAMPLE" if verified else "NO_SAMPLE_VIOLATION_OBSERVED"
+    elif candidates:
+        logical_eval = "PENDING"
+
+    retrieval_status = "CANDIDATES_FOUND" if candidates else "NO_MATCH"
+    return {
+        "algorithm": "EMCE",
+        "query": query,
+        "retrieval_status": retrieval_status,
+        "logical_evaluation": logical_eval,
+        "candidate_witnesses": candidates,
+        "verified_counterexamples": verified,
+        "claim_refuted": len(verified) > 0,
+        "claim_proven": False,
+        "applicable_rules": ["SEP-091", "SEP-092"],
+        "bar_increment": 0,
+    }

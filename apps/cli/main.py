@@ -1,4 +1,4 @@
-"""EnterMol v0.8.0 (`ENTER-MOL-Λ5` · `EC-2026 · EMOL04–EMOL08`) command-line research interface (`entermol`)."""
+"""EnterMol v0.9.0 (`ENTER-MOL-Λ6` · `EC-2026 · EMOL04–EMOL09`) command-line research interface (`entermol`)."""
 from __future__ import annotations
 
 import argparse
@@ -56,11 +56,11 @@ ALL_12_MODES = [m.value for m in ReasoningMode]
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="entermol",
-        description="λ EnterMol v0.8.0 (ENTER-MOL-Λ5 · EC-2026 · EMOL04–EMOL08) — TRACE & Enter Molecular Calculus CLI",
+        description="λ EnterMol v0.9.0 (ENTER-MOL-Λ6 · EC-2026 · EMOL04–EMOL09) — TRACE & Enter Molecular Calculus CLI",
     )
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    p_ver = sub.add_parser("verify-ledger", help="Verify registry integrity, SEP-001..080, executable EMC formulas, and AST epistemic guards")
+    p_ver = sub.add_parser("verify-ledger", help="Verify registry integrity, SEP-001..100, executable EMC formulas, and AST epistemic guards")
     p_ver.add_argument("--strict", action="store_true", help="Verify strict edge endpoint closure across all 23 collections")
 
     p_reg = sub.add_parser("registry", help="Registry inspection and validation")
@@ -175,10 +175,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_trace.add_argument("--endpoint", default="pKi_human_target", help="Registered endpoint identifier")
     p_trace.add_argument("--host", default="HOST-BIOCHEM-HUMAN-PKI", help="Registered scientific host identifier")
     p_trace.add_argument("--representation", default="REP-R2", help="Representation rung ID")
-    p_trace.add_argument("--loss", default="squared_error", choices=["squared_error", "absolute_error", "binary_01"])
+    p_trace.add_argument("--loss", default="squared_error", choices=["squared_error", "rmse", "absolute_error", "minimax_error", "classification_error"])
     p_trace.add_argument("--claim-id", default="CLAIM-TRACE-EMOL08")
     p_trace.add_argument("--nominal-coverage", type=float, default=0.90)
-    p_trace.add_argument("--observed-coverage", type=float, default=0.7354)
+    p_trace.add_argument("--observed-coverage", type=float, default=None, help="Optional user-reported observed coverage (defaults to None / UNEVALUATED)")
+    p_trace.add_argument("--demo", action="store_true", help="Explicitly run synthetic demonstration fixture (SYNTHETIC_FIXTURE / DEMONSTRATION_ONLY)")
     p_trace.add_argument("--observations", type=Path, default=None, help="Optional JSON list of observation dicts")
     p_trace.add_argument("--output", type=Path, default=None, help="Optional path to export trace_certificate.json")
 
@@ -201,6 +202,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("manuscripts", help="List all 18 registered EMC01-A..EMC06-C mathematical manuscript specifications")
     sub.add_parser("namespaces", help="List all 36 M01..M36 logical scientific modules")
+    sub.add_parser("contracts", help="Inspect Λ6 typed AlgorithmContracts, ScientificStatus enum, and enter.grok.me principles")
 
     return parser
 
@@ -502,25 +504,27 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "trace":
         from entermol.calculus.trace import TRACE
 
-        if args.observations is not None and args.observations.exists():
-            obs = json.loads(args.observations.read_text(encoding="utf-8"))
+        if args.observations is not None:
+            # Strict file validation: raises FileNotFoundError if missing (ALG-001 / SEP-081)
+            problem = TRACE.problem(
+                endpoint=args.endpoint,
+                host=args.host,
+                observations=args.observations,
+                representation=args.representation,
+                loss=args.loss,
+                claim_id=args.claim_id,
+                nominal_coverage=args.nominal_coverage,
+                observed_coverage=args.observed_coverage,
+            )
         else:
-            obs = [
-                {"id": "REC-1", "smiles": "C[C@H](O)c1ccccc1", "rep_key": "ACHIRAL_PHENYLETHANOL", "y": 8.4, "split": "train"},
-                {"id": "REC-2", "smiles": "C[C@@H](O)c1ccccc1", "rep_key": "ACHIRAL_PHENYLETHANOL", "y": 5.1, "split": "test"},
-                {"id": "REC-3", "smiles": "CCc1ccccc1", "rep_key": "ACHIRAL_ETHYLBENZENE", "y": 4.9, "split": "train"},
-                {"id": "REC-4", "smiles": "CCCc1ccccc1", "rep_key": "ACHIRAL_PROPYLBENZENE", "y": 5.3, "split": "test"},
-            ]
-        problem = TRACE.problem(
-            endpoint=args.endpoint,
-            host=args.host,
-            observations=obs,
-            representation=args.representation,
-            loss=args.loss,
-            claim_id=args.claim_id,
-            nominal_coverage=args.nominal_coverage,
-            observed_coverage=args.observed_coverage,
-        )
+            # Explicit demonstration mode permanently labelled SYNTHETIC_FIXTURE / DEMONSTRATION_ONLY
+            problem = TRACE.demo(
+                endpoint=args.endpoint,
+                host=args.host,
+                representation=args.representation,
+                loss=args.loss,
+                claim_id=args.claim_id,
+            )
         report = (
             problem.audit_identity()
             .audit_measurement()
@@ -685,6 +689,26 @@ def main(argv: list[str] | None = None) -> int:
 
         mods = list_all_logical_modules()
         print(json.dumps({"modules": mods, "count": len(mods), "bar_increment": 0}, indent=2))
+        return 0
+
+    if args.cmd == "contracts":
+        from entermol.calculus.contracts import (
+            ALGORITHM_CONTRACTS,
+            ENTER_GROK_EXECUTABLE_PRINCIPLES,
+            ScientificStatus,
+        )
+
+        print(
+            json.dumps(
+                {
+                    "contracts": {k: v.to_dict() for k, v in ALGORITHM_CONTRACTS.items()},
+                    "scientific_statuses": [s.value for s in ScientificStatus],
+                    "enter_grok_principles": list(ENTER_GROK_EXECUTABLE_PRINCIPLES),
+                    "bar_increment": 0,
+                },
+                indent=2,
+            )
+        )
         return 0
 
     return 1

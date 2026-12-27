@@ -1,0 +1,28 @@
+- id: EMRL1-R0
+  rung: R0
+  schema: EMRL/1.0
+  definition: Basic chemical identity and elemental composition
+- id: EMRL1-R1
+  rung: R1
+  schema: EMRL/1.0
+  definition: Bulk physicochemical descriptors (MW, cLogP, TPSA, HBD/HBA)
+- id: EMRL1-R2
+  rung: R2
+  schema: EMRL/1.0
+  definition: Standard chirality-blind 2D topological fingerprints
+- id: EMRL1-R3
+  rung: R3
+  schema: EMRL/1.0
+  definition: Stereochemistry-aware 2D molecular representation
+- id: EMRL1-R4
+  rung: R4
+  schema: EMRL/1.0
+  definition: Static 3D conformer or co-folded complex coordinates
+- id: EMRL1-R5
+  rung: R5
+  schema: EMRL/1.0
+  definition: Multi-state 3D conformational ensemble observations
+- id: EMRL1-R6
+  rung: R6
+  schema: EMRL/1.0
+  definition: Full molecular + experimental assay/target measurement context

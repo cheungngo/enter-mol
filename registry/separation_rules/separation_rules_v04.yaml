@@ -801,3 +801,204 @@
   permitted_target:
   - PRIORITIZED_CLOSURE_DEFICIT
   allocated_in: v0.8.0_lambda5 (EC-2026 EMOL04-EMOL08 SEP-069..080)
+- id: RULE-SEP-081
+  rule_id: SEP-081
+  axiom: Missing input != Synthetic fixture
+  description: Missing, misspelled, or unreadable observation files must raise an
+    explicit error and never fall back to synthetic demonstration fixtures.
+  source_type: MISSING_INPUT_SOURCE
+  prohibited_target: EMPIRICAL_SCIENTIFIC_CERTIFICATE
+  permitted_target:
+  - EXPLICIT_FILE_ERROR
+  allocated_in: v0.9.0_lambda6 (EC-2026 EMOL09 Scientific Correctness Audit SEP-081..100)
+- id: RULE-SEP-082
+  rule_id: SEP-082
+  axiom: Named host != Registered host
+  description: Providing a non-empty host identifier string does not establish that
+    the scientific host is registered in ScientificRegistry.
+  source_type: UNVERIFIED_HOST_NAME
+  prohibited_target: REGISTERED_SCIENTIFIC_HOST
+  permitted_target:
+  - UNREGISTERED_HOST_REFERENCE
+  allocated_in: v0.9.0_lambda6 (EC-2026 EMOL09 Scientific Correctness Audit SEP-081..100)
+- id: RULE-SEP-083
+  rule_id: SEP-083
+  axiom: Conditional compatibility != Verified compatibility
+  description: A CONDITIONAL host compatibility state cannot satisfy a strict premise
+    check unless the required bridging conditions are explicitly verified.
+  source_type: CONDITIONAL_HOST_ALIGNMENT
+  prohibited_target: VERIFIED_HOST_COMPATIBILITY
+  permitted_target:
+  - CONDITIONAL_HOST_OBSTRUCTION
+  allocated_in: v0.9.0_lambda6 (EC-2026 EMOL09 Scientific Correctness Audit SEP-081..100)
+- id: RULE-SEP-084
+  rule_id: SEP-084
+  axiom: Censored measurement != Exact measurement
+  description: Left-, right-, or interval-censored assay records (< or > qualifiers)
+    must not be pooled as exact point measurements in point-valued fibre bounds.
+  source_type: CENSORED_ASSAY_RECORD
+  prohibited_target: EXACT_POINT_MEASUREMENT
+  permitted_target:
+  - INTERVAL_OR_EXCLUDED_CENSORED_RECORD
+  allocated_in: v0.9.0_lambda6 (EC-2026 EMOL09 Scientific Correctness Audit SEP-081..100)
+- id: RULE-SEP-085
+  rule_id: SEP-085
+  axiom: Missing representation != Unique representation
+  description: Rows lacking an explicit representation key must be rejected rather
+    than assigned fabricated singleton keys (K0, X0, O0) that mask collisions.
+  source_type: MISSING_REPRESENTATION_KEY
+  prohibited_target: ARTIFICIAL_SINGLETON_FIBRE
+  permitted_target:
+  - INVALID_OBSERVATION_RECORD
+  allocated_in: v0.9.0_lambda6 (EC-2026 EMOL09 Scientific Correctness Audit SEP-081..100)
+- id: RULE-SEP-086
+  rule_id: SEP-086
+  axiom: Sample risk contrast != Recoverability deficit
+  description: R*(Y|O) - R*(Y|X) is an empirical risk contrast and may only be reported
+    as a recoverability deficit Delta_rec when sigma(O) subseteq sigma(X) is verified.
+  source_type: NON_NESTED_RISK_CONTRAST
+  prohibited_target: BAYES_RECOVERABILITY_DEFICIT
+  permitted_target:
+  - EMPIRICAL_RISK_CONTRAST
+  allocated_in: v0.9.0_lambda6 (EC-2026 EMOL09 Scientific Correctness Audit SEP-081..100)
+- id: RULE-SEP-087
+  rule_id: SEP-087
+  axiom: Ordered representation != Nested information
+  description: Assigning representations to rungs R0..R8 does not establish information
+    refinement or non-negative information gain without partition verification.
+  source_type: CONVENTIONAL_RUNG_ORDER
+  prohibited_target: VERIFIED_INFORMATION_REFINEMENT
+  permitted_target:
+  - NON_NESTED_REPRESENTATION_COMPARISON
+  allocated_in: v0.9.0_lambda6 (EC-2026 EMOL09 Scientific Correctness Audit SEP-081..100)
+- id: RULE-SEP-088
+  rule_id: SEP-088
+  axiom: Rounded display value != Computational value
+  description: Intermediate display rounding must never be fed back into downstream
+    variance, RMSE^2, or Pythagorean identity calculations.
+  source_type: DISPLAY_ROUNDED_QUANTITY
+  prohibited_target: DOWNSTREAM_ALGEBRAIC_OPERAND
+  permitted_target:
+  - FORMATTED_DISPLAY_SUMMARY
+  allocated_in: v0.9.0_lambda6 (EC-2026 EMOL09 Scientific Correctness Audit SEP-081..100)
+- id: RULE-SEP-089
+  rule_id: SEP-089
+  axiom: Equal-prior Bayes error != Exact minimax error
+  description: (1 - TV(P0, P1))/2 is the equal-prior optimal Bayes error and a minimax
+    lower bound, not the exact randomized minimax error under asymmetric laws.
+  source_type: EQUAL_PRIOR_BAYES_ERROR
+  prohibited_target: EXACT_ASYMMETRIC_MINIMAX_ERROR
+  permitted_target:
+  - EQUAL_PRIOR_BAYES_AND_MINIMAX_LOWER_BOUND
+  allocated_in: v0.9.0_lambda6 (EC-2026 EMOL09 Scientific Correctness Audit SEP-081..100)
+- id: RULE-SEP-090
+  rule_id: SEP-090
+  axiom: Histogram estimate != Population distribution
+  description: Binned plug-in total-variation estimates depend on discretization boundaries
+    and finite samples and do not establish population discrimination limits.
+  source_type: HISTOGRAM_PLUGIN_TV
+  prohibited_target: POPULATION_TV_DISCRIMINATION_LIMIT
+  permitted_target:
+  - BINNED_SAMPLE_EXPLORATORY_ESTIMATE
+  allocated_in: v0.9.0_lambda6 (EC-2026 EMOL09 Scientific Correctness Audit SEP-081..100)
+- id: RULE-SEP-091
+  rule_id: SEP-091
+  axiom: Candidate witness != Verified counterexample
+  description: Keyword or study-ID retrieval surfaces candidate counterexample records,
+    which require domain and predicate verification before refuting a claim.
+  source_type: RETRIEVED_CANDIDATE_WITNESS
+  prohibited_target: LOGICAL_CLAIM_REFUTATION
+  permitted_target:
+  - CANDIDATE_WITNESS_FOR_PREDICATE_CHECK
+  allocated_in: v0.9.0_lambda6 (EC-2026 EMOL09 Scientific Correctness Audit SEP-081..100)
+- id: RULE-SEP-092
+  rule_id: SEP-092
+  axiom: No counterexample found != Universal proof
+  description: Absence of a matching counterexample in a finite registry never proves
+    a universal scientific statement.
+  source_type: EMPTY_COUNTEREXAMPLE_SEARCH
+  prohibited_target: UNIVERSAL_CLAIM_PROOF
+  permitted_target:
+  - NO_REGISTERED_REFUTATION_FOUND
+  allocated_in: v0.9.0_lambda6 (EC-2026 EMOL09 Scientific Correctness Audit SEP-081..100)
+- id: RULE-SEP-093
+  rule_id: SEP-093
+  axiom: Reported coverage != Verified calibration
+  description: A bare user-supplied scalar coverage figure without provenance counts
+    and run identifiers is USER_REPORTED, not verified calibration evidence.
+  source_type: UNPROVENANCED_COVERAGE_SCALAR
+  prohibited_target: VERIFIED_CALIBRATION_PREMISE
+  permitted_target:
+  - USER_REPORTED_CALIBRATION_SUMMARY
+  allocated_in: v0.9.0_lambda6 (EC-2026 EMOL09 Scientific Correctness Audit SEP-081..100)
+- id: RULE-SEP-094
+  rule_id: SEP-094
+  axiom: Unperformed audit != Successful audit
+  description: Skipped identity, comparability, or calibration stages must remain
+    UNEVALUATED and never default to VERIFIED in a scientific certificate.
+  source_type: UNPERFORMED_AUDIT_STAGE
+  prohibited_target: VERIFIED_AUDIT_STATUS
+  permitted_target:
+  - UNEVALUATED_STAGE_STATUS
+  allocated_in: v0.9.0_lambda6 (EC-2026 EMOL09 Scientific Correctness Audit SEP-081..100)
+- id: RULE-SEP-095
+  rule_id: SEP-095
+  axiom: Cached result != Current-input result
+  description: Mutating problem observations or parameters invalidates prior stage
+    caches; certificates must bind all stages to one immutable input snapshot digest.
+  source_type: STALE_STAGE_CACHE
+  prohibited_target: CURRENT_SNAPSHOT_CERTIFICATE
+  permitted_target:
+  - INVALIDATED_CACHE_RECOMPUTATION
+  allocated_in: v0.9.0_lambda6 (EC-2026 EMOL09 Scientific Correctness Audit SEP-081..100)
+- id: RULE-SEP-096
+  rule_id: SEP-096
+  axiom: Zero empirical error != Zero population uncertainty
+  description: Zero empirical fibre collision loss on a finite sample (e.g. singleton
+    conformer coordinates) does not imply zero out-of-sample uncertainty.
+  source_type: ZERO_SAMPLE_FIBRE_LOSS
+  prohibited_target: ZERO_POPULATION_UNCERTAINTY
+  permitted_target:
+  - SAMPLE_SINGLETON_OBSERVATION
+  allocated_in: v0.9.0_lambda6 (EC-2026 EMOL09 Scientific Correctness Audit SEP-081..100)
+- id: RULE-SEP-097
+  rule_id: SEP-097
+  axiom: Resolution identifier != Versioned observation contract
+  description: Rung labels such as R1 carry distinct definitions across historical
+    schemas (EMRL/1.0 physchem vs EMRL/2.0 connectivity) and require explicit schema
+    versioning.
+  source_type: UNVERSIONED_RUNG_LABEL
+  prohibited_target: CROSS_SCHEMA_REPRESENTATION_EQUIVALENCE
+  permitted_target:
+  - SCHEMA_VERSIONED_REPRESENTATION
+  allocated_in: v0.9.0_lambda6 (EC-2026 EMOL09 Scientific Correctness Audit SEP-081..100)
+- id: RULE-SEP-098
+  rule_id: SEP-098
+  axiom: One-minimal witness != Globally smallest witness
+  description: Restarting single-deletion delta debugging guarantees 1-minimality
+    under single-element removal, not global minimum-cardinality witness size.
+  source_type: ONE_MINIMAL_FAILING_SUBSET
+  prohibited_target: GLOBAL_MINIMUM_CARDINALITY_WITNESS
+  permitted_target:
+  - ONE_MINIMAL_COUNTEREXAMPLE_SUBSET
+  allocated_in: v0.9.0_lambda6 (EC-2026 EMOL09 Scientific Correctness Audit SEP-081..100)
+- id: RULE-SEP-099
+  rule_id: SEP-099
+  axiom: Zero descriptive weight != Optional premise
+  description: Assigning weight w_i = 0 in descriptive deficit D(C) removes prioritization
+    weight only and never exempts a required premise from strict Boolean closure.
+  source_type: ZERO_WEIGHT_REQUIRED_PREMISE
+  prohibited_target: EXEMPT_OPTIONAL_PREMISE
+  permitted_target:
+  - STRICT_BOOLEAN_REQUIRED_PREMISE
+  allocated_in: v0.9.0_lambda6 (EC-2026 EMOL09 Scientific Correctness Audit SEP-081..100)
+- id: RULE-SEP-100
+  rule_id: SEP-100
+  axiom: Completed computation != Established scientific conclusion
+  description: Successful pipeline execution without runtime exceptions establishes
+    computational completion only, not verified scientific recovery or closure.
+  source_type: PIPELINE_EXECUTION_COMPLETION
+  prohibited_target: ESTABLISHED_SCIENTIFIC_CONCLUSION
+  permitted_target:
+  - TYPED_TRACE_CERTIFICATE_WITH_OBSTRUCTIONS
+  allocated_in: v0.9.0_lambda6 (EC-2026 EMOL09 Scientific Correctness Audit SEP-081..100)

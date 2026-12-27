@@ -1,6 +1,6 @@
-# EnterMol v0.8.0 (`ENTER-MOL-Λ5`) — 80 Executable Epistemic Separation Rules (`SEP-001`..`SEP-080`)
+# EnterMol v0.9.0 (`ENTER-MOL-Λ6`) — 100 Executable Epistemic Separation Rules (`SEP-001`..`SEP-100`)
 
-Every claim, bridge, adapter output, and `TRACE` scientific certificate in EnterMol v0.8.0 is audited against all 80 executable separation rules with `BAR_INCREMENT = 0` and `automatic_resolution = False`.
+Every claim, bridge, adapter output, algorithm contract, and `TRACE` 2.0 scientific certificate in EnterMol v0.9.0 is audited against all 100 executable separation rules with `BAR_INCREMENT = 0` and `automatic_resolution = False`.
 
 | Rule ID | Axiom | Source Type | Prohibited Target | Permitted Target(s) |
 |---|---|---|---|---|
@@ -84,3 +84,23 @@ Every claim, bridge, adapter output, and `TRACE` scientific certificate in Enter
 | `SEP-078` | Public patent overlap != Legal freedom-to-operate | `PATENT_COMPOUND_MATCH` | `LEGAL_FREEDOM_TO_OPERATE` | `PRIOR_ART_PROVENANCE` |
 | `SEP-079` | Noncommuting pipeline order != Order-invariant benchmark | `NONCOMMUTING_WORKFLOW` | `PIPELINE_INVARIANT_CLAIM` | `ORDER_CONDITIONED_RESULT` |
 | `SEP-080` | Partial premise completion != Scientific closure | `PARTIAL_PREMISE_COMPLETION` | `STRICT_SCIENTIFIC_CLOSURE` | `PRIORITIZED_CLOSURE_DEFICIT` |
+| `SEP-081` | Missing input != Synthetic fixture | `MISSING_INPUT_SOURCE` | `EMPIRICAL_SCIENTIFIC_CERTIFICATE` | `EXPLICIT_FILE_ERROR` |
+| `SEP-082` | Named host != Registered host | `UNVERIFIED_HOST_NAME` | `REGISTERED_SCIENTIFIC_HOST` | `UNREGISTERED_HOST_REFERENCE` |
+| `SEP-083` | Conditional compatibility != Verified compatibility | `CONDITIONAL_HOST_ALIGNMENT` | `VERIFIED_HOST_COMPATIBILITY` | `CONDITIONAL_HOST_OBSTRUCTION` |
+| `SEP-084` | Censored measurement != Exact measurement | `CENSORED_ASSAY_RECORD` | `EXACT_POINT_MEASUREMENT` | `INTERVAL_OR_EXCLUDED_CENSORED_RECORD` |
+| `SEP-085` | Missing representation != Unique representation | `MISSING_REPRESENTATION_KEY` | `ARTIFICIAL_SINGLETON_FIBRE` | `INVALID_OBSERVATION_RECORD` |
+| `SEP-086` | Sample risk contrast != Recoverability deficit | `NON_NESTED_RISK_CONTRAST` | `BAYES_RECOVERABILITY_DEFICIT` | `EMPIRICAL_RISK_CONTRAST` |
+| `SEP-087` | Ordered representation != Nested information | `CONVENTIONAL_RUNG_ORDER` | `VERIFIED_INFORMATION_REFINEMENT` | `NON_NESTED_REPRESENTATION_COMPARISON` |
+| `SEP-088` | Rounded display value != Computational value | `DISPLAY_ROUNDED_QUANTITY` | `DOWNSTREAM_ALGEBRAIC_OPERAND` | `FORMATTED_DISPLAY_SUMMARY` |
+| `SEP-089` | Equal-prior Bayes error != Exact minimax error | `EQUAL_PRIOR_BAYES_ERROR` | `EXACT_ASYMMETRIC_MINIMAX_ERROR` | `EQUAL_PRIOR_BAYES_AND_MINIMAX_LOWER_BOUND` |
+| `SEP-090` | Histogram estimate != Population distribution | `HISTOGRAM_PLUGIN_TV` | `POPULATION_TV_DISCRIMINATION_LIMIT` | `BINNED_SAMPLE_EXPLORATORY_ESTIMATE` |
+| `SEP-091` | Candidate witness != Verified counterexample | `RETRIEVED_CANDIDATE_WITNESS` | `LOGICAL_CLAIM_REFUTATION` | `CANDIDATE_WITNESS_FOR_PREDICATE_CHECK` |
+| `SEP-092` | No counterexample found != Universal proof | `EMPTY_COUNTEREXAMPLE_SEARCH` | `UNIVERSAL_CLAIM_PROOF` | `NO_REGISTERED_REFUTATION_FOUND` |
+| `SEP-093` | Reported coverage != Verified calibration | `UNPROVENANCED_COVERAGE_SCALAR` | `VERIFIED_CALIBRATION_PREMISE` | `USER_REPORTED_CALIBRATION_SUMMARY` |
+| `SEP-094` | Unperformed audit != Successful audit | `UNPERFORMED_AUDIT_STAGE` | `VERIFIED_AUDIT_STATUS` | `UNEVALUATED_STAGE_STATUS` |
+| `SEP-095` | Cached result != Current-input result | `STALE_STAGE_CACHE` | `CURRENT_SNAPSHOT_CERTIFICATE` | `INVALIDATED_CACHE_RECOMPUTATION` |
+| `SEP-096` | Zero empirical error != Zero population uncertainty | `ZERO_SAMPLE_FIBRE_LOSS` | `ZERO_POPULATION_UNCERTAINTY` | `SAMPLE_SINGLETON_OBSERVATION` |
+| `SEP-097` | Resolution identifier != Versioned observation contract | `UNVERSIONED_RUNG_LABEL` | `CROSS_SCHEMA_REPRESENTATION_EQUIVALENCE` | `SCHEMA_VERSIONED_REPRESENTATION` |
+| `SEP-098` | One-minimal witness != Globally smallest witness | `ONE_MINIMAL_FAILING_SUBSET` | `GLOBAL_MINIMUM_CARDINALITY_WITNESS` | `ONE_MINIMAL_COUNTEREXAMPLE_SUBSET` |
+| `SEP-099` | Zero descriptive weight != Optional premise | `ZERO_WEIGHT_REQUIRED_PREMISE` | `EXEMPT_OPTIONAL_PREMISE` | `STRICT_BOOLEAN_REQUIRED_PREMISE` |
+| `SEP-100` | Completed computation != Established scientific conclusion | `PIPELINE_EXECUTION_COMPLETION` | `ESTABLISHED_SCIENTIFIC_CONCLUSION` | `TYPED_TRACE_CERTIFICATE_WITH_OBSTRUCTIONS` |

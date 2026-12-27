@@ -1,0 +1,36 @@
+- id: EMRL2-R0
+  rung: R0
+  schema: EMRL/2.0
+  definition: Composition
+- id: EMRL2-R1
+  rung: R1
+  schema: EMRL/2.0
+  definition: Connectivity
+- id: EMRL2-R2
+  rung: R2
+  schema: EMRL/2.0
+  definition: Fingerprint
+- id: EMRL2-R3
+  rung: R3
+  schema: EMRL/2.0
+  definition: Stereochemical representation
+- id: EMRL2-R4
+  rung: R4
+  schema: EMRL/2.0
+  definition: Existing structural observation
+- id: EMRL2-R5
+  rung: R5
+  schema: EMRL/2.0
+  definition: Existing ensemble distribution
+- id: EMRL2-R6
+  rung: R6
+  schema: EMRL/2.0
+  definition: Assay context
+- id: EMRL2-R7
+  rung: R7
+  schema: EMRL/2.0
+  definition: Cellular context
+- id: EMRL2-R8
+  rung: R8
+  schema: EMRL/2.0
+  definition: Organism-level evidence

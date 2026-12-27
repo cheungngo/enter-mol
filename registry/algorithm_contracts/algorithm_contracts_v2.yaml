@@ -1,0 +1,186 @@
+- id: CONTRACT-TRACE
+  algorithm_id: TRACE
+  version: 2.0.0
+  required_inputs:
+  - endpoint
+  - host
+  - non_empty_observations_with_rep_key
+  - loss
+  mathematical_assumptions:
+  - Exact non-censored measurements for point-valued fibre bounds
+  - Immutable input snapshot digest across all audit stages
+  required_premises:
+  - PREM-HOST
+  - PREM-IDENTITY
+  - PREM-TEMPORAL-SPLIT
+  - PREM-SHIFT-CALIBRATION
+  - PREM-INDEPENDENT-REPLICATION
+  established_quantities:
+  - Loss-matched observed-sample fibre lower bound
+  - Nested squared-loss recoverability deficit (when sigma(O) subseteq sigma(X))
+  - Strict Boolean premise closure and open obstruction ledger
+  does_not_establish:
+  - Population Bayes error lower bound
+  - Clinical readiness or dosing safety
+  - Compatibility of unregistered or unverified conditional hosts
+  failure_states:
+  - INVALID_INPUT
+  - UNEVALUATED
+  - PARTIAL
+  - CONTRADICTED
+  - INCOMPATIBLE
+  - DEMONSTRATION_ONLY
+  bar_increment: 0
+- id: CONTRACT-EMOC
+  algorithm_id: EMOC
+  version: 2.0.0
+  required_inputs:
+  - stages_ge_2
+  - targets
+  - loss
+  mathematical_assumptions:
+  - Deterministic compression O_{k+1} = g(O_k) verified via partition refinement
+  required_premises:
+  - Equal sample support across stages
+  established_quantities:
+  - Full-precision empirical risk trajectory and verified compression monotonicity
+  does_not_establish:
+  - Compression monotonicity on non-nested transitions
+  - Population risk monotonicity
+  failure_states:
+  - UNEVALUATED
+  - CONTRADICTED
+  bar_increment: 0
+- id: CONTRACT-MRD
+  algorithm_id: MRD
+  version: 2.0.0
+  required_inputs:
+  - fine_keys_x
+  - reduced_keys_o
+  - targets_y
+  mathematical_assumptions:
+  - sigma(O) subseteq sigma(X) verified by exact partition refinement
+  - Squared-error loss
+  required_premises:
+  - Finite numeric targets of length >= 2
+  established_quantities:
+  - Pythagorean empirical recoverability deficit E_hat[(E_hat[Y|X] - E_hat[Y|O])^2]
+  does_not_establish:
+  - Recoverability deficit when partitions are non-nested
+  - Generalization gap of fitted models
+  failure_states:
+  - NOT_IDENTIFIABLE
+  - NUMERICAL_FAILURE
+  bar_increment: 0
+- id: CONTRACT-EMRL
+  algorithm_id: EMRL
+  version: 2.0.0
+  required_inputs:
+  - rung_keys
+  - targets_y
+  - positive_incremental_costs
+  mathematical_assumptions:
+  - Versioned representation contract EMRL/2.0
+  - Explicit per-edge refinement check
+  required_premises:
+  - Strictly positive finite incremental costs
+  established_quantities:
+  - Verified partial-order refinement gains and cost-adjusted information efficiency
+  does_not_establish:
+  - Automatic nesting from rung label order R0..R8
+  failure_states:
+  - PARTIAL
+  - INVALID_INPUT
+  bar_increment: 0
+- id: CONTRACT-EMAB
+  algorithm_id: EMAB
+  version: 2.0.0
+  required_inputs:
+  - valid_1d_probability_distributions_or_samples
+  - positive_int_m_replicates
+  mathematical_assumptions:
+  - Equal prior probabilities pi_0 = pi_1 = 0.5
+  - IID replicates for Hellinger power bound
+  required_premises:
+  - Normalized finite non-negative probability vectors
+  established_quantities:
+  - Equal-prior Bayes discrimination error and minimax error lower bound
+  does_not_establish:
+  - Exact randomized minimax error under asymmetric distributions
+  - Unbinned population TV from histogram plugin
+  failure_states:
+  - INVALID_INPUT
+  - PARTIAL
+  bar_increment: 0
+- id: CONTRACT-EMCE
+  algorithm_id: EMCE
+  version: 2.0.0
+  required_inputs:
+  - query_or_domain_records
+  - predicate_fn
+  mathematical_assumptions:
+  - Deterministic failure predicate for 1-minimal delta-debugging reduction
+  required_premises:
+  - Domain membership D(x) verified prior to predicate negation not P(x)
+  established_quantities:
+  - 1-minimal finite counterexample subsets and two-stage candidate vs verified refutation
+    status
+  does_not_establish:
+  - Universal truth when zero counterexamples are found
+  - Global minimum-cardinality witness
+  failure_states:
+  - UNEVALUATED
+  bar_increment: 0
+- id: CONTRACT-EMCD
+  algorithm_id: EMCD
+  version: 2.0.0
+  required_inputs:
+  - claim_id
+  - non_empty_premise_list_with_nonnegative_finite_weights
+  mathematical_assumptions:
+  - Strict Boolean conjunction over all required premises regardless of descriptive
+    weight
+  required_premises:
+  - Every premise state in {verified, missing, contradicted, incompatible}
+  established_quantities:
+  - Strict closure predicate Closed(C) and descriptive prioritization deficit D(C)
+  does_not_establish:
+  - Optionality of zero-weight premises
+  - Closure from high completion fraction
+  failure_states:
+  - INVALID_INPUT
+  bar_increment: 0
+- id: CONTRACT-SIE-STREAMING
+  algorithm_id: SIE-STREAMING
+  version: 2.1.0
+  required_inputs:
+  - non_empty_key_value_stream
+  mathematical_assumptions:
+  - Welford online mean/M2 and streaming extrema per fibre
+  required_premises:
+  - Exact non-censored finite measurements with non-null representation keys
+  established_quantities:
+  - O(n) time, O(k) memory squared-error (B2^2, RMSE) and minimax (B_inf) sample bounds
+  does_not_establish:
+  - Exact L1 median bound without O(n) value storage
+  - Out-of-sample population lower bound
+  failure_states:
+  - INVALID_INPUT
+  bar_increment: 0
+- id: CONTRACT-SIE-EXACT-MEDIAN
+  algorithm_id: SIE-EXACT-MEDIAN
+  version: 2.1.0
+  required_inputs:
+  - non_empty_key_value_records
+  mathematical_assumptions:
+  - Per-fibre sorting for exact L1 median absolute deviation
+  required_premises:
+  - Exact non-censored finite measurements with non-null representation keys
+  established_quantities:
+  - O(n log n) worst-case time, O(n) space exact L1 MAE, L2 RMSE, and L_inf bounds
+  does_not_establish:
+  - Constant-memory streaming execution
+  - Out-of-sample population lower bound
+  failure_states:
+  - INVALID_INPUT
+  bar_increment: 0

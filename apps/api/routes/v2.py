@@ -795,18 +795,12 @@ class TraceCertificateRequest(BaseModel):
     loss: str = "squared_error"
     claim_id: str = "CLAIM-TRACE-API"
     nominal_coverage: float = Field(default=0.90, gt=0.0, lt=1.0)
-    observed_coverage: float | None = 0.7354
-    has_random_split: bool = True
-    has_scaffold_split: bool = True
-    has_temporal_split: bool = False
-    independently_replicated: bool = False
-    observations: list[dict[str, object]] = Field(
-        default_factory=lambda: [
-            {"id": "REC-1", "smiles": "C[C@H](O)c1ccccc1", "rep_key": "ACHIRAL_PHENYLETHANOL", "y": 8.4, "split": "train"},
-            {"id": "REC-2", "smiles": "C[C@@H](O)c1ccccc1", "rep_key": "ACHIRAL_PHENYLETHANOL", "y": 5.1, "split": "test"},
-            {"id": "REC-3", "smiles": "CCc1ccccc1", "rep_key": "ACHIRAL_ETHYLBENZENE", "y": 4.9, "split": "train"},
-        ]
-    )
+    observed_coverage: float | None = None
+    has_random_split: bool | None = None
+    has_scaffold_split: bool | None = None
+    has_temporal_split: bool | None = None
+    independently_replicated: bool | None = None
+    observations: list[dict[str, object]] | None = None
 
 
 class InvarianceAuditRequest(BaseModel):
@@ -853,9 +847,9 @@ def v2_programme_lambda5() -> dict[str, object]:
     reg = get_registry()
     return build_api_v2_envelope(
         result={
-            "programme_id": "EC-2026 · EMOL04–EMOL08",
-            "release_codename": "ENTER-MOL-Λ5",
-            "version": "0.8.0",
+            "programme_id": "EC-2026 · EMOL04–EMOL09",
+            "release_codename": "ENTER-MOL-Λ6",
+            "version": "0.9.0",
             "suites": list(reg.emol_suites.values()),
             "algorithms": list(reg.algorithms.values()),
             "manuscripts_count": len(reg.emc_manuscripts),
@@ -870,20 +864,29 @@ def v2_programme_lambda5() -> dict[str, object]:
 def v2_trace_certificate(req: TraceCertificateRequest) -> dict[str, object]:
     from entermol.calculus.trace import TRACE
 
-    problem = TRACE.problem(
-        endpoint=req.endpoint,
-        host=req.host,
-        observations=req.observations,
-        representation=req.representation,
-        loss=req.loss,
-        claim_id=req.claim_id,
-        nominal_coverage=req.nominal_coverage,
-        observed_coverage=req.observed_coverage,
-        has_random_split=req.has_random_split,
-        has_scaffold_split=req.has_scaffold_split,
-        has_temporal_split=req.has_temporal_split,
-        independently_replicated=req.independently_replicated,
-    )
+    if req.observations is None:
+        problem = TRACE.demo(
+            endpoint=req.endpoint,
+            host=req.host,
+            representation=req.representation,
+            loss=req.loss,
+            claim_id=req.claim_id,
+        )
+    else:
+        problem = TRACE.problem(
+            endpoint=req.endpoint,
+            host=req.host,
+            observations=req.observations,
+            representation=req.representation,
+            loss=req.loss,
+            claim_id=req.claim_id,
+            nominal_coverage=req.nominal_coverage,
+            observed_coverage=req.observed_coverage,
+            has_random_split=req.has_random_split,
+            has_scaffold_split=req.has_scaffold_split,
+            has_temporal_split=req.has_temporal_split,
+            independently_replicated=req.independently_replicated,
+        )
     cert = (
         problem.audit_identity()
         .audit_measurement()
@@ -1057,4 +1060,56 @@ def v2_companion_workspaces() -> dict[str, object]:
         result={"workspaces": COMPANION_21_WORKSPACES, "count": len(COMPANION_21_WORKSPACES)},
         status="COMPANION_WORKSPACES_READY",
         applicable_rules=["SEP-040"],
+    )
+
+
+@router.get("/programme/lambda6")
+def v2_programme_lambda6() -> dict[str, object]:
+    reg = get_registry()
+    return build_api_v2_envelope(
+        result={
+            "programme_id": "EC-2026 · EMOL04–EMOL09",
+            "release_codename": "ENTER-MOL-Λ6",
+            "version": "0.9.0",
+            "suites": list(reg.emol_suites.values()),
+            "algorithm_contracts_count": len(reg.algorithm_contracts),
+            "separation_rules_count": len(reg.separation_rules_catalog),
+            "manuscripts_count": len(reg.emc_manuscripts),
+            "workspaces_count": len(COMPANION_21_WORKSPACES),
+        },
+        status="REGISTERED_PROGRAMME",
+        applicable_rules=["SEP-081", "SEP-086", "SEP-095", "SEP-100"],
+    )
+
+
+@router.get("/contracts")
+def v2_algorithm_contracts() -> dict[str, object]:
+    from entermol.calculus.contracts import (
+        ALGORITHM_CONTRACTS,
+        ENTER_GROK_EXECUTABLE_PRINCIPLES,
+        ScientificStatus,
+    )
+
+    return build_api_v2_envelope(
+        result={
+            "contracts": {k: v.to_dict() for k, v in ALGORITHM_CONTRACTS.items()},
+            "scientific_statuses": [s.value for s in ScientificStatus],
+            "enter_grok_principles": list(ENTER_GROK_EXECUTABLE_PRINCIPLES),
+        },
+        status="CONTRACTS_VERIFIED",
+        applicable_rules=["SEP-081", "SEP-088", "SEP-094", "SEP-100"],
+    )
+
+
+@router.get("/representations/ladders")
+def v2_representation_ladders() -> dict[str, object]:
+    reg = get_registry()
+    return build_api_v2_envelope(
+        result={
+            "emrl_v1": list(reg.resolution_ladder_v1.values()),
+            "emrl_v2": list(reg.resolution_ladder_v2.values()),
+            "compatibility": list(reg.representation_compatibility.values()),
+        },
+        status="VERSIONED_LADDERS_LOADED",
+        applicable_rules=["SEP-087", "SEP-097"],
     )

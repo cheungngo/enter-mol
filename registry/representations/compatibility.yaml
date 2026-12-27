@@ -1,0 +1,19 @@
+- id: EMRL-COMPAT-R0
+  v1_id: EMRL1-R0
+  v2_id: EMRL2-R0
+  equivalent: true
+  note: Both denote elemental molecular formula / composition.
+  applicable_rule: SEP-097
+- id: EMRL-COMPAT-R1-CONFLICT
+  v1_id: EMRL1-R1
+  v2_id: EMRL2-R1
+  equivalent: false
+  note: EMRL/1.0 R1 is bulk physicochemical descriptors whereas EMRL/2.0 R1 is 2D
+    bond connectivity; unversioned R1 pooling is prohibited.
+  applicable_rule: SEP-097
+- id: EMRL-COMPAT-R2
+  v1_id: EMRL1-R2
+  v2_id: EMRL2-R2
+  equivalent: true
+  note: Both denote chirality-blind 2D topological fingerprints.
+  applicable_rule: SEP-097

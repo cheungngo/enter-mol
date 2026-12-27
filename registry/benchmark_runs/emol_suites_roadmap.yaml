@@ -100,3 +100,23 @@
   - M35
   - M36
   bar_increment: 0
+- id: SUITE-EMOL09
+  suite_code: EMOL09
+  target_release: v0.9.0
+  codename: Λ6 — Contract-Checked Scientific Correctness & Evidence Integrity
+  theme: Resolution of ALG-001..ALG-020, SEP-081..SEP-100, AlgorithmContracts, immutable
+    TRACE 2.0 snapshots & versioned EMRL ladders
+  principal_deliverables:
+  - Strict TRACE 2.0 snapshot & non-synthetic input contracts (ALG-001..006, ALG-018,
+    ALG-019)
+  - Full IEEE-754 precision & nested-only Pythagorean MRD/EMRL (ALG-007..010, ALG-020)
+  - Equal-prior Bayes vs minimax EMAB & binned-sample metadata (ALG-011..013)
+  - Non-fallback 2-stage EMCE counterexamples & 1-minimal reducer (ALG-014..016)
+  - O(n)/O(k) streaming vs O(n log n)/O(n) exact-median SIE split (ALG-017)
+  - SEP-081..SEP-100 & Section 10 regression suite
+  modules:
+  - M01
+  - M07
+  - M35
+  - M36
+  bar_increment: 0

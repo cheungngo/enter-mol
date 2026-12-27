@@ -19,10 +19,10 @@ export function NavHeader({ activePath = "/ask" }: { activePath?: string }) {
             </span>
             <div>
               <span className="block font-serif text-xl font-semibold text-ink">
-                EnterMol <span className="font-mono text-xs text-muted">v0.8.0 · ENTER-MOL-Λ5 · EC-2026 (EMOL04–EMOL08)</span>
+                EnterMol <span className="font-mono text-xs text-muted">v0.9.0 · ENTER-MOL-Λ6 · EC-2026 (EMOL04–EMOL09)</span>
               </span>
               <span className="block text-sm text-muted">
-                TRACE &amp; Enter Molecular Calculus across 36 scientific modules &amp; 21 Companion workspaces · 80 Separation Rules · BAR_INCREMENT = 0
+                TRACE &amp; Enter Molecular Calculus across 36 scientific modules &amp; 21 Companion workspaces · 100 Separation Rules · Contract-Checked TRACE 2.0 · BAR_INCREMENT = 0
               </span>
             </div>
           </div>
