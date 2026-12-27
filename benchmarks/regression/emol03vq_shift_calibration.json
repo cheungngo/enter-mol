@@ -1,0 +1,9 @@
+{
+  "study_id": "EMOL03vQ",
+  "auroc": 0.9019,
+  "brier": 0.0376,
+  "nominal_coverage": 0.9,
+  "observed_coverage": 0.7354,
+  "coverage_deficit": 0.1646,
+  "blocking_gate": true
+}

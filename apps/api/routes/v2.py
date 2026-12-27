@@ -536,3 +536,224 @@ def v2_companion_review(req: CompanionV2Request) -> dict[str, object]:
 @router.post("/companion/audit")
 def v2_companion_audit(req: CompanionV2Request) -> dict[str, object]:
     return _run_companion_mode(req, ReasoningMode.AUDIT)
+
+
+class Sie2LossBoundsRequest(BaseModel):
+    observations: list[tuple[str, float]]
+
+
+class CalibrationDeficitRequest(BaseModel):
+    nominal_coverage: float = Field(default=0.90, gt=0.0, lt=1.0)
+    observed_coverage: float = Field(default=0.7354, ge=0.0, le=1.0)
+    under_shift: bool = True
+
+
+class ParetoCandidatePayload(BaseModel):
+    candidate_id: str
+    axis_intervals: dict[str, tuple[float, float]]
+    scientific_compatible: bool = True
+    required_evidence_available: bool = True
+    safety_and_context_cleared: bool = True
+    license_eligible: bool = True
+    uncertainty_adequate: bool = True
+
+
+class ParetoEvaluateRequest(BaseModel):
+    candidates: list[ParetoCandidatePayload]
+
+
+class TransportEvaluateRequest(BaseModel):
+    cross_domain_losses_a_to_b: list[float]
+    in_domain_losses_b_to_b: list[float]
+    observed_layer: str = "bulk_transcript_expression"
+    claimed_conclusion: str = "cell_specific_expression"
+    faers_role_cod: str | None = None
+
+
+class VoiCandidatePayload(BaseModel):
+    source_id: str
+    description: str
+    target_bottleneck: str
+    expected_loss_before: float
+    expected_loss_after: float
+    acquisition_cost: float
+    shared_lineage_redundancy: float = 0.0
+
+
+class VoiRankRequest(BaseModel):
+    candidates: list[VoiCandidatePayload]
+
+
+@router.get("/claims/{claim_id}/challenge")
+def v2_claim_challenge(claim_id: str) -> dict[str, object]:
+    reg = get_registry()
+    if claim_id not in reg.claims:
+        raise HTTPException(status_code=404, detail=f"Unknown claim {claim_id!r}")
+    companion = get_companion()
+    bundle = companion.challenge_claim(claim_id)
+    return build_api_v2_envelope(
+        result=bundle,
+        status=reg.claims[claim_id].evidence_class.value,
+        evidence_ids=[reg.claims[claim_id].paper_id],
+        applicable_rules=["SEP-001", "SEP-008", "SEP-045", "SEP-061", "SEP-067"],
+    )
+
+
+@router.get("/reconciliation/emol03-r2")
+def v2_reconciliation_emol03_r2() -> dict[str, object]:
+    from entermol.evidence.emol03_reconciliation import summarize_emol03_r2_reconciliation
+
+    rec = summarize_emol03_r2_reconciliation()
+    return build_api_v2_envelope(
+        result=rec,
+        status="RECONCILED_BASELINE",
+        applicable_rules=["SEP-041", "SEP-047", "SEP-050", "SEP-053", "SEP-060", "SEP-061", "SEP-067"],
+    )
+
+
+@router.get("/programme/emol04")
+def v2_programme_emol04() -> dict[str, object]:
+    reg = get_registry()
+    return build_api_v2_envelope(
+        result={
+            "programme_id": "EC-2026 · EMOL04",
+            "release_codename": "ENTER-MOL-Λ4",
+            "studies": list(reg.emol04_studies.values()),
+            "algorithms": list(reg.algorithms.values()),
+        },
+        status="REGISTERED_PROGRAMME",
+        applicable_rules=["SEP-040", "SEP-045", "SEP-066"],
+    )
+
+
+@router.post("/sie2/loss-bounds")
+def v2_sie2_loss_bounds(req: Sie2LossBoundsRequest) -> dict[str, object]:
+    from entermol.identifiability.loss_bounds import audit_fibres
+
+    cert = audit_fibres(req.observations)
+    return build_api_v2_envelope(
+        result=cert,
+        status="OBSERVED_SAMPLE_CERTIFICATE",
+        applicable_rules=["SEP-004", "SEP-046", "SEP-047", "SEP-048", "SEP-049"],
+    )
+
+
+@router.post("/calibration/deficit")
+def v2_calibration_deficit(req: CalibrationDeficitRequest) -> dict[str, object]:
+    from entermol.calibration.group_conformal import evaluate_coverage_deficit_summary
+
+    rep = evaluate_coverage_deficit_summary(
+        nominal_coverage=req.nominal_coverage,
+        observed_coverage=req.observed_coverage,
+        under_shift=req.under_shift,
+    )
+    return build_api_v2_envelope(
+        result=rep,
+        status=str(rep["status"]),
+        applicable_rules=["SEP-050", "SEP-051", "SEP-052"],
+    )
+
+
+@router.post("/pareto/evaluate")
+def v2_pareto_evaluate(req: ParetoEvaluateRequest) -> dict[str, object]:
+    from entermol.credibility.robust_pareto import ParetoCandidate, evaluate_interval_pareto_frontier
+
+    cands = [
+        ParetoCandidate(
+            candidate_id=c.candidate_id,
+            axis_intervals=c.axis_intervals,
+            scientific_compatible=c.scientific_compatible,
+            required_evidence_available=c.required_evidence_available,
+            safety_and_context_cleared=c.safety_and_context_cleared,
+            license_eligible=c.license_eligible,
+            uncertainty_adequate=c.uncertainty_adequate,
+        )
+        for c in req.candidates
+    ]
+    res = evaluate_interval_pareto_frontier(cands)
+    return build_api_v2_envelope(
+        result=res,
+        status="INTERVAL_FRONTIER_COMPUTED",
+        applicable_rules=["SEP-060"],
+    )
+
+
+@router.post("/transport/evaluate")
+def v2_transport_evaluate(req: TransportEvaluateRequest) -> dict[str, object]:
+    from entermol.transport.transport_penalty import audit_genomic_and_faers_boundary, compute_transport_penalty
+
+    pen = compute_transport_penalty(req.cross_domain_losses_a_to_b, req.in_domain_losses_b_to_b)
+    boundary = audit_genomic_and_faers_boundary(
+        req.observed_layer,
+        req.claimed_conclusion,
+        faers_role_cod=req.faers_role_cod,
+    )
+    return build_api_v2_envelope(
+        result={"transport_penalty": pen, "boundary_audit": boundary},
+        status="TRANSPORT_AUDITED",
+        applicable_rules=["SEP-029", "SEP-030", "SEP-032", "SEP-056", "SEP-057", "SEP-058"],
+    )
+
+
+@router.post("/voi/rank")
+def v2_voi_rank(req: VoiRankRequest) -> dict[str, object]:
+    from entermol.evidence.information_value import CandidateEvidenceSource, rank_evidence_acquisition_candidates
+
+    cands = [
+        CandidateEvidenceSource(
+            source_id=c.source_id,
+            description=c.description,
+            target_bottleneck=c.target_bottleneck,
+            expected_loss_before=c.expected_loss_before,
+            expected_loss_after=c.expected_loss_after,
+            acquisition_cost=c.acquisition_cost,
+            shared_lineage_redundancy=c.shared_lineage_redundancy,
+        )
+        for c in req.candidates
+    ]
+    ranked = rank_evidence_acquisition_candidates(cands)
+    return build_api_v2_envelope(
+        result={"ranked_candidates": ranked},
+        status="ESTIMATED_VOI_RANKED",
+        applicable_rules=["SEP-061", "SEP-062", "SEP-068"],
+    )
+
+
+@router.post("/companion/develop")
+def v2_companion_develop(req: CompanionV2Request) -> dict[str, object]:
+    return _run_companion_mode(req, ReasoningMode.DEVELOP)
+
+
+@router.post("/companion/plain")
+def v2_companion_plain(req: CompanionV2Request) -> dict[str, object]:
+    return _run_companion_mode(req, ReasoningMode.PLAIN)
+
+
+@router.post("/companion/identify")
+def v2_companion_identify(req: CompanionV2Request) -> dict[str, object]:
+    return _run_companion_mode(req, ReasoningMode.IDENTIFY)
+
+
+@router.post("/companion/challenge")
+def v2_companion_challenge(req: CompanionV2Request) -> dict[str, object]:
+    return _run_companion_mode(req, ReasoningMode.CHALLENGE)
+
+
+@router.post("/companion/calibrate")
+def v2_companion_calibrate(req: CompanionV2Request) -> dict[str, object]:
+    return _run_companion_mode(req, ReasoningMode.CALIBRATE)
+
+
+@router.post("/companion/transport")
+def v2_companion_transport(req: CompanionV2Request) -> dict[str, object]:
+    return _run_companion_mode(req, ReasoningMode.TRANSPORT)
+
+
+@router.post("/companion/reproduce")
+def v2_companion_reproduce(req: CompanionV2Request) -> dict[str, object]:
+    return _run_companion_mode(req, ReasoningMode.REPRODUCE)
+
+
+@router.post("/companion/prioritize_evidence")
+def v2_companion_prioritize_evidence(req: CompanionV2Request) -> dict[str, object]:
+    return _run_companion_mode(req, ReasoningMode.PRIORITIZE_EVIDENCE)

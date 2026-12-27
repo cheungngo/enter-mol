@@ -1,20 +1,23 @@
-"""EnterMol v0.2.0 (`ENTER-MOL-Λ2`) FastAPI modular-monolith entrypoint with 6-mode paper-ink Companion shell."""
+"""EnterMol v0.4.0 (`ENTER-MOL-Λ4` · `EC-2026 · EMOL04`) FastAPI modular-monolith entrypoint with 12-mode Companion 4.0 shell."""
 from __future__ import annotations
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse
 
-from entermol import RELEASE_CODENAME, __version__
+from entermol import PROGRAMME_ID, RELEASE_CODENAME, __version__
 from entermol.api.middleware.epistemic import EpistemicHeaderMiddleware
 from entermol.api.routes.companion import router as companion_router
 from entermol.api.routes.science import router as science_router
 from entermol.api.routes.v2 import router as v2_router
 
 app = FastAPI(
-    title=f"EnterMol ({RELEASE_CODENAME}) — Open Molecular Intelligence Research Platform",
+    title=f"EnterMol ({RELEASE_CODENAME} · {PROGRAMME_ID}) — Scientific Molecular Inference Platform",
     version=__version__,
-    description="Molecular Evidence Calculus, Scientific Hosts, Observational Fibre Identifiability, 40 Separation Rules, and 6-mode Companion API.",
+    description=(
+        "Dependency-Aware Molecular Evidence Calculus 2.0, SIE 2.0 Loss-Specific Identifiability, "
+        "Shift-Aware Calibration 2.0, 68 Executable Separation Rules, and 12-mode Companion 4.0 API."
+    ),
 )
 
 app.add_middleware(
@@ -32,16 +35,16 @@ _COMPANION_SHELL_HTML = """<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>λ EnterMol v0.2.0 (ENTER-MOL-Λ2) — Molecular Research Companion</title>
+  <title>λ EnterMol v0.4.0 (ENTER-MOL-Λ4) — Molecular Research Companion 4.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <style>
     :root { --paper: #f3eee6; --raised: #faf7f2; --ink: #1c1917; --muted: #57534e; --rule: #d6cfc4; --accent: #7c2d12; }
     body { margin: 0; background: var(--paper); color: var(--ink); font-family: Georgia, "Times New Roman", serif; }
     header { background: var(--raised); border-bottom: 1px solid var(--rule); padding: 1rem 1.5rem; }
-    .wrap { max-width: 1020px; margin: 0 auto; padding: 1.5rem; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 1.5rem; }
     .brand { display: flex; align-items: center; gap: 0.75rem; }
     .lambda { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); color: var(--accent); font-size: 1.35rem; font-weight: bold; }
-    .modes button { margin: 0 0.45rem 0.45rem 0; padding: 0.45rem 0.9rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--raised); cursor: pointer; font-family: inherit; }
+    .modes button { margin: 0 0.4rem 0.45rem 0; padding: 0.42rem 0.8rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--raised); cursor: pointer; font-family: inherit; font-size: 0.9rem; }
     .modes button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
     textarea { width: 100%; min-height: 88px; margin-top: 0.75rem; padding: 0.75rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--raised); font-family: inherit; font-size: 1rem; }
     .card { background: var(--raised); border: 1px solid var(--rule); border-radius: 8px; padding: 1rem 1.25rem; margin-top: 1rem; font-family: system-ui, -apple-system, sans-serif; font-size: 0.94rem; line-height: 1.55; white-space: pre-wrap; }
@@ -53,8 +56,8 @@ _COMPANION_SHELL_HTML = """<!DOCTYPE html>
       <div class="brand">
         <div class="lambda">λ</div>
         <div>
-          <div style="font-size:1.2rem;font-weight:600">EnterMol Companion · v0.2.0 (ENTER-MOL-Λ2)</div>
-          <div style="font-size:0.85rem;color:var(--muted)">8 Scientific Pillars · 40 Executable Separation Rules · Scientific Hosts · BAR_INCREMENT = 0</div>
+          <div style="font-size:1.2rem;font-weight:600">EnterMol Companion 4.0 · v0.4.0 (ENTER-MOL-Λ4 · EC-2026 · EMOL04)</div>
+          <div style="font-size:0.85rem;color:var(--muted)">12 Algorithms · 68 Executable Separation Rules · 12 Reasoning Modes · Claim Challenge · BAR_INCREMENT = 0</div>
         </div>
       </div>
     </div>
@@ -67,17 +70,23 @@ _COMPANION_SHELL_HTML = """<!DOCTYPE html>
       <button id="m-compare" onclick="setMode('compare')">Compare</button>
       <button id="m-review" onclick="setMode('review')">Review</button>
       <button id="m-audit" onclick="setMode('audit')">Audit</button>
-      <label style="margin-left:0.8rem;font-size:0.9rem"><input type="checkbox" id="inc-pre" checked /> Include preprints</label>
+      <button id="m-identify" onclick="setMode('identify')">Identify</button>
+      <button id="m-challenge" onclick="setMode('challenge')">Challenge</button>
+      <button id="m-calibrate" onclick="setMode('calibrate')">Calibrate</button>
+      <button id="m-transport" onclick="setMode('transport')">Transport</button>
+      <button id="m-reproduce" onclick="setMode('reproduce')">Reproduce</button>
+      <button id="m-prioritize_evidence" onclick="setMode('prioritize_evidence')">Prioritize Evidence</button>
+      <label style="margin-left:0.6rem;font-size:0.88rem"><input type="checkbox" id="inc-pre" checked /> Include preprints</label>
     </div>
-    <textarea id="q">Does BioEmu-2 establish experimentally calibrated equilibrium populations?</textarea>
+    <textarea id="q">Does EMOL03 establish that EnterMol can reliably predict toxicity on unseen molecular scaffolds?</textarea>
     <div style="margin-top:0.6rem">
       <button onclick="askNow()" style="padding:0.55rem 1.2rem;background:var(--accent);color:#fff;border:none;border-radius:6px;cursor:pointer">Evaluate Registered Evidence →</button>
     </div>
-    <div id="out" class="card">Ready. Query `/api/v1/ask`, `/api/v2/companion/ask`, `/api/v2/models`, `/api/v2/problems`, `/api/v2/bridges/BRIDGE-0001`, or `/docs`.</div>
+    <div id="out" class="card">Ready. Query `/api/v1/ask`, `/api/v2/claims/CLAIM-0101/challenge`, `/api/v2/reconciliation/emol03-r2`, `/api/v2/programme/emol04`, or `/docs`.</div>
   </main>
   <script>
     let mode = 'grounded';
-    const ALL_MODES = ['grounded','develop','plain','compare','review','audit'];
+    const ALL_MODES = ['grounded','develop','plain','compare','review','audit','identify','challenge','calibrate','transport','reproduce','prioritize_evidence'];
     function setMode(m) {
       mode = m;
       ALL_MODES.forEach(k => document.getElementById('m-'+k).classList.toggle('active', k===m));

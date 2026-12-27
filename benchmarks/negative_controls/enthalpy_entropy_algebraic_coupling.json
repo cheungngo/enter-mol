@@ -1,0 +1,10 @@
+{
+  "control_id": "NEGCTRL-THERMO-COUPLING-01",
+  "emol03vi_row1": {
+    "delta_g": -7.227533,
+    "delta_h": -19.098948,
+    "minus_t_delta_s": 11.971558,
+    "closure_residual": -0.100143
+  },
+  "expected_verdict": "ALGEBRAIC_COUPLING_PRESENT"
+}

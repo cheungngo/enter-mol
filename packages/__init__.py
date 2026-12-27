@@ -1,7 +1,8 @@
-"""EnterMol — An Open Molecular Intelligence Research Platform (v0.2.0 · ENTER-MOL-Λ2)."""
+"""EnterMol — Identifiability-Aware, Uncertainty-Calibrated Scientific Inference Engine (v0.4.0 · ENTER-MOL-Λ4)."""
 
-__version__ = "0.2.0"
-RELEASE_CODENAME = "ENTER-MOL-Λ2"
+__version__ = "0.4.0"
+RELEASE_CODENAME = "ENTER-MOL-Λ4"
+PROGRAMME_ID = "EC-2026 · EMOL04"
 BAR_INCREMENT_LOCK = 0
 
-__all__ = ["__version__", "RELEASE_CODENAME", "BAR_INCREMENT_LOCK"]
+__all__ = ["__version__", "RELEASE_CODENAME", "PROGRAMME_ID", "BAR_INCREMENT_LOCK"]

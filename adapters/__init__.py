@@ -57,7 +57,27 @@ ADAPTER_CATALOG: dict[str, object] = {
     "ADAPTER-CELL-EVAL2-2026": CellEval2026Adapter(),
 }
 
+
+ADAPTER_EXECUTION_LEVELS: dict[str, str] = {
+    "MODEL-BOLTZ-2": "H1",
+    "MODEL-OPENFOLD3": "H1",
+    "MODEL-CHAI-1": "H1",
+    "MODEL-PROTENIX-V1": "H1",
+    "MODEL-PROTENIX-V2": "H0",
+    "MODEL-MACE-OFF24": "H2",
+    "MODEL-AIMNET2-MACRO": "H2",
+    "ENGINE-OPENMM": "H2",
+    "MODEL-TXGEMMA-27B": "H1",
+    "MODEL-BIOEMU-V1": "H1",
+    "MODEL-BIOEMU-2": "H1",
+    "MODEL-UMA-S-1P2P1": "H2",
+    "MODEL-ETHER0-24B": "H2",
+    "ADAPTER-CELL-EVAL-2025": "H2",
+    "ADAPTER-CELL-EVAL2-2026": "H2",
+}
+
 __all__ = [
+    "ADAPTER_EXECUTION_LEVELS",
     "ADAPTER_CATALOG",
     "AIMNet2Adapter",
     "BioEmu2Adapter",

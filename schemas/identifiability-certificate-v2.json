@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://entermol.org/schemas/identifiability-certificate-v2.json",
+  "title": "IdentifiabilityCertificateV2",
+  "description": "Loss-matched empirical fibre identifiability certificate (SIE 2.0) with population_guarantee=false.",
+  "type": "object",
+  "required": [
+    "observations",
+    "unique_fibres",
+    "collision_fibres",
+    "singleton_fraction",
+    "empirical_rmse_lower_bound",
+    "empirical_mae_lower_bound",
+    "empirical_minimax_absolute_bound",
+    "population_guarantee",
+    "certificate_scope"
+  ],
+  "properties": {
+    "observations": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "unique_fibres": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "collision_fibres": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "singleton_fraction": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "empirical_rmse_lower_bound": {
+      "type": "number",
+      "minimum": 0.0
+    },
+    "empirical_mae_lower_bound": {
+      "type": "number",
+      "minimum": 0.0
+    },
+    "empirical_minimax_absolute_bound": {
+      "type": "number",
+      "minimum": 0.0
+    },
+    "population_guarantee": {
+      "type": "boolean",
+      "const": false
+    },
+    "certificate_scope": {
+      "type": "string",
+      "const": "OBSERVED_SAMPLE_EXACT_REPRESENTATION"
+    }
+  },
+  "additionalProperties": true
+}

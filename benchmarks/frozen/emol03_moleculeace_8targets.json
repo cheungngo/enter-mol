@@ -1,0 +1,79 @@
+{
+  "benchmark_id": "FROZEN-EMOL03vE-MOLECULEACE-8",
+  "targets": [
+    {
+      "dataset_id": "CHEMBL204_Ki",
+      "target": "CHEMBL204",
+      "n_molecules": 2754,
+      "cliff_rmse": 0.9768,
+      "non_cliff_rmse": 0.6745,
+      "penalty": 0.3023
+    },
+    {
+      "dataset_id": "CHEMBL228_Ki",
+      "target": "CHEMBL228",
+      "n_molecules": 1704,
+      "cliff_rmse": 0.794,
+      "non_cliff_rmse": 0.7081,
+      "penalty": 0.0858
+    },
+    {
+      "dataset_id": "CHEMBL234_Ki",
+      "target": "CHEMBL234",
+      "n_molecules": 2663,
+      "cliff_rmse": 0.6952,
+      "non_cliff_rmse": 0.6664,
+      "penalty": 0.0288
+    },
+    {
+      "dataset_id": "CHEMBL238_Ki",
+      "target": "CHEMBL238",
+      "n_molecules": 1052,
+      "cliff_rmse": 0.7006,
+      "non_cliff_rmse": 0.6496,
+      "penalty": 0.0511
+    },
+    {
+      "dataset_id": "CHEMBL244_Ki",
+      "target": "CHEMBL244",
+      "n_molecules": 2005,
+      "cliff_rmse": 0.8369,
+      "non_cliff_rmse": 0.7341,
+      "penalty": 0.1028
+    },
+    {
+      "dataset_id": "CHEMBL262_Ki",
+      "target": "CHEMBL262",
+      "n_molecules": 856,
+      "cliff_rmse": 0.7922,
+      "non_cliff_rmse": 0.72,
+      "penalty": 0.0723
+    },
+    {
+      "dataset_id": "CHEMBL287_Ki",
+      "target": "CHEMBL287",
+      "n_molecules": 1328,
+      "cliff_rmse": 0.9041,
+      "non_cliff_rmse": 0.6672,
+      "penalty": 0.2369
+    },
+    {
+      "dataset_id": "CHEMBL4005_Ki",
+      "target": "CHEMBL4005",
+      "n_molecules": 3046,
+      "cliff_rmse": 0.7247,
+      "non_cliff_rmse": 0.5949,
+      "penalty": 0.1298
+    }
+  ],
+  "summary": {
+    "moleculeace_8_targets_total_molecules": 15408,
+    "mean_cliff_rmse": 0.803063,
+    "mean_non_cliff_rmse": 0.67685,
+    "mean_cliff_penalty": 0.126213,
+    "relative_rmse_increase_pct": 18.65,
+    "emol03vq_nominal_coverage": 0.9,
+    "emol03vq_observed_coverage": 0.7354,
+    "emol03vq_coverage_deficit": 0.1646
+  }
+}

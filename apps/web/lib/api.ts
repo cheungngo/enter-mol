@@ -4,7 +4,13 @@ export type ReasoningMode =
   | "plain"
   | "compare"
   | "review"
-  | "audit";
+  | "audit"
+  | "identify"
+  | "challenge"
+  | "calibrate"
+  | "transport"
+  | "reproduce"
+  | "prioritize_evidence";
 
 export type EvidenceClass =
   | "MEASURED"
@@ -51,6 +57,10 @@ export async function fetchV2Endpoint(path: string) {
     throw new Error(`EnterMol API v2 error (${path}): ${res.status}`);
   }
   return res.json();
+}
+
+export async function fetchClaimChallenge(claimId: string) {
+  return fetchV2Endpoint(`/claims/${encodeURIComponent(claimId)}/challenge`);
 }
 
 export async function fetchOpenProblems() {

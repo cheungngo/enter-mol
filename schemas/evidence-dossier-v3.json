@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://entermol.org/schemas/evidence-dossier-v3.json",
+  "title": "EvidenceDossierV3",
+  "description": "Context-of-Use non-compensatory Evidence Dossier v3 integrating execution, calibration, and regulatory locks.",
+  "type": "object",
+  "required": [
+    "schema",
+    "context_id",
+    "model_id",
+    "execution_level",
+    "reproducibility_level",
+    "evidence_level",
+    "hard_gates",
+    "overall_status",
+    "establishes_clinical_or_regulatory_approval",
+    "bar_increment"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "EVIDENCE-DOSSIER/3.0"
+    },
+    "context_id": {
+      "type": "string"
+    },
+    "model_id": {
+      "type": "string"
+    },
+    "execution_level": {
+      "type": "string"
+    },
+    "reproducibility_level": {
+      "type": "string"
+    },
+    "evidence_level": {
+      "type": "string"
+    },
+    "hard_gates": {
+      "type": "object"
+    },
+    "overall_status": {
+      "type": "string"
+    },
+    "establishes_clinical_or_regulatory_approval": {
+      "type": "boolean",
+      "const": false
+    },
+    "bar_increment": {
+      "type": "integer",
+      "const": 0
+    }
+  },
+  "additionalProperties": true
+}

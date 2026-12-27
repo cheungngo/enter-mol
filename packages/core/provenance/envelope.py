@@ -34,7 +34,7 @@ class Flag:
 @dataclass(frozen=True)
 class Provenance:
     engine: str
-    engine_version: str = "0.2.0"
+    engine_version: str = "0.4.0"
     timestamp_utc: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
     input_sha256: str = ""
     source_ids: tuple[str, ...] = ()
@@ -52,7 +52,7 @@ class Result(Generic[T]):
     value: T
     provenance: Provenance
     flags: tuple[Flag, ...] = ()
-    schema: str = "ENTERMOL-RESULT/2.0"
+    schema: str = "ENTERMOL-RESULT/4.0"
 
     def to_dict(self) -> dict[str, object]:
         val: object = self.value
@@ -143,7 +143,7 @@ def build_api_v2_envelope(
     limitations: list[str] | None = None,
     missing_evidence: list[str] | None = None,
     provenance: dict[str, object] | None = None,
-    registry_revision: str = "enter-mol-v0.2.0-lambda2",
+    registry_revision: str = "enter-mol-v0.4.0-lambda4",
 ) -> dict[str, object]:
     """Build the standardized `/api/v2/*` scientific response envelope."""
     return {
@@ -156,6 +156,6 @@ def build_api_v2_envelope(
         "assumptions": assumptions or [],
         "limitations": limitations or [],
         "missing_evidence": missing_evidence or [],
-        "provenance": provenance or {"engine": "EnterMol-v0.2.0", "bar_increment": 0},
+        "provenance": provenance or {"engine": "EnterMol-v0.4.0-Lambda4", "bar_increment": 0},
         "registry_revision": registry_revision,
     }

@@ -19,6 +19,7 @@ _ENERGY_TO_KCAL_MOL: dict[str, float] = {
 _LENGTH_TO_ANGSTROM: dict[str, float] = {
     "A": 1.0,
     "angstrom": 1.0,
+    "Angstrom": 1.0,
     "nm": 10.0,
     "pm": 0.01,
 }
@@ -63,6 +64,10 @@ def convert_affinity(value: float, from_unit: str, to_unit: str, temperature_k: 
         if value <= 0:
             raise UnitDimensionalityError("Molar concentration must be positive.")
         kd_m = value
+    elif from_unit == "mM":
+        if value <= 0:
+            raise UnitDimensionalityError("Millimolar concentration must be positive.")
+        kd_m = value * 1e-3
     elif from_unit == "uM":
         if value <= 0:
             raise UnitDimensionalityError("Micromolar concentration must be positive.")
@@ -71,6 +76,10 @@ def convert_affinity(value: float, from_unit: str, to_unit: str, temperature_k: 
         if value <= 0:
             raise UnitDimensionalityError("Nanomolar concentration must be positive.")
         kd_m = value * 1e-9
+    elif from_unit == "pM":
+        if value <= 0:
+            raise UnitDimensionalityError("Picomolar concentration must be positive.")
+        kd_m = value * 1e-12
     elif from_unit in ("pKd", "pIC50", "pChEMBL"):
         kd_m = 10.0 ** (-value)
     elif from_unit == "log10_uM":
@@ -83,8 +92,12 @@ def convert_affinity(value: float, from_unit: str, to_unit: str, temperature_k: 
 
     if to_unit == "M":
         return kd_m
+    if to_unit == "mM":
+        return kd_m * 1e3
     if to_unit == "uM":
         return kd_m * 1e6
+    if to_unit == "pM":
+        return kd_m * 1e12
     if to_unit == "nM":
         return kd_m * 1e9
     if to_unit in ("pKd", "pIC50", "pChEMBL"):

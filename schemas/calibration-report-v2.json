@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://entermol.org/schemas/calibration-report-v2.json",
+  "title": "CalibrationReportV2",
+  "description": "Shift-aware split, group-conditional, and weighted conformal calibration report (Calibration 2.0).",
+  "type": "object",
+  "required": [
+    "nominal_coverage",
+    "empirical_coverage",
+    "coverage_deficit",
+    "worst_group_deficit",
+    "calibration_adequate",
+    "applicable_rules"
+  ],
+  "properties": {
+    "nominal_coverage": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "empirical_coverage": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "coverage_deficit": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "worst_group_deficit": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "kish_effective_sample_size": {
+      "type": "number",
+      "minimum": 0.0
+    },
+    "calibration_adequate": {
+      "type": "boolean"
+    },
+    "applicable_rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -56,7 +56,55 @@ from entermol.core.scientific_host import (
 )
 from entermol.core.units.conversions import UnitDimensionalityError, convert_affinity, convert_energy, convert_length
 
+
+from entermol import PROGRAMME_ID
+from entermol.core.applicability import ApplicabilityProfile
+from entermol.core.execution_level import (
+    EXECUTION_LEVEL_DESCRIPTIONS,
+    REPRODUCIBILITY_LEVEL_DESCRIPTIONS,
+    ExecutionLevel,
+    ReproducibilityLevel,
+    verify_honest_execution_claim,
+)
+from entermol.core.lifted_v2 import (
+    UNAVAILABLE_STATES,
+    EvidenceState,
+    LiftedV2,
+    combine_lifted_v2,
+    resolve_contradicted_lifted,
+)
+from entermol.core.measurement import (
+    Observation,
+    ObservationKind,
+    convert_observation_units,
+    transform_observation,
+)
+from entermol.core.scientific_estimate import (
+    IdentifiabilityDiagnostics,
+    ScientificEstimate,
+    UncertaintyBundle,
+)
+
 __all__ = [
+    "PROGRAMME_ID",
+    "ApplicabilityProfile",
+    "EXECUTION_LEVEL_DESCRIPTIONS",
+    "EvidenceState",
+    "ExecutionLevel",
+    "IdentifiabilityDiagnostics",
+    "LiftedV2",
+    "Observation",
+    "ObservationKind",
+    "REPRODUCIBILITY_LEVEL_DESCRIPTIONS",
+    "ReproducibilityLevel",
+    "ScientificEstimate",
+    "UNAVAILABLE_STATES",
+    "UncertaintyBundle",
+    "combine_lifted_v2",
+    "convert_observation_units",
+    "resolve_contradicted_lifted",
+    "transform_observation",
+    "verify_honest_execution_claim",
     "__version__",
     "RELEASE_CODENAME",
     "BAR_INCREMENT_LOCK",

@@ -1,0 +1,45 @@
+- id: VIEW-001
+  name: Full Author-Reported Cohort
+  leakage_checked: false
+- id: VIEW-002
+  name: Post-Cutoff Model-Specific Temporal Cohort
+  leakage_checked: true
+- id: VIEW-003
+  name: Scaffold-Disjoint Split View
+  leakage_checked: true
+- id: VIEW-004
+  name: Target-Family Disjoint Split View
+  leakage_checked: true
+- id: VIEW-005
+  name: PoseBusters Physically Validated Stratum
+  leakage_checked: true
+- id: VIEW-006
+  name: Common Post-Cutoff Temporal Intersection (T_common = max_j T_j)
+  leakage_checked: true
+- id: VIEW-007
+  name: Survivorship-Complete Denominator View
+  leakage_checked: true
+- id: VIEW-008
+  name: Unrestricted Commercially Deployable Model View
+  leakage_checked: true
+- id: VIEW-009
+  name: 2D Cold-Ligand x Cold-Target Generalization Matrix View
+  leakage_checked: true
+- id: VIEW-010
+  name: Matched Activity-Cliff vs Non-Cliff Decomposition View
+  leakage_checked: true
+- id: VIEW-011
+  name: Group-Conditional Worst-Stratum Calibration Deficit View
+  leakage_checked: true
+- id: VIEW-012
+  name: Interval & Censored Assay Likelihood View
+  leakage_checked: true
+- id: VIEW-013
+  name: Correspondence-Witnessed Structural Alignment Sensitivity View
+  leakage_checked: true
+- id: VIEW-014
+  name: Lineage-Discounted Effective Independent Evidence View
+  leakage_checked: true
+- id: VIEW-015
+  name: Primary-Suspect-Verified (role_cod == PS) Non-Causal Pharmacovigilance View
+  leakage_checked: true

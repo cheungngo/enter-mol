@@ -1,0 +1,42 @@
+- id: REP-R0
+  code: R0
+  name: Elemental Formula / Stoichiometry
+  captures_chirality: false
+  captures_3d: false
+  refines: null
+- id: REP-R1
+  code: R1
+  name: 2D Topological Connectivity Graph / Achiral Morgan
+  captures_chirality: false
+  captures_3d: false
+  refines: REP-R0
+- id: REP-R2
+  code: R2
+  name: Stereochemical Connectivity / Isomeric SMILES
+  captures_chirality: true
+  captures_3d: false
+  refines: REP-R1
+- id: REP-R3
+  code: R3
+  name: Microspecies Protonation & Tautomer State
+  captures_chirality: true
+  captures_3d: false
+  refines: REP-R2
+- id: REP-R4
+  code: R4
+  name: 3D Conformer Geometry
+  captures_chirality: true
+  captures_3d: true
+  refines: REP-R3
+- id: REP-R5
+  code: R5
+  name: Receptor-Bound Co-Folded / Crystallographic Pose
+  captures_chirality: true
+  captures_3d: true
+  refines: REP-R4
+- id: REP-R6
+  code: R6
+  name: Solvated Thermodynamic / Conformational Ensemble
+  captures_chirality: true
+  captures_3d: true
+  refines: REP-R5

@@ -1,0 +1,683 @@
+- id: RULE-SEP-001
+  rule_id: SEP-001
+  axiom: Prediction != Measurement
+  description: Model predictions must never be labeled MEASURED.
+  source_type: MODEL_PREDICTION
+  prohibited_target: EXPERIMENTAL_MEASUREMENT
+  permitted_target:
+  - PREDICTED
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-002
+  rule_id: SEP-002
+  axiom: Confidence != Accuracy
+  description: pLDDT/ipTM measure structural self-consistency, not true RMSD accuracy
+    or binding specificity.
+  source_type: STRUCTURAL_CONFIDENCE
+  prohibited_target: COORDINATE_ACCURACY_OR_SPECIFICITY
+  permitted_target:
+  - STRUCTURAL_PLAUSIBILITY
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-003
+  rule_id: SEP-003
+  axiom: Affinity estimate != Experimental affinity
+  description: Predicted affinity and binary binding probability must remain separate
+    from wet-lab Kd/IC50.
+  source_type: AFFINITY_HEAD_OUTPUT
+  prohibited_target: EXPERIMENTAL_KD_IC50
+  permitted_target:
+  - PREDICTED_AFFINITY
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-004
+  rule_id: SEP-004
+  axiom: Structural similarity != Functional equivalence
+  description: High TM-score or scaffold overlap does not establish identical biological
+    activity.
+  source_type: STRUCTURAL_SIMILARITY
+  prohibited_target: FUNCTIONAL_EQUIVALENCE
+  permitted_target:
+  - STRUCTURAL_ALIGNMENT
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-005
+  rule_id: SEP-005
+  axiom: Physical validity != Biological activity
+  description: Passing PoseBusters geometry checks does not imply target binding.
+  source_type: POSEBUSTERS_VALIDITY
+  prohibited_target: BIOLOGICAL_ACTIVITY
+  permitted_target:
+  - STERICALLY_VALID_POSE
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-006
+  rule_id: SEP-006
+  axiom: Simulation stability != Experimental validation
+  description: Short-timescale MD pose retention does not substitute for experimental
+    binding confirmation.
+  source_type: MD_POSE_RETENTION
+  prohibited_target: EXPERIMENTAL_VALIDATION
+  permitted_target:
+  - COMPUTATIONAL_STABILITY
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-007
+  rule_id: SEP-007
+  axiom: Generated explanation != Established mechanism
+  description: Conversational LLM rationales (e.g., TxGemma-Chat) are not mechanistic
+    evidence.
+  source_type: GENERATED_RATIONALE
+  prohibited_target: BIOLOGICAL_MECHANISM
+  permitted_target:
+  - INFERRED_EXPLANATION
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-008
+  rule_id: SEP-008
+  axiom: Published result != Independently reproduced result
+  description: Author-reported claims remain distinct from independent reproductions.
+  source_type: AUTHOR_REPORTED
+  prohibited_target: INDEPENDENTLY_REPRODUCED
+  permitted_target:
+  - AUTHOR_REPORTED
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-009
+  rule_id: SEP-009
+  axiom: Open-source code != Unrestricted model weights
+  description: Permissive source-code licenses do not guarantee commercial rights
+    to weights or outputs.
+  source_type: OPEN_SOURCE_CODE
+  prohibited_target: UNRESTRICTED_COMMERCIAL_WEIGHTS
+  permitted_target:
+  - AXIS_SEPARATED_LICENSE
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-010
+  rule_id: SEP-010
+  axiom: Proposed synthetic route != Successful synthesis
+  description: Template or retrosynthetic paths require wet-lab yield verification.
+  source_type: RETROSYNTHETIC_TEMPLATE
+  prohibited_target: ISOLATED_SYNTHESIS_YIELD
+  permitted_target:
+  - PROPOSED_ROUTE
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-011
+  rule_id: SEP-011
+  axiom: Generated conformational diversity != experimentally observed conformational
+    diversity
+  description: Model-sampled conformers represent computational hypotheses rather
+    than experimentally observed ensembles.
+  source_type: GENERATED_ENSEMBLE
+  prohibited_target: EXPERIMENTAL_ENSEMBLE
+  permitted_target:
+  - MODEL_GENERATED_STRUCTURAL_DIVERSITY
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-012
+  rule_id: SEP-012
+  axiom: Model sampling frequency != calibrated equilibrium probability
+  description: Raw reverse-diffusion sample counts do not represent Boltzmann-calibrated
+    thermodynamic populations.
+  source_type: RAW_SAMPLE_FREQUENCY
+  prohibited_target: BOLTZMANN_EQUILIBRIUM_PROBABILITY
+  permitted_target:
+  - REGISTERED_SAMPLE_STATISTICS
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-013
+  rule_id: SEP-013
+  axiom: Independent ensemble frames != time-ordered molecular dynamics
+  description: Independently denoised ensemble samples carry no temporal ordering
+    or trajectory continuity.
+  source_type: INDEPENDENT_ENSEMBLE_SAMPLES
+  prohibited_target: TIME_ORDERED_TRAJECTORY
+  permitted_target:
+  - UNORDERED_CONFORMATIONAL_SET
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-014
+  rule_id: SEP-014
+  axiom: Predicted dynamical behavior != experimentally measured kinetics
+  description: Simulated or emulated transitions do not establish experimental k_on,
+    k_off, or folding rates.
+  source_type: EMULATED_DYNAMICS
+  prohibited_target: MEASURED_KINETIC_RATE
+  permitted_target:
+  - COMPUTATIONAL_TRANSITION_HYPOTHESIS
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-015
+  rule_id: SEP-015
+  axiom: A structural state observed in a model output != established biological mechanism
+  description: Sampling a cryptic pocket or rotamer state computationally does not
+    establish allosteric biological mechanism.
+  source_type: SAMPLED_STRUCTURAL_STATE
+  prohibited_target: ESTABLISHED_ALLOSTERIC_MECHANISM
+  permitted_target:
+  - STRUCTURAL_HYPOTHESIS
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-016
+  rule_id: SEP-016
+  axiom: MLIP-predicted energy != DFT reference energy
+  description: Machine-learned interatomic potential predictions remain approximations
+    to quantum-chemical references.
+  source_type: MLIP_PREDICTION
+  prohibited_target: QUANTUM_CHEMICAL_REFERENCE
+  permitted_target:
+  - PREDICTED_POTENTIAL_ENERGY
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-017
+  rule_id: SEP-017
+  axiom: DFT reference energy != experimental observation
+  description: Density functional theory energies depend on functional/basis choices
+    and are distinct from calorimetric measurements.
+  source_type: DFT_COMPUTATIONAL_REFERENCE
+  prohibited_target: EXPERIMENTAL_CALORIMETRY
+  permitted_target:
+  - COMPUTED_REFERENCE
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-018
+  rule_id: SEP-018
+  axiom: Low average energy error != universal domain validity
+  description: Low aggregate MAE on one chemical subset does not establish accuracy
+    on out-of-domain elements, charges, or crystals.
+  source_type: SUBSET_AGGREGATE_MAE
+  prohibited_target: UNIVERSAL_CHEMICAL_VALIDITY
+  permitted_target:
+  - DOMAIN_SCOPED_ACCURACY
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-019
+  rule_id: SEP-019
+  axiom: Agreement with one computational reference != agreement with every level
+    of theory
+  description: Energies and forces computed under distinct DFT functionals, basis
+    sets, or spin conventions are non-interchangeable.
+  source_type: SINGLE_THEORY_AGREEMENT
+  prohibited_target: CROSS_FUNCTIONAL_EQUIVALENCE
+  permitted_target:
+  - HOST_BOUND_AGREEMENT
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-020
+  rule_id: SEP-020
+  axiom: Generated design != experimentally established function
+  description: De novo generated binder or antibody sequences require wet-lab expression
+    and binding assays.
+  source_type: GENERATED_SEQUENCE_DESIGN
+  prohibited_target: EXPERIMENTAL_BINDER_FUNCTION
+  permitted_target:
+  - GENERATED_PROPOSAL
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-021
+  rule_id: SEP-021
+  axiom: Agreement between computational models != independent experimental verification
+  description: Refolding a generated design in Chai-1 or AF2 provides computational
+    cross-checking, not experimental proof.
+  source_type: MULTI_MODEL_REFOLD_AGREEMENT
+  prohibited_target: EXPERIMENTAL_CONFIRMATION
+  permitted_target:
+  - COMPUTATIONAL_CONCORDANCE
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-022
+  rule_id: SEP-022
+  axiom: Published success percentage != unconditional probability of success
+  description: Reported binder hit rates depend strictly on the evaluated denominator
+    (generated vs filtered vs expressed).
+  source_type: CONDITIONAL_REPORTED_HIT_RATE
+  prohibited_target: UNCONDITIONAL_SUCCESS_PROBABILITY
+  permitted_target:
+  - DENOMINATOR_SCOPED_RATE
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-023
+  rule_id: SEP-023
+  axiom: Public research paper != publicly available checkpoint
+  description: Publishing a generative design study or web demo does not imply open-weight
+    availability.
+  source_type: PUBLISHED_DESIGN_MANUSCRIPT
+  prohibited_target: OPEN_CHECKPOINT_WEIGHTS
+  permitted_target:
+  - AVAILABILITY_SPLIT_RECORD
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-024
+  rule_id: SEP-024
+  axiom: Verifiable training reward != scientific truth
+  description: Passing deterministic syntactic, formula, or heuristic RL rewards does
+    not establish real-world chemical truth.
+  source_type: RLVR_REWARD_SATISFACTION
+  prohibited_target: EMPIRICAL_CHEMICAL_TRUTH
+  permitted_target:
+  - VERIFIED_CONSTRAINT_OUTPUT
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-025
+  rule_id: SEP-025
+  axiom: Generated explanation != mechanistic evidence
+  description: Chain-of-thought chemical reasoning traces are model narratives, not
+    mechanistic or kinetic proof.
+  source_type: CHAIN_OF_THOUGHT_TRACE
+  prohibited_target: MECHANISTIC_EVIDENCE
+  permitted_target:
+  - UNVERIFIED_REASONING_TRACE
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-026
+  rule_id: SEP-026
+  axiom: Syntactically valid molecular representation != experimentally validated
+    molecular behavior
+  description: A valence-valid SMILES satisfying formula constraints does not prove
+    stability, synthesizability, or bioactivity.
+  source_type: VALID_SMILES_OUTPUT
+  prohibited_target: VALIDATED_MOLECULAR_BEHAVIOR
+  permitted_target:
+  - SYNTACTICALLY_VALID_CANDIDATE
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-027
+  rule_id: SEP-027
+  axiom: Correct benchmark answer != unrestricted real-world generalization
+  description: High score on a held-out chemistry QA split does not establish prospective
+    out-of-distribution discovery.
+  source_type: BENCHMARK_QA_ACCURACY
+  prohibited_target: PROSPECTIVE_DISCOVERY_VALIDITY
+  permitted_target:
+  - BENCHMARK_SCOPED_ACCURACY
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-028
+  rule_id: SEP-028
+  axiom: Predicted cellular response != measured cellular response
+  description: Virtual-cell post-perturbation expression predictions remain distinct
+    from single-cell sequencing measurements.
+  source_type: VIRTUAL_CELL_PREDICTION
+  prohibited_target: MEASURED_TRANSCRIPTOME
+  permitted_target:
+  - PREDICTED_PERTURBATION_PROFILE
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-029
+  rule_id: SEP-029
+  axiom: Transcriptional association != established causal mechanism
+  description: Observed or predicted differential gene expression does not by itself
+    isolate direct molecular target mechanism.
+  source_type: TRANSCRIPTIONAL_SHIFT
+  prohibited_target: CAUSAL_PATHWAY_MECHANISM
+  permitted_target:
+  - OBSERVED_EXPRESSION_SIGNATURE
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-030
+  rule_id: SEP-030
+  axiom: Cellular response != clinical effectiveness
+  description: In vitro cancer cell-line perturbation shifts do not establish in vivo
+    therapeutic efficacy or safety.
+  source_type: IN_VITRO_CELLULAR_RESPONSE
+  prohibited_target: CLINICAL_EFFICACY
+  permitted_target:
+  - PRECLINICAL_CELLULAR_EVIDENCE
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-031
+  rule_id: SEP-031
+  axiom: Genetic perturbation benchmark performance != chemical perturbation benchmark
+    performance
+  description: CRISPRi knockdown generalization (e.g., cell-eval2) cannot automatically
+    claim small-molecule dose-response generalization.
+  source_type: GENETIC_PERTURBATION_BENCHMARK
+  prohibited_target: CHEMICAL_PERTURBATION_GENERALIZATION
+  permitted_target:
+  - MODALITY_SCOPED_CELL_BENCHMARK
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-032
+  rule_id: SEP-032
+  axiom: Performance in a registered cellular context != generalization to every cellular
+    context
+  description: Interpolation within seen cell lines does not establish zero-shot transfer
+    to unseen lineages or primary tissues.
+  source_type: SEEN_CONTEXT_CELL_BENCHMARK
+  prohibited_target: UNIVERSAL_TISSUE_TRANSFER
+  permitted_target:
+  - CONTEXT_BOUND_CELL_EVALUATION
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-033
+  rule_id: SEP-033
+  axiom: Post-cutoff record != guaranteed absence of training overlap
+  description: Releasing a PDB structure after a model's training cutoff does not
+    exclude homologous targets or analog ligands in training.
+  source_type: TEMPORAL_POST_CUTOFF_STATUS
+  prohibited_target: ZERO_LEAKAGE_CERTIFICATION
+  permitted_target:
+  - TEMPORALLY_POST_CUTOFF_ONLY
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-034
+  rule_id: SEP-034
+  axiom: Missing training manifest != clean training manifest
+  description: Undisclosed or unavailable training data manifests must remain UNKNOWN
+    rather than VERIFIED_NO_LEAKAGE.
+  source_type: UNKNOWN_TRAINING_INFORMATION
+  prohibited_target: VERIFIED_NO_LEAKAGE
+  permitted_target:
+  - LEAKAGE_STATUS_UNKNOWN
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-035
+  rule_id: SEP-035
+  axiom: Aggregate correlation != reliable individual resolution
+  description: Moderate global Pearson r (~0.62-0.66) cannot reliably resolve close
+    congeneric analogs within 0.5 kcal/mol.
+  source_type: GLOBAL_BENCHMARK_CORRELATION
+  prohibited_target: PAIRWISE_CONGENERIC_RESOLUTION
+  permitted_target:
+  - COARSE_TRIAGE_ENRICHMENT
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-036
+  rule_id: SEP-036
+  axiom: Shared model ancestry != independent evidence
+  description: Models sharing training corpora, teacher distillation, or AF2/AF3 architectural
+    trunks do not supply independent evidence.
+  source_type: SHARED_LINEAGE_CONCORDANCE
+  prohibited_target: INDEPENDENT_REPLICATION
+  permitted_target:
+  - CORRELATED_LINEAGE_OBSERVATION
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-037
+  rule_id: SEP-037
+  axiom: Computational reproducibility != scientific correctness
+  description: Bitwise-reproducible execution of a model checkpoint verifies software
+    determinism, not physical or biological truth.
+  source_type: DETERMINISTIC_COMPUTATIONAL_RERUN
+  prohibited_target: EMPIRICAL_SCIENTIFIC_CORRECTNESS
+  permitted_target:
+  - COMPUTATIONALLY_REPRODUCED
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-038
+  rule_id: SEP-038
+  axiom: Context-specific credibility != unrestricted credibility
+  description: Satisfying credibility requirements for retrospective research triage
+    never transfers automatically to clinical or regulatory decisions.
+  source_type: RESEARCH_COU_CREDIBILITY
+  prohibited_target: CLINICAL_OR_UNRESTRICTED_CREDIBILITY
+  permitted_target:
+  - COU_SCOPED_ASSESSMENT
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-039
+  rule_id: SEP-039
+  axiom: Completed evidence checklist != regulatory approval
+  description: Meeting internal EnterMol dossier requirements never constitutes FDA
+    approval, EU AI Act conformity, or clinical validation.
+  source_type: COMPLETE_EVIDENCE_DOSSIER
+  prohibited_target: REGULATORY_APPROVAL_CLAIM
+  permitted_target:
+  - EVIDENCE_REQUIREMENTS_MET
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-040
+  rule_id: SEP-040
+  axiom: Interactive conjecture calculation != verified scientific discovery
+  description: Recalculating a mathematical conjecture pilot never increments standing
+    problem bars or promotes evidence status.
+  source_type: CONJECTURE_PILOT_EVALUATION
+  prohibited_target: VERIFIED_SCIENTIFIC_DISCOVERY
+  permitted_target:
+  - NON_PROMOTIONAL_PILOT_OUTPUT
+  allocated_in: v0.2.0_lambda2 (reconciles EMOL03 SEP-001..030)
+- id: RULE-SEP-041
+  rule_id: SEP-041
+  axiom: High similarity != demonstrated memorization
+  description: Structural or sequence similarity to training examples measures proximity/exposure,
+    not verbatim parameter memorization.
+  source_type: HIGH_STRUCTURAL_SIMILARITY
+  prohibited_target: DEMONSTRATED_MODEL_MEMORIZATION
+  permitted_target:
+  - HIGH_EXPOSURE_PROXIMITY
+  allocated_in: v0.4.0_lambda4
+- id: RULE-SEP-042
+  rule_id: SEP-042
+  axiom: No observed training overlap != zero exposure
+  description: Absence of detected overlap in available manifests does not guarantee
+    zero pretraining exposure.
+  source_type: NO_OBSERVED_OVERLAP
+  prohibited_target: GUARANTEED_ZERO_EXPOSURE
+  permitted_target:
+  - NO_OBSERVED_OVERLAP_IN_MANIFEST
+  allocated_in: v0.4.0_lambda4
+- id: RULE-SEP-043
+  rule_id: SEP-043
+  axiom: Dataset existence != dataset execution
+  description: Confirming a dataset URL, header, or metadata checksum (H0) does not
+    establish empirical dataset execution (H3).
+  source_type: H0_METADATA_CONFIRMATION
+  prohibited_target: H3_EMPIRICAL_EXECUTION
+  permitted_target:
+  - H0_METADATA_VERIFIED
+  allocated_in: v0.4.0_lambda4
+- id: RULE-SEP-044
+  rule_id: SEP-044
+  axiom: Adapter registration != model inference
+  description: Registering an adapter contract or parsing precomputed outputs (H1/H2)
+    is distinct from executing underlying model inference (H3).
+  source_type: ADAPTER_REGISTRATION_OR_IMPORT
+  prohibited_target: LIVE_CHECKPOINT_INFERENCE
+  permitted_target:
+  - H1_OR_H2_ARTIFACT_AUDIT
+  allocated_in: v0.4.0_lambda4
+- id: RULE-SEP-045
+  rule_id: SEP-045
+  axiom: Successful execution != supported scientific hypothesis
+  description: Passing software pipelines and assertions without runtime errors does
+    not establish empirical support for a scientific hypothesis.
+  source_type: PIPELINE_EXECUTION_PASS
+  prohibited_target: SUPPORTED_SCIENTIFIC_HYPOTHESIS
+  permitted_target:
+  - EXECUTION_VERIFIED_ONLY
+  allocated_in: v0.4.0_lambda4
+- id: RULE-SEP-046
+  rule_id: SEP-046
+  axiom: Exact fibre bound != approximate-neighborhood diagnostic
+  description: Exact zero-distance fibre bounds are mathematical sample certificates,
+    whereas delta > 0 or subsampled moduli are sensitivity diagnostics.
+  source_type: APPROXIMATE_NEIGHBORHOOD_MODULUS
+  prohibited_target: EXACT_IMPOSSIBILITY_CERTIFICATE
+  permitted_target:
+  - EMPIRICAL_SENSITIVITY_DIAGNOSTIC
+  allocated_in: v0.4.0_lambda4
+- id: RULE-SEP-047
+  rule_id: SEP-047
+  axiom: Worst-case loss != average loss
+  description: Minimax L_infinity fibre bounds B_inf cannot be directly equated with
+    root-mean-square error (RMSE) without L2 bound B_2.
+  source_type: MINIMAX_L_INF_BOUND
+  prohibited_target: AVERAGE_RMSE_BOUND
+  permitted_target:
+  - LOSS_MATCHED_CERTIFICATE
+  allocated_in: v0.4.0_lambda4
+- id: RULE-SEP-048
+  rule_id: SEP-048
+  axiom: Empirical lower bound != population lower bound
+  description: Within-sample exact fibre SSE/RMSE bounds reflect observed collisions
+    only and are not guaranteed lower bounds on future populations.
+  source_type: SAMPLE_EMPIRICAL_FIBRE_BOUND
+  prohibited_target: POPULATION_RISK_LOWER_BOUND
+  permitted_target:
+  - OBSERVED_SAMPLE_CERTIFICATE
+  allocated_in: v0.4.0_lambda4
+- id: RULE-SEP-049
+  rule_id: SEP-049
+  axiom: Reduced collisions != improved generalization
+  description: Refining a representation into all singletons eliminates empirical
+    fibre collisions without guaranteeing out-of-sample predictive accuracy.
+  source_type: SINGLETON_FIBRE_REDUCTION
+  prohibited_target: IMPROVED_TEST_GENERALIZATION
+  permitted_target:
+  - REPRESENTATION_REFINEMENT_ONLY
+  allocated_in: v0.4.0_lambda4
+- id: RULE-SEP-050
+  rule_id: SEP-050
+  axiom: Nominal coverage != empirical coverage
+  description: Requesting 1 - alpha = 90% conformal coverage does not establish 90%
+    observed coverage under scaffold or covariate shift.
+  source_type: NOMINAL_CONFORMAL_TARGET
+  prohibited_target: ACHIEVED_EMPIRICAL_COVERAGE
+  permitted_target:
+  - EMPIRICALLY_AUDITED_COVERAGE
+  allocated_in: v0.4.0_lambda4
+- id: RULE-SEP-051
+  rule_id: SEP-051
+  axiom: Marginal coverage != subgroup coverage
+  description: Adequate pooled marginal coverage can mask severe under-coverage on
+    activity-cliff or minority-scaffold subgroups.
+  source_type: POOLED_MARGINAL_COVERAGE
+  prohibited_target: WORST_GROUP_CONDITIONAL_COVERAGE
+  permitted_target:
+  - GROUP_STRATIFIED_COVERAGE
+  allocated_in: v0.4.0_lambda4
+- id: RULE-SEP-052
+  rule_id: SEP-052
+  axiom: AUROC != probability calibration
+  description: High ranking discrimination (e.g. AUROC > 0.90) does not establish
+    calibrated probabilities or valid prediction-set coverage.
+  source_type: HIGH_AUROC_DISCRIMINATION
+  prohibited_target: CALIBRATED_UNCERTAINTY
+  permitted_target:
+  - DISCRIMINATION_ONLY
+  allocated_in: v0.4.0_lambda4
+- id: RULE-SEP-053
+  rule_id: SEP-053
+  axiom: Derived thermodynamic correlation != independent mechanism
+  description: Anticorrelation between Delta H and derived -T Delta S = Delta G -
+    Delta H reflects algebraic variance coupling unless exceeding measurement-error
+    null models.
+  source_type: DERIVED_ENTHALPY_ENTROPY_CORRELATION
+  prohibited_target: INDEPENDENT_COMPENSATION_MECHANISM
+  permitted_target:
+  - ALGEBRAIC_COUPLING_AUDITED
+  allocated_in: v0.4.0_lambda4
+- id: RULE-SEP-054
+  rule_id: SEP-054
+  axiom: Structural deviation != experimentally demonstrated dynamics
+  description: Static cross-crystal RMSD or unadjusted B-factor correlations do not
+    establish physiological conformational dynamics without alignment and resolution
+    audits.
+  source_type: UNAUDITED_STATIC_RMSD_OR_BFACTOR
+  prohibited_target: DEMONSTRATED_CONFORMATIONAL_DYNAMICS
+  permitted_target:
+  - ALIGNMENT_WITNESSED_DISCREPANCY
+  allocated_in: v0.4.0_lambda4
+- id: RULE-SEP-055
+  rule_id: SEP-055
+  axiom: Structural alert != demonstrated toxicity
+  description: PAINS or toxicophore substructure matches flag chemical hazard hypotheses
+    rather than dose-dependent in vivo toxicity.
+  source_type: SUBSTRUCTURE_TOXICOPHORE_ALERT
+  prohibited_target: DEMONSTRATED_IN_VIVO_TOXICITY
+  permitted_target:
+  - STRUCTURAL_HAZARD_HYPOTHESIS
+  allocated_in: v0.4.0_lambda4
+- id: RULE-SEP-056
+  rule_id: SEP-056
+  axiom: Suspect report != primary-suspect attribution
+  description: Co-listed OpenFDA FAERS drug records must verify role_cod == PS rather
+    than treating concomitant/secondary drugs as primary suspects.
+  source_type: FAERS_SUSPECT_CO_LISTING
+  prohibited_target: VERIFIED_PRIMARY_SUSPECT_ATTRIBUTION
+  permitted_target:
+  - ROLE_COD_AUDITED_REPORT
+  allocated_in: v0.4.0_lambda4
+- id: RULE-SEP-057
+  rule_id: SEP-057
+  axiom: Drug-event co-occurrence != causal attribution
+  description: Spontaneous adverse-event reporting frequencies or disproportionality
+    ratios cannot establish clinical incidence or causal drug toxicity.
+  source_type: SPONTANEOUS_REPORT_DISPROPORTIONALITY
+  prohibited_target: CAUSAL_ADVERSE_EVENT_INCIDENCE
+  permitted_target:
+  - PHARMACOVIGILANCE_SIGNAL_HYPOTHESIS
+  allocated_in: v0.4.0_lambda4
+- id: RULE-SEP-058
+  rule_id: SEP-058
+  axiom: Trial count != clinical efficacy
+  description: Existence or count of registered ClinicalTrials.gov studies measures
+    translational activity, not clinical efficacy or approval.
+  source_type: CLINICAL_TRIAL_COUNT
+  prohibited_target: DEMONSTRATED_CLINICAL_EFFICACY
+  permitted_target:
+  - TRANSLATIONAL_ACTIVITY_INDICATOR
+  allocated_in: v0.4.0_lambda4
+- id: RULE-SEP-059
+  rule_id: SEP-059
+  axiom: Structural complexity proxy != demonstrated synthesis feasibility
+  description: Molecular weight, ring, and stereocenter heuristics are structural
+    complexity proxies, not verified multi-step synthetic routes.
+  source_type: MW_CHIRALITY_COMPLEXITY_PROXY
+  prohibited_target: VERIFIED_RETROSYNTHETIC_TRACTABILITY
+  permitted_target:
+  - STRUCTURAL_COMPLEXITY_PROXY
+  allocated_in: v0.4.0_lambda4
+- id: RULE-SEP-060
+  rule_id: SEP-060
+  axiom: Pareto membership != validated superiority
+  description: Non-dominated membership on an uncertain or discretized multi-axis
+    frontier does not establish biological superiority.
+  source_type: PARETO_FRONTIER_MEMBERSHIP
+  prohibited_target: VALIDATED_THERAPEUTIC_SUPERIORITY
+  permitted_target:
+  - INTERVAL_NONDOMINATED_CANDIDATE
+  allocated_in: v0.4.0_lambda4
+- id: RULE-SEP-061
+  rule_id: SEP-061
+  axiom: Shared-lineage analysis != independent replication
+  description: Multiple analyses derived from overlapping datasets, assays, or checkpoints
+    count as correlated support rather than independent replications.
+  source_type: MULTI_STUDY_SHARED_DATASET
+  prohibited_target: INDEPENDENT_SCIENTIFIC_REPLICATION
+  permitted_target:
+  - SHARED_LINEAGE_CORRELATED_SUPPORT
+  allocated_in: v0.4.0_lambda4
+- id: RULE-SEP-062
+  rule_id: SEP-062
+  axiom: Missing evidence != negative evidence
+  description: Unmeasured targets (e.g. missing CRBN data) or absent records represent
+    missingness, not evidence of absence or inactivity.
+  source_type: MISSING_TARGET_EVIDENCE
+  prohibited_target: EVIDENCE_OF_INACTIVITY
+  permitted_target:
+  - EXPLICIT_MISSING_EVIDENCE
+  allocated_in: v0.4.0_lambda4
+- id: RULE-SEP-063
+  rule_id: SEP-063
+  axiom: Statistical nonsignificance != equivalence
+  description: Failing to reject H_0 (p >= alpha) does not establish practical equivalence
+    without a formal TOST equivalence bound.
+  source_type: NONSIGNIFICANT_P_VALUE
+  prohibited_target: ESTABLISHED_EQUIVALENCE
+  permitted_target:
+  - INCONCLUSIVE_WITHOUT_TOST
+  allocated_in: v0.4.0_lambda4
+- id: RULE-SEP-064
+  rule_id: SEP-064
+  axiom: Statistical significance != practical importance
+  description: Tiny p-values on negligible effect sizes (e.g. 0.0047 kcal/mol below
+    thermal/assay precision) do not establish practical significance.
+  source_type: STATISTICALLY_SIGNIFICANT_TINY_DELTA
+  prohibited_target: PRACTICALLY_IMPORTANT_IMPROVEMENT
+  permitted_target:
+  - BELOW_MINIMUM_IMPORTANT_EFFECT
+  allocated_in: v0.4.0_lambda4
+- id: RULE-SEP-065
+  rule_id: SEP-065
+  axiom: Correct arithmetic != valid scientific interpretation
+  description: Exact numerical reproducibility of a formula does not validate an overclaimed
+    causal or clinical narrative built atop it.
+  source_type: VERIFIED_ARITHMETIC_COMPUTATION
+  prohibited_target: VALID_CAUSAL_INTERPRETATION
+  permitted_target:
+  - COMPUTATIONALLY_VERIFIED_STATISTIC
+  allocated_in: v0.4.0_lambda4
+- id: RULE-SEP-066
+  rule_id: SEP-066
+  axiom: Hash verification != scientific reproducibility
+  description: Matching SHA-256 or Merkle digests verifies byte integrity (R1), not
+    independent algorithmic or empirical replication (R5/R6).
+  source_type: R1_CRYPTOGRAPHIC_HASH_MATCH
+  prohibited_target: R6_EMPIRICAL_SCIENTIFIC_REPLICATION
+  permitted_target:
+  - R1_BYTE_INTEGRITY_VERIFIED
+  allocated_in: v0.4.0_lambda4
+- id: RULE-SEP-067
+  rule_id: SEP-067
+  axiom: Retrospective evaluation != prospective validation
+  description: High performance on frozen historical splits (including LOWO-CV) does
+    not establish prospective blinded discovery performance.
+  source_type: RETROSPECTIVE_CROSS_VALIDATION
+  prohibited_target: PROSPECTIVE_BLINDED_VALIDATION
+  permitted_target:
+  - RETROSPECTIVE_BENCHMARK_RESULT
+  allocated_in: v0.4.0_lambda4
+- id: RULE-SEP-068
+  rule_id: SEP-068
+  axiom: Estimated information gain != observed information gain
+  description: Prior expected Value of Information VOI(e) is an acquisition heuristic,
+    not an observed posterior uncertainty reduction.
+  source_type: EXPECTED_PRIOR_VOI
+  prohibited_target: OBSERVED_POSTERIOR_PRECISION_GAIN
+  permitted_target:
+  - PRIOR_ACQUISITION_PRIORITY
+  allocated_in: v0.4.0_lambda4

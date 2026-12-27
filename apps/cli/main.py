@@ -1,4 +1,4 @@
-"""EnterMol v0.2.0 (`ENTER-MOL-Λ2`) command-line research interface (`entermol`)."""
+"""EnterMol v0.4.0 (`ENTER-MOL-Λ4` · `EC-2026 · EMOL04`) command-line research interface (`entermol`)."""
 from __future__ import annotations
 
 import argparse
@@ -22,34 +22,46 @@ from entermol.benchmarks.splits.cohorts import (
     build_common_temporal_cohort,
     materialize_benchmark_views,
 )
+from entermol.calibration.group_conformal import audit_group_conformal_coverage, evaluate_coverage_deficit_summary
 from entermol.chemistry.descriptors.calculator import analyze_molecule
 from entermol.chemistry.fingerprints.morgan import circular_fingerprint
 from entermol.core.entities.models import ReasoningMode
 from entermol.core.validation.ast_guard import scan_python_tree_for_traps
 from entermol.credibility.dossier import build_credibility_dossier
+from entermol.credibility.frontier_stability import estimate_frontier_stability
 from entermol.credibility.license_audit import audit_all_model_licenses, audit_model_license
 from entermol.credibility.reproducibility import summarize_reproducibility_posture
+from entermol.credibility.robust_pareto import ParetoCandidate, evaluate_interval_pareto_frontier
 from entermol.ensembles.reports import audit_ensemble_artifact
 from entermol.evidence.bridge_contracts import evaluate_bridge
 from entermol.evidence.claims.separation import SEPARATION_RULES, SeparationRuleEngine
 from entermol.evidence.contradictions.detector import ContradictionDetector
+from entermol.evidence.emol03_reconciliation import summarize_emol03_r2_reconciliation
+from entermol.evidence.information_value import CandidateEvidenceSource, rank_evidence_acquisition_candidates
 from entermol.evidence.lineage.graph import PremiseClosureEngine
 from entermol.evidence.verification.problem_ledger import ProblemBarLedger, evaluate_pilot_formula
 from entermol.identifiability.fibres import FibreRecord, audit_exact_fibres_detailed
+from entermol.identifiability.loss_bounds import audit_fibres
 from entermol.literature.retrieval.hard_filter import EvidenceScopeFilter
 from entermol.perturbation.evaluation_reports import build_cellular_benchmark_report
 from entermol.registry.publications.loader import ScientificRegistry
 from entermol.structure.alignment.kabsch import compare_coordinates
 from entermol.structure.parsers.pdb import parse_pdb
 from entermol.structure.validation.posebusters_like import validate_pose_geometry
+from entermol.transport.transport_penalty import audit_genomic_and_faers_boundary, compute_transport_penalty
+
+ALL_12_MODES = [m.value for m in ReasoningMode]
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="entermol", description="λ EnterMol v0.2.0 (ENTER-MOL-Λ2) — Molecular Intelligence CLI")
+    parser = argparse.ArgumentParser(
+        prog="entermol",
+        description="λ EnterMol v0.4.0 (ENTER-MOL-Λ4 · EC-2026 · EMOL04) — Molecular Inference & Evidence Intelligence CLI",
+    )
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    p_ver = sub.add_parser("verify-ledger", help="Verify registry integrity, SEP-001..040, and AST epistemic guards")
-    p_ver.add_argument("--strict", action="store_true", help="Verify strict edge endpoint closure across all 16 collections")
+    p_ver = sub.add_parser("verify-ledger", help="Verify registry integrity, SEP-001..068, and AST epistemic guards")
+    p_ver.add_argument("--strict", action="store_true", help="Verify strict edge endpoint closure across all 23 collections")
 
     p_reg = sub.add_parser("registry", help="Registry inspection and validation")
     reg_sub = p_reg.add_subparsers(dest="registry_cmd", required=True)
@@ -78,11 +90,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_bench = sub.add_parser("benchmark", help="Leakage-aware benchmark manifest and common temporal cohort audit")
     bench_sub = p_bench.add_subparsers(dest="benchmark_cmd", required=True)
-    p_bench_aud = bench_sub.add_parser("audit", help="Audit training cutoffs and VIEW-001..VIEW-008 cohorts")
+    p_bench_aud = bench_sub.add_parser("audit", help="Audit training cutoffs and VIEW-001..VIEW-015 cohorts")
     p_bench_aud.add_argument("--manifest", type=Path, required=True)
     bench_sub.add_parser("validate-manifests", help="Validate all manifests in benchmarks/manifests/")
 
-    p_fib = sub.add_parser("fibre", help="Observational Fibre Auditor 2.0 & minimax ambiguity bounds")
+    p_fib = sub.add_parser("fibre", help="Observational Fibre Auditor & minimax ambiguity bounds")
     fib_sub = p_fib.add_subparsers(dest="fibre_cmd", required=True)
     p_fib_aud = fib_sub.add_parser("audit", help="Audit observational fibre collisions from a CSV fixture")
     p_fib_aud.add_argument("--input", type=Path, required=True)
@@ -112,13 +124,28 @@ def build_parser() -> argparse.ArgumentParser:
     p_prob_show = prob_sub.add_parser("show", help="Show a standing open problem card and segmented bars")
     p_prob_show.add_argument("problem_id", type=str)
 
-    # Preserved v0.1 commands (upgraded for v0.2)
-    p_ask = sub.add_parser("ask", help="Ask an evidence-grounded molecular research question")
+    # Companion 4.0 (12 modes)
+    p_ask = sub.add_parser("ask", help="Ask an evidence-grounded molecular research question across 12 Companion 4.0 modes")
     p_ask.add_argument("question", type=str)
-    p_ask.add_argument("--mode", choices=["grounded", "develop", "plain", "compare", "review", "audit"], default="grounded")
+    p_ask.add_argument("--mode", choices=ALL_12_MODES, default="grounded")
     p_ask.add_argument("--papers", nargs="*", default=None, help="Hard-filter paper IDs")
     p_ask.add_argument("--no-preprints", action="store_true", help="Hard-exclude preprints")
 
+    # Λ4 Scientific Subcommands
+    sub.add_parser("reconcile-emol03", help="Run full 18-item EMOL03_R2 baseline reconciliation audit")
+
+    p_cc = sub.add_parser("claim-challenge", help="Inspect the 8-facet Claim Challenge bundle for a registered claim")
+    p_cc.add_argument("claim_id", type=str)
+
+    p_sie2 = sub.add_parser("sie2-audit", help="Run linear-time O(n) SIE 2.0 loss-matched empirical fibre bounds")
+    p_sie2.add_argument("--input", type=Path, default=None, help="Optional CSV with observation,target columns")
+
+    sub.add_parser("calibrate-audit", help="Audit group-conditional conformal coverage deficit (EMOL03vQ benchmark)")
+    sub.add_parser("pareto-audit", help="Run Hard-Gated Interval Pareto 3.0 with zero-variance axis quarantine")
+    sub.add_parser("transport-audit", help="Evaluate molecular-to-genomic transport penalty and FAERS role_cod boundaries")
+    sub.add_parser("voi-rank", help="Rank missing independent evidence sources by lineage-discounted VOI_c(e)")
+
+    # Preserved v0.1 / v0.2 commands
     p_mol = sub.add_parser("molecule", help="Analyze SMILES chemical identity, descriptors, and Murcko scaffold")
     p_mol.add_argument("smiles", type=str)
     p_mol.add_argument("--name", type=str, default="Compound")
@@ -312,6 +339,75 @@ def main(argv: list[str] | None = None) -> int:
         )
         ans = companion.ask(args.question, mode=ReasoningMode(args.mode), scope=scope)
         print(ans.answer_markdown)
+        return 0
+
+    if args.cmd == "reconcile-emol03":
+        print(json.dumps(summarize_emol03_r2_reconciliation(), indent=2))
+        return 0
+
+    if args.cmd == "claim-challenge":
+        companion = EnterMolCompanion(reg)
+        print(json.dumps(companion.challenge_claim(args.claim_id), indent=2))
+        return 0
+
+    if args.cmd == "sie2-audit":
+        pairs: list[tuple[str, float]] = []
+        if args.input is not None:
+            with args.input.open("r", encoding="utf-8", newline="") as fh:
+                for row in csv.DictReader(fh):
+                    t_raw = (row.get("target") or "").strip()
+                    if t_raw:
+                        pairs.append((row["observation"].strip(), float(t_raw)))
+        else:
+            pairs = [
+                ("ACHIRAL_FP_PHENYLETHANOL", 8.5),
+                ("ACHIRAL_FP_PHENYLETHANOL", 5.0),
+                ("ACHIRAL_FP_ETHYLBENZENE", 4.8),
+            ]
+        print(json.dumps(audit_fibres(pairs), indent=2))
+        return 0
+
+    if args.cmd == "calibrate-audit":
+        cal_res = [0.05 + 0.01 * (i % 10) for i in range(40)]
+        eval_res = [0.08] * 35 + [0.45] * 15
+        eval_grp = ["seen_scaffold"] * 25 + ["novel_scaffold"] * 25
+        rep = audit_group_conformal_coverage(cal_res, None, eval_res, eval_grp, alpha=0.10)
+        rep["emol03vq_reference"] = {
+            "auroc": 0.9019,
+            "brier": 0.0376,
+            "nominal_coverage": 0.9000,
+            "empirical_coverage": 0.7354,
+            "coverage_deficit": 0.1646,
+        }
+        print(json.dumps(rep, indent=2))
+        return 0
+
+    if args.cmd == "pareto-audit":
+        cands = [
+            ParetoCandidate("CAND-A", {"potency": (0.78, 0.86), "selectivity": (0.72, 0.82), "tractability": (1.0, 1.0)}),
+            ParetoCandidate("CAND-B", {"potency": (0.60, 0.68), "selectivity": (0.55, 0.65), "tractability": (1.0, 1.0)}),
+            ParetoCandidate("CAND-INELIGIBLE", {"potency": (0.95, 0.99), "selectivity": (0.95, 0.99), "tractability": (1.0, 1.0)}, license_eligible=False),
+        ]
+        front = evaluate_interval_pareto_frontier(cands)
+        stab = estimate_frontier_stability(cands, n_resamples=64, seed=42)
+        print(json.dumps({"frontier": front, "stability": stab}, indent=2))
+        return 0
+
+    if args.cmd == "transport-audit":
+        pen = compute_transport_penalty([0.42, 0.46, 0.51, 0.49], [0.24, 0.27, 0.25, 0.26])
+        faers_ss = audit_genomic_and_faers_boundary("adverse_event_reports", "primary_suspect_attribution", faers_role_cod="SS")
+        bulk_sc = audit_genomic_and_faers_boundary("bulk_transcript_expression", "cell_specific_expression")
+        print(json.dumps({"transport_penalty": pen, "faers_secondary_suspect_check": faers_ss, "bulk_to_cell_check": bulk_sc}, indent=2))
+        return 0
+
+    if args.cmd == "voi-rank":
+        ranked = rank_evidence_acquisition_candidates(
+            [
+                CandidateEvidenceSource("EV-CAL-SHIFT", "Independent scaffold-shift calibration cohort", "EMOL03vQ deficit", 0.1646, 0.0250, 1.2, 0.05),
+                CandidateEvidenceSource("EV-DUP-MIRROR", "Redundant mirror of training bioactivity table", "Volume only", 0.1262, 0.0900, 0.9, 0.95),
+            ]
+        )
+        print(json.dumps({"ranked_candidates": ranked, "bar_increment": 0}, indent=2))
         return 0
 
     if args.cmd == "molecule":

@@ -1,6 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { NavHeader } from "../../components/NavHeader";
+import { ClaimChallengeCard } from "../../components/ClaimChallengeCard";
 import { askEnterMol, type ReasoningMode } from "../../lib/api";
 
 const MODES: Array<{ id: ReasoningMode; label: string; hint: string }> = [
@@ -10,16 +11,22 @@ const MODES: Array<{ id: ReasoningMode; label: string; hint: string }> = [
   { id: "compare", label: "Compare", hint: "ScientificHost & common-cohort comparison" },
   { id: "review", label: "Review", hint: "Identify unsupported cross-layer claims" },
   { id: "audit", label: "Audit", hint: "Deterministic license, cutoff & COU checks" },
+  { id: "identify", label: "Identify", hint: "SIE 2.0 loss-matched representation limits" },
+  { id: "challenge", label: "Challenge", hint: "Counterexamples, cliffs & contradictions" },
+  { id: "calibrate", label: "Calibrate", hint: "Conformal coverage deficit & domain shift" },
+  { id: "transport", label: "Transport", hint: "Cross-modal genomic & FAERS boundaries" },
+  { id: "reproduce", label: "Reproduce", hint: "H0..H5 execution & R0..R6 verification" },
+  { id: "prioritize_evidence", label: "Prioritize Evidence", hint: "Lineage-discounted VOI_c(e) ranking" },
 ];
 
 export default function AskPage() {
-  const [mode, setMode] = useState<ReasoningMode>("grounded");
+  const [mode, setMode] = useState<ReasoningMode>("calibrate");
   const [question, setQuestion] = useState(
-    "Does BioEmu-2 establish experimentally calibrated equilibrium populations?"
+    "Does EMOL03 establish that EnterMol can reliably predict toxicity on unseen molecular scaffolds?"
   );
   const [includePreprints, setIncludePreprints] = useState(true);
   const [answer, setAnswer] = useState<string>(
-    "Select one of the six EnterMol Companion reasoning modes to query registered molecular evidence."
+    "Select one of the twelve EnterMol Companion 4.0 reasoning modes to query registered molecular evidence."
   );
 
   async function handleAsk(e: React.FormEvent) {
@@ -79,6 +86,7 @@ export default function AskPage() {
         <section className="whitespace-pre-wrap rounded-md border border-rule bg-raised p-4 text-sm">
           {answer}
         </section>
+        <ClaimChallengeCard defaultClaimId="CLAIM-0101" />
       </main>
     </div>
   );

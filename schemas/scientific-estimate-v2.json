@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://entermol.org/schemas/scientific-estimate-v2.json",
+  "title": "ScientificEstimateV2",
+  "description": "Seven-tuple scientific inference object R = (y_hat, U, D, I, P, B, C) in ENTER-MOL-Lambda4.",
+  "type": "object",
+  "required": [
+    "estimate",
+    "uncertainty",
+    "applicability",
+    "identifiability",
+    "provenance",
+    "decision_boundaries",
+    "contradictions",
+    "execution_level",
+    "reproducibility_level",
+    "bar_increment"
+  ],
+  "properties": {
+    "estimate": {
+      "type": "object"
+    },
+    "uncertainty": {
+      "type": "object"
+    },
+    "applicability": {
+      "type": "object"
+    },
+    "identifiability": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "object"
+    },
+    "decision_boundaries": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "contradictions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "execution_level": {
+      "type": "string",
+      "enum": [
+        "H0",
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "H5"
+      ]
+    },
+    "reproducibility_level": {
+      "type": "string",
+      "enum": [
+        "R0",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6"
+      ]
+    },
+    "bar_increment": {
+      "type": "integer",
+      "const": 0
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,4 +1,4 @@
-"""Central `ScientificRegistry` v0.2 loading and cross-validating all YAML records in `registry/`."""
+"""Central `ScientificRegistry` v0.4.0 (`ENTER-MOL-Λ4`) loading and cross-validating all YAML records in `registry/`."""
 from __future__ import annotations
 
 import os
@@ -35,7 +35,7 @@ def _default_registry_dir() -> Path:
 
 
 class ScientificRegistry:
-    """Versioned Scientific Evidence Registry at the center of EnterMol v0.2.0 (`ENTER-MOL-Λ2`)."""
+    """Versioned Scientific Evidence Registry at the center of EnterMol v0.4.0 (`ENTER-MOL-Λ4`)."""
 
     def __init__(
         self,
@@ -55,6 +55,13 @@ class ScientificRegistry:
         contexts_of_use: dict[str, ContextOfUseRecord] | None = None,
         regulatory_policies: dict[str, RegulatoryPolicyRecord] | None = None,
         benchmark_runs: dict[str, dict[str, object]] | None = None,
+        algorithms: dict[str, dict[str, object]] | None = None,
+        representations: dict[str, dict[str, object]] | None = None,
+        measurement_contracts: dict[str, dict[str, object]] | None = None,
+        uncertainty_contracts: dict[str, dict[str, object]] | None = None,
+        evaluation_views: dict[str, dict[str, object]] | None = None,
+        separation_rules_catalog: dict[str, dict[str, object]] | None = None,
+        emol04_studies: dict[str, dict[str, object]] | None = None,
     ) -> None:
         self.models = models
         self.papers = papers
@@ -72,6 +79,13 @@ class ScientificRegistry:
         self.contexts_of_use = contexts_of_use or {}
         self.regulatory_policies = regulatory_policies or {}
         self.benchmark_runs = benchmark_runs or {}
+        self.algorithms = algorithms or {}
+        self.representations = representations or {}
+        self.measurement_contracts = measurement_contracts or {}
+        self.uncertainty_contracts = uncertainty_contracts or {}
+        self.evaluation_views = evaluation_views or {}
+        self.separation_rules_catalog = separation_rules_catalog or {}
+        self.emol04_studies = emol04_studies or {}
 
     @classmethod
     def load(cls, registry_dir: Path | None = None) -> ScientificRegistry:
@@ -100,6 +114,20 @@ class ScientificRegistry:
                     coll[obj_id] = obj
             return coll
 
+        def _load_dict_collection(rel_file: str, key_name: str = "id") -> dict[str, dict[str, object]]:
+            out: dict[str, dict[str, object]] = {}
+            fpath = root / rel_file
+            if not fpath.exists():
+                return out
+            raw = yaml.safe_load(fpath.read_text(encoding="utf-8")) or []
+            items = raw if isinstance(raw, list) else [raw]
+            for item in items:
+                oid = str(item[key_name])
+                if oid in out:
+                    raise EpistemicInvariantError(f"Duplicate registry ID {oid!r} in {fpath}")
+                out[oid] = dict(item)
+            return out
+
         papers: dict[str, PublicationRecord] = _load_collection("papers", PublicationRecord)  # type: ignore[assignment]
         claims: dict[str, ScientificClaim] = _load_collection(
             "claims", ScientificClaim, exclude_names={"connections.yaml"}
@@ -126,12 +154,8 @@ class ScientificRegistry:
                 rec = EnsembleRecord.model_validate(item)
                 ensembles[rec.ensemble_id] = rec
 
-        benchmark_runs: dict[str, dict[str, object]] = {}
-        runs_file = root / "benchmark_runs" / "runs_catalog.yaml"
-        if runs_file.exists():
-            for item in yaml.safe_load(runs_file.read_text(encoding="utf-8")) or []:
-                rid = str(item["id"])
-                benchmark_runs[rid] = dict(item)
+        benchmark_runs = _load_dict_collection("benchmark_runs/runs_catalog.yaml")
+        emol04_studies = _load_dict_collection("benchmark_runs/emol04_programme.yaml")
 
         contexts_of_use: dict[str, ContextOfUseRecord] = {}
         cou_file = root / "credibility" / "contexts_of_use.yaml"
@@ -146,6 +170,13 @@ class ScientificRegistry:
             for item in yaml.safe_load(pol_file.read_text(encoding="utf-8")) or []:
                 pol = RegulatoryPolicyRecord.model_validate(item)
                 regulatory_policies[pol.policy_id] = pol
+
+        algorithms = _load_dict_collection("algorithms/algorithms_catalog.yaml")
+        representations = _load_dict_collection("representations/representations_catalog.yaml")
+        measurement_contracts = _load_dict_collection("measurement_contracts/measurement_contracts.yaml")
+        uncertainty_contracts = _load_dict_collection("uncertainty_contracts/uncertainty_contracts.yaml")
+        evaluation_views = _load_dict_collection("evaluation_views/evaluation_views.yaml")
+        separation_rules_catalog = _load_dict_collection("separation_rules/separation_rules_v04.yaml")
 
         reg = cls(
             models=models,
@@ -164,6 +195,13 @@ class ScientificRegistry:
             contexts_of_use=contexts_of_use,
             regulatory_policies=regulatory_policies,
             benchmark_runs=benchmark_runs,
+            algorithms=algorithms,
+            representations=representations,
+            measurement_contracts=measurement_contracts,
+            uncertainty_contracts=uncertainty_contracts,
+            evaluation_views=evaluation_views,
+            separation_rules_catalog=separation_rules_catalog,
+            emol04_studies=emol04_studies,
         )
         reg.verify_integrity()
         return reg
@@ -181,7 +219,7 @@ class ScientificRegistry:
         raise EpistemicInvariantError(f"Unregistered model identifier or slug: {id_or_slug!r}")
 
     def verify_integrity(self, strict: bool = False) -> dict[str, object]:
-        """Cross-check foreign keys, global ID uniqueness, 40 separation rules, and standing ledger locks."""
+        """Cross-check foreign keys, global ID uniqueness, 68 separation rules, and standing ledger locks."""
         global_ids: set[str] = set()
         for bucket_name, bucket in (
             ("models", self.models),
@@ -199,6 +237,13 @@ class ScientificRegistry:
             ("contexts_of_use", self.contexts_of_use),
             ("regulatory_policies", self.regulatory_policies),
             ("benchmark_runs", self.benchmark_runs),
+            ("algorithms", self.algorithms),
+            ("representations", self.representations),
+            ("measurement_contracts", self.measurement_contracts),
+            ("uncertainty_contracts", self.uncertainty_contracts),
+            ("evaluation_views", self.evaluation_views),
+            ("separation_rules_catalog", self.separation_rules_catalog),
+            ("emol04_studies", self.emol04_studies),
         ):
             for oid in bucket:
                 if oid in global_ids:
@@ -236,6 +281,10 @@ class ScientificRegistry:
             if cou.model.id not in self.models:
                 raise EpistemicInvariantError(f"ContextOfUse {cou_id} references unknown model {cou.model.id!r}")
 
+        for sid, study in self.emol04_studies.items():
+            if study.get("bar_increment") != 0:
+                raise EpistemicInvariantError(f"EMOL04 study {sid} violated BAR_INCREMENT = 0.")
+
         if strict:
             for e in self.connections:
                 if e.source_id not in global_ids:
@@ -245,7 +294,9 @@ class ScientificRegistry:
 
         return {
             "verified": True,
-            "release_codename": "ENTER-MOL-Λ2",
+            "version": "0.4.0",
+            "release_codename": "ENTER-MOL-Λ4",
+            "programme_id": "EC-2026 · EMOL04",
             "separation_rules_enforced": len(SEPARATION_RULES),
             "counts": {
                 "models": len(self.models),
@@ -264,6 +315,14 @@ class ScientificRegistry:
                 "contexts_of_use": len(self.contexts_of_use),
                 "regulatory_policies": len(self.regulatory_policies),
                 "benchmark_runs": len(self.benchmark_runs),
+                "algorithms": len(self.algorithms),
+                "representations": len(self.representations),
+                "measurement_contracts": len(self.measurement_contracts),
+                "uncertainty_contracts": len(self.uncertainty_contracts),
+                "evaluation_views": len(self.evaluation_views),
+                "separation_rules_catalog": len(self.separation_rules_catalog),
+                "emol04_studies": len(self.emol04_studies),
             },
+            "automatic_contradiction_resolution": False,
             "bar_increment_lock": 0,
         }

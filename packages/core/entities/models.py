@@ -83,6 +83,12 @@ class ReasoningMode(str, Enum):
     COMPARE = "compare"
     REVIEW = "review"
     AUDIT = "audit"
+    IDENTIFY = "identify"
+    CHALLENGE = "challenge"
+    CALIBRATE = "calibrate"
+    TRANSPORT = "transport"
+    REPRODUCE = "reproduce"
+    PRIORITIZE_EVIDENCE = "prioritize_evidence"
 
 
 class ApplicabilityStatus(str, Enum):

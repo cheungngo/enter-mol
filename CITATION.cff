@@ -1,18 +1,17 @@
 cff-version: 1.2.0
-title: "EnterMol: An Open Molecular Intelligence Research Platform"
+title: "EnterMol (ENTER-MOL-Λ4): Identifiability-Aware, Uncertainty-Calibrated Molecular Scientific Inference Engine"
 message: "If you use EnterMol in your scientific workflows, please cite it using these metadata."
 type: software
-version: 0.2.0
+version: 0.4.0
 date-released: "2026-12-27"
 license: MIT
 authors:
   - name: "EnterMol Contributors"
 keywords:
   - molecular-intelligence
-  - computational-chemistry
+  - observational-identifiability
+  - conformal-calibration
+  - activity-cliffs
+  - censored-inference
   - scientific-evidence-calculus
-  - observational-fibre-identifiability
-  - reproducibility
-  - conformational-ensembles
-  - universal-atomistic-models
-  - virtual-cell-perturbation
+  - cross-modal-transportability

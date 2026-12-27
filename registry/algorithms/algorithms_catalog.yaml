@@ -1,0 +1,136 @@
+- id: ALG-SIE-2
+  name: Structural Identifiability Engine 2.0
+  priority: P0
+  module: entermol.identifiability.loss_bounds
+  motivating_studies:
+  - EMOL03vF
+  - EMOL04vA
+  - EMOL04vB
+  - EMOL04vC
+  - EMOL04vD
+  loss_functionals:
+  - L_infinity_minimax
+  - L2_empirical_rmse
+  - L1_empirical_mae
+  - L01_classification_error
+  execution_level: H3
+  bar_increment: 0
+- id: ALG-CLIFF-2
+  name: Activity-Cliff Decomposition & Local Sensitivity Engine
+  priority: P0
+  module: entermol.benchmarks.cliff_diagnostics
+  motivating_studies:
+  - EMOL03vE
+  - EMOL04vE
+  - EMOL04vF
+  baseline_delta_cliff: 0.126208
+  target_delta_cliff: 0.1
+  execution_level: H3
+  bar_increment: 0
+- id: ALG-CAL-2
+  name: Shift-Aware Conformal & Selective Calibration Engine 2.0
+  priority: P0
+  module: entermol.calibration.group_conformal
+  motivating_studies:
+  - EMOL03vQ
+  - EMOL04vI
+  - EMOL04vJ
+  - EMOL04vK
+  - EMOL04vL
+  baseline_coverage_deficit: 0.1646
+  execution_level: H3
+  bar_increment: 0
+- id: ALG-LEAK-3
+  name: Exposure-Graph Leakage & Cold-Split Generalization Auditor 3.0
+  priority: P0
+  module: entermol.benchmarks.exposure_graph
+  motivating_studies:
+  - EMOL03vA
+  - EMOL04vG
+  - EMOL04vH
+  execution_level: H3
+  bar_increment: 0
+- id: ALG-CENS-1
+  name: Interval & Censored Assay Likelihood Engine
+  priority: P1
+  module: entermol.statistics.censored
+  motivating_studies:
+  - EMOL03vG
+  - EMOL04vP
+  execution_level: H3
+  bar_increment: 0
+- id: ALG-STRUCT-2
+  name: Correspondence-Verified Structural & Ensemble Consistency Engine
+  priority: P1
+  module: entermol.structure.alignment_witness
+  motivating_studies:
+  - EMOL03vB
+  - EMOL03vC
+  - EMOL03vD
+  - EMOL04vM
+  - EMOL04vN
+  execution_level: H3
+  bar_increment: 0
+- id: ALG-THERMO-1
+  name: Thermodynamic Closure & Algebraic Coupling Auditor
+  priority: P1
+  module: entermol.physics.mathematical_coupling
+  motivating_studies:
+  - EMOL03vI
+  - EMOL04vO
+  execution_level: H3
+  bar_increment: 0
+- id: ALG-MEC-2
+  name: Dependency-Aware Molecular Evidence Calculus 2.0
+  priority: P1
+  module: entermol.evidence.dependency_audit
+  motivating_studies:
+  - EMOL03vY
+  - EMOL03vZ
+  - EMOL04vU
+  - EMOL04vV
+  execution_level: H3
+  bar_increment: 0
+- id: ALG-VERDICT-1
+  name: Multi-Dimensional Statistical Verdict Engine (E0..E7)
+  priority: P0
+  module: entermol.evidence.verdict_engine
+  motivating_studies:
+  - EMOL03vO
+  - EMOL03vP
+  - EMOL03vT
+  - EMOL04v0
+  execution_level: H3
+  bar_increment: 0
+- id: ALG-PARETO-3
+  name: Hard-Gated Interval Robust Pareto Frontier 3.0
+  priority: P1
+  module: entermol.credibility.robust_pareto
+  motivating_studies:
+  - EMOL03vU
+  - EMOL03vW
+  - EMOL04vW
+  execution_level: H3
+  bar_increment: 0
+- id: ALG-TRANS-1
+  name: Cross-Modal Molecular-Genomic Transportability Auditor
+  priority: P1
+  module: entermol.transport.transport_penalty
+  motivating_studies:
+  - EMOL03vK
+  - EMOL03vM
+  - EMOL03vP
+  - EMOL03vS
+  - EMOL04vQ
+  - EMOL04vR
+  - EMOL04vS
+  execution_level: H3
+  bar_increment: 0
+- id: ALG-VOI-1
+  name: Lineage-Discounted Cost-Adjusted Value of Information Engine
+  priority: P2
+  module: entermol.evidence.information_value
+  motivating_studies:
+  - EMOL04vX
+  execution_level: H3
+  bar_increment: 0

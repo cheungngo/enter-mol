@@ -1,0 +1,163 @@
+- id: EMOL04v0
+  track: Track 0 — Reproducibility
+  title: EMOL03_R2 reconciliation, frozen benchmarks, algorithm registry and execution
+    contracts
+  primary_outcome: 18/18 EMOL03_R2 items reconciled
+  falsification_eligible: true
+  bar_increment: 0
+- id: EMOL04vA
+  track: Track A — Identifiability
+  title: Exact empirical fibre bounds across minimax, MAE, RMSE, and 0-1 losses
+  primary_outcome: Loss-specific correctness
+  falsification_eligible: true
+  bar_increment: 0
+- id: EMOL04vB
+  track: Track A — Identifiability
+  title: Interval-valued identifiability under censored bioactivity bounds
+  primary_outcome: Censored-observation consistency
+  falsification_eligible: true
+  bar_increment: 0
+- id: EMOL04vC
+  track: Track A — Identifiability
+  title: Multiscale representation audit (R0..R6)
+  primary_outcome: Disagreement curves
+  falsification_eligible: true
+  bar_increment: 0
+- id: EMOL04vD
+  track: Track A — Identifiability
+  title: Singleton and representation-refinement audit
+  primary_outcome: Detect artificial identifiability gains
+  falsification_eligible: true
+  bar_increment: 0
+- id: EMOL04vE
+  track: Track B — Molecular benchmark intelligence
+  title: Thirty-target activity-cliff replication
+  primary_outcome: Target-level RMSE penalties & exact 2^n sign-flip test
+  falsification_eligible: true
+  bar_increment: 0
+- id: EMOL04vF
+  track: Track B — Molecular benchmark intelligence
+  title: Local error and uncertainty audit around activity cliffs
+  primary_outcome: Failure-detection quality
+  falsification_eligible: true
+  bar_increment: 0
+- id: EMOL04vG
+  track: Track B — Molecular benchmark intelligence
+  title: Duplicate, tautomer, and stereoisomer identity-policy sensitivity
+  primary_outcome: Performance inflation estimates
+  falsification_eligible: true
+  bar_increment: 0
+- id: EMOL04vH
+  track: Track B — Molecular benchmark intelligence
+  title: Combined cold-ligand x cold-target split evaluation
+  primary_outcome: Generalization matrix
+  falsification_eligible: true
+  bar_increment: 0
+- id: EMOL04vI
+  track: Track C — Uncertainty
+  title: Standard split conformal replication with empty/wide set diagnostics
+  primary_outcome: Baseline coverage
+  falsification_eligible: true
+  bar_increment: 0
+- id: EMOL04vJ
+  track: Track C — Uncertainty
+  title: Group-conditional conformal comparison under scaffold shift
+  primary_outcome: Worst-group coverage deficit D_max
+  falsification_eligible: true
+  bar_increment: 0
+- id: EMOL04vK
+  track: Track C — Uncertainty
+  title: Weighted conformal sensitivity with Kish effective sample size
+  primary_outcome: Shift robustness
+  falsification_eligible: true
+  bar_increment: 0
+- id: EMOL04vL
+  track: Track C — Uncertainty
+  title: Selective prediction and typed LiftedV2 abstention
+  primary_outcome: Risk-coverage relationship & AURC
+  falsification_eligible: true
+  bar_increment: 0
+- id: EMOL04vM
+  track: Track D — Physical and measurement consistency
+  title: Structural correspondence sensitivity (GLP1R / HTR2A witness audit)
+  primary_outcome: Alignment robustness D_align
+  falsification_eligible: true
+  bar_increment: 0
+- id: EMOL04vN
+  track: Track D — Physical and measurement consistency
+  title: Ensemble observability and B-factor resolution adjustment audit
+  primary_outcome: Sampling adequacy
+  falsification_eligible: true
+  bar_increment: 0
+- id: EMOL04vO
+  track: Track D — Physical and measurement consistency
+  title: Thermodynamic closure residual and Chodera coupling null audit
+  primary_outcome: Null-adjusted association
+  falsification_eligible: true
+  bar_increment: 0
+- id: EMOL04vP
+  track: Track D — Physical and measurement consistency
+  title: Censored Gaussian likelihood vs deletion/substitution comparison
+  primary_outcome: Bias and uncertainty
+  falsification_eligible: true
+  bar_increment: 0
+- id: EMOL04vQ
+  track: Track E — Cross-domain evidence
+  title: Molecular-to-genomic transportability benchmark
+  primary_outcome: Cross-domain transport penalty Delta R_transport
+  falsification_eligible: true
+  bar_increment: 0
+- id: EMOL04vR
+  track: Track E — Cross-domain evidence
+  title: Bulk vs single-cell and missing-paralog (CRBN/VHL) separation
+  primary_outcome: Context validity
+  falsification_eligible: true
+  bar_increment: 0
+- id: EMOL04vS
+  track: Track E — Cross-domain evidence
+  title: OpenFDA FAERS primary-suspect (role_cod == PS) attribution semantics
+  primary_outcome: Attribution integrity
+  falsification_eligible: true
+  bar_increment: 0
+- id: EMOL04vT
+  track: Track E — Cross-domain evidence
+  title: Clinical trial and literature lineage independence audit
+  primary_outcome: Effective independent evidence n_eff
+  falsification_eligible: true
+  bar_increment: 0
+- id: EMOL04vU
+  track: Track F — Scientific decision algorithms
+  title: Dependency-aware evidence aggregation and anti-multiplication
+  primary_outcome: Redundancy sensitivity
+  falsification_eligible: true
+  bar_increment: 0
+- id: EMOL04vV
+  track: Track F — Scientific decision algorithms
+  title: Minimal-premise extraction and single-point-of-failure sensitivity
+  primary_outcome: Explanation correctness
+  falsification_eligible: true
+  bar_increment: 0
+- id: EMOL04vW
+  track: Track F — Scientific decision algorithms
+  title: Zero-variance axis filtering and interval-valued Pareto stability
+  primary_outcome: Frontier stability P_frontier(x)
+  falsification_eligible: true
+  bar_increment: 0
+- id: EMOL04vX
+  track: Track F — Scientific decision algorithms
+  title: Cost- and lineage-adjusted Value of Information ranking
+  primary_outcome: Uncertainty reduction per cost VOI_c(e)
+  falsification_eligible: true
+  bar_increment: 0
+- id: EMOL04vY
+  track: Track G — Integration
+  title: Cross-series blind holdout replication
+  primary_outcome: Robustness to independent evaluation
+  falsification_eligible: true
+  bar_increment: 0
+- id: EMOL04vZ
+  track: Track G — Integration
+  title: Unified ENTER-MOL-Lambda4 integration and adversarial falsification audit
+  primary_outcome: Reproducibility and scientific validity
+  falsification_eligible: true
+  bar_increment: 0

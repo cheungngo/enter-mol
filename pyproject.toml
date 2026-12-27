@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "enter-mol"
-version = "0.2.0"
-description = "EnterMol (ENTER-MOL-Λ2) — An Open Molecular Intelligence Research Platform with Molecular Evidence Calculus, Scientific Hosts, Observational Fibre Identifiability, and 40 Executable Separation Rules."
+version = "0.4.0"
+description = "EnterMol (ENTER-MOL-Λ4 · EC-2026 EMOL04) — Identifiability-Aware, Uncertainty-Calibrated Molecular & Genomic Scientific Inference Engine with SIE 2.0, Shift-Aware Calibration 2.0, MEC 2.0, and 68 Executable Separation Rules."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
@@ -16,14 +16,13 @@ keywords = [
   "computational-chemistry",
   "bioinformatics",
   "drug-discovery",
-  "co-folding",
-  "conformational-ensembles",
-  "universal-atomistic-models",
-  "virtual-cell-perturbation",
-  "scientific-registry",
-  "reproducibility",
+  "scientific-identifiability",
+  "conformal-calibration",
+  "activity-cliffs",
+  "censored-inference",
   "evidence-calculus",
-  "identifiability",
+  "transportability",
+  "pareto-decisions",
 ]
 classifiers = [
   "Development Status :: 4 - Beta",
@@ -101,6 +100,9 @@ packages = [
   "entermol.perturbation",
   "entermol.design",
   "entermol.identifiability",
+  "entermol.statistics",
+  "entermol.calibration",
+  "entermol.transport",
   "entermol.credibility",
   "entermol.therapeutics",
   "entermol.therapeutics.properties",
