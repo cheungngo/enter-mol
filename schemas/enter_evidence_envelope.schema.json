@@ -1,0 +1,136 @@
+{
+  "$defs": {
+    "EnvelopeOrigin": {
+      "additionalProperties": false,
+      "properties": {
+        "repository": {
+          "default": "enter-mol",
+          "enum": [
+            "enter-mol",
+            "enter-genomics",
+            "enter-conjectures"
+          ],
+          "title": "Repository",
+          "type": "string"
+        },
+        "record_id": {
+          "title": "Record Id",
+          "type": "string"
+        },
+        "version": {
+          "default": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "record_id"
+      ],
+      "title": "EnvelopeOrigin",
+      "type": "object"
+    },
+    "EnvelopeRecordRef": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "host_id": {
+          "title": "Host Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "host_id"
+      ],
+      "title": "EnvelopeRecordRef",
+      "type": "object"
+    },
+    "EnvelopeTransferRules": {
+      "additionalProperties": false,
+      "properties": {
+        "permitted_use": {
+          "const": "EVIDENCE_REFERENCE",
+          "default": "EVIDENCE_REFERENCE",
+          "title": "Permitted Use",
+          "type": "string"
+        },
+        "premise_import": {
+          "const": "EXPLICIT_ONLY",
+          "default": "EXPLICIT_ONLY",
+          "title": "Premise Import",
+          "type": "string"
+        },
+        "verification_transfer": {
+          "const": false,
+          "default": false,
+          "title": "Verification Transfer",
+          "type": "boolean"
+        }
+      },
+      "title": "EnvelopeTransferRules",
+      "type": "object"
+    },
+    "EnvelopeVerificationStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "source_verified": {
+          "title": "Source Verified",
+          "type": "boolean"
+        },
+        "claim_verified": {
+          "default": false,
+          "title": "Claim Verified",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "source_verified"
+      ],
+      "title": "EnvelopeVerificationStatus",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Cross-repository non-promotional evidence reference envelope (`enter-evidence-envelope/v1`).",
+  "properties": {
+    "schema": {
+      "const": "enter-evidence-envelope/v1",
+      "default": "enter-evidence-envelope/v1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "origin": {
+      "$ref": "#/$defs/EnvelopeOrigin"
+    },
+    "record": {
+      "$ref": "#/$defs/EnvelopeRecordRef"
+    },
+    "transfer": {
+      "$ref": "#/$defs/EnvelopeTransferRules"
+    },
+    "status": {
+      "$ref": "#/$defs/EnvelopeVerificationStatus"
+    },
+    "payload_sha256": {
+      "default": "",
+      "title": "Payload Sha256",
+      "type": "string"
+    },
+    "bar_increment": {
+      "const": 0,
+      "default": 0,
+      "title": "Bar Increment",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "origin",
+    "record",
+    "status"
+  ],
+  "title": "EnterEvidenceEnvelope",
+  "type": "object"
+}

@@ -1,13 +1,21 @@
 - id: PAPER-0001
   title: Accurate structure prediction of biomolecular interactions with AlphaFold 3
-  authors: [J. Abramson, J. Adler, J. Dunger, J. Jumper, D. Hassabis]
+  authors:
+  - J. Abramson
+  - J. Adler
+  - J. Dunger
+  - J. Jumper
+  - D. Hassabis
   publication_type: peer_reviewed
   venue: Nature
   year: 2024
-  release_date: "2024-05-08"
+  release_date: '2024-05-08'
   version: 1
   doi_or_url: https://www.nature.com/articles/s41586-024-07487-w
-  topics: [co-folding, structural-prediction, diffusion]
+  topics:
+  - co-folding
+  - structural-prediction
+  - diffusion
   experimental_evidence: false
   computational_evidence: true
   independently_reproduced: partial
@@ -15,23 +23,36 @@
     source_code: registered_non_commercial
     model_weights: restricted_academic
   passages:
-    - passage_id: PAPER-0001-P1
-      paper_id: PAPER-0001
-      section: Architecture & Results
-      location: Main text, Fig. 1-2
-      text: AlphaFold 3 replaces residue-frame updates with a raw atomic coordinate diffusion module to jointly predict complexes of proteins, nucleic acids, small molecules, ions, and modified residues, while weights and outputs remain governed by non-commercial terms.
-      topics: [co-folding, licensing, diffusion]
-
+  - passage_id: PAPER-0001-P1
+    paper_id: PAPER-0001
+    section: Architecture & Results
+    location: Main text, Fig. 1-2
+    text: AlphaFold 3 replaces residue-frame updates with a raw atomic coordinate diffusion module to jointly predict
+      complexes of proteins, nucleic acids, small molecules, ions, and modified residues, while weights and outputs
+      remain governed by non-commercial terms.
+    topics:
+    - co-folding
+    - licensing
+    - diffusion
 - id: PAPER-0002
-  title: "Boltz-2: Towards Accurate and Efficient Binding Affinity Prediction"
-  authors: [S. Passaro, J. Wohlwend, G. Corso, R. Barzilay, T. Jaakkola]
+  title: 'Boltz-2: Towards Accurate and Efficient Binding Affinity Prediction'
+  authors:
+  - S. Passaro
+  - J. Wohlwend
+  - G. Corso
+  - R. Barzilay
+  - T. Jaakkola
   publication_type: preprint
   venue: bioRxiv
   year: 2025
-  release_date: "2025-06-14"
+  release_date: '2025-06-14'
   version: 1
   doi_or_url: https://www.biorxiv.org/content/10.1101/2025.06.14.659707v1
-  topics: [co-folding, binding-affinity, open-source, fep]
+  topics:
+  - co-folding
+  - binding-affinity
+  - open-source
+  - fep
   experimental_evidence: false
   computational_evidence: true
   independently_reproduced: partial
@@ -39,23 +60,34 @@
     source_code: registered_mit
     model_weights: registered_mit
   passages:
-    - passage_id: PAPER-0002-P1
-      paper_id: PAPER-0002
-      section: Joint Structure and Affinity Architecture
-      location: Section 2, Architecture & Dual Head
-      text: Boltz-2 integrates all-atom structure prediction and binding affinity prediction into an MIT-licensed foundation model trained with a June 1, 2023 structural cutoff, exposing separate continuous log10(IC50) affinity and binary binder probability outputs at roughly 1000x the speed of physics-based FEP.
-      topics: [co-folding, binding-affinity, fep, licensing]
-
+  - passage_id: PAPER-0002-P1
+    paper_id: PAPER-0002
+    section: Joint Structure and Affinity Architecture
+    location: Section 2, Architecture & Dual Head
+    text: Boltz-2 integrates all-atom structure prediction and binding affinity prediction into an MIT-licensed
+      foundation model trained with a June 1, 2023 structural cutoff, exposing separate continuous log10(IC50) affinity
+      and binary binder probability outputs at roughly 1000x the speed of physics-based FEP.
+    topics:
+    - co-folding
+    - binding-affinity
+    - fep
+    - licensing
 - id: PAPER-0003
-  title: "OpenFold3 and the Federated OpenFold3 Initiative for Permissive All-Atom Biomolecular Modeling"
-  authors: [OpenFold Consortium, M. AlQuraishi]
+  title: OpenFold3 and the Federated OpenFold3 Initiative for Permissive All-Atom Biomolecular Modeling
+  authors:
+  - OpenFold Consortium
+  - M. AlQuraishi
   publication_type: technical_report
   venue: OpenFold Consortium Technical Release
   year: 2025
-  release_date: "2025-09-29"
+  release_date: '2025-09-29'
   version: 1
   doi_or_url: https://github.com/aqlaboratory/openfold
-  topics: [co-folding, open-source, federated-learning, rna]
+  topics:
+  - co-folding
+  - open-source
+  - federated-learning
+  - rna
   experimental_evidence: false
   computational_evidence: true
   independently_reproduced: partial
@@ -63,198 +95,574 @@
     source_code: registered_apache2
     model_weights: registered_apache2
   passages:
-    - passage_id: PAPER-0003-P1
-      paper_id: PAPER-0003
-      section: Permissive Retraining & Federated Consortium
-      location: Technical Overview & OpenBind-0 Notes
-      text: OpenFold3 provides an Apache-2.0 trainable reproduction of all-atom co-folding shipping with OpenBind-0 parameters (June 2025 cutoff), matching AF3 on monomeric RNA folding and enabling federated training across proprietary pharmaceutical protein-ligand libraries.
-      topics: [co-folding, federated-learning, licensing]
-
+  - passage_id: PAPER-0003-P1
+    paper_id: PAPER-0003
+    section: Permissive Retraining & Federated Consortium
+    location: Technical Overview & OpenBind-0 Notes
+    text: OpenFold3 provides an Apache-2.0 trainable reproduction of all-atom co-folding shipping with OpenBind-0
+      parameters (June 2025 cutoff), matching AF3 on monomeric RNA folding and enabling federated training across
+      proprietary pharmaceutical protein-ligand libraries.
+    topics:
+    - co-folding
+    - federated-learning
+    - licensing
 - id: PAPER-0004
-  title: "Protenix and Chai-1: Constraint-Guided All-Atom Co-Folding and PXMeter Evaluation"
-  authors: [ByteDance Research, Chai Discovery]
+  title: 'Protenix and Chai-1: Constraint-Guided All-Atom Co-Folding and PXMeter Evaluation'
+  authors:
+  - ByteDance Research
+  - Chai Discovery
   publication_type: technical_report
   venue: bioRxiv / Technical Releases
   year: 2026
-  release_date: "2026-04-15"
+  release_date: '2026-04-15'
   version: 2
   doi_or_url: https://www.biorxiv.org/
-  topics: [co-folding, antibody-antigen, licensing]
+  topics:
+  - co-folding
+  - antibody-antigen
+  - licensing
   experimental_evidence: false
   computational_evidence: true
-  independently_reproduced: "yes"
+  independently_reproduced: 'yes'
   passages:
-    - passage_id: PAPER-0004-P1
-      paper_id: PAPER-0004
-      section: Release & Licensing Split
-      location: Release Notes v1/v2
-      text: Chai-1 (Apache-2.0) and Protenix-v1 (Apache-2.0, Feb 2026) permit commercial R&D with constraint interfaces and PXMeter benchmarking, whereas Protenix-v2 (Apr 2026) weights are proprietary despite achieving higher antibody-antigen docking pass rates.
-      topics: [co-folding, antibody-antigen, licensing]
-
+  - passage_id: PAPER-0004-P1
+    paper_id: PAPER-0004
+    section: Release & Licensing Split
+    location: Release Notes v1/v2
+    text: Chai-1 (Apache-2.0) and Protenix-v1 (Apache-2.0, Feb 2026) permit commercial R&D with constraint interfaces
+      and PXMeter benchmarking, whereas Protenix-v2 (Apr 2026) weights are proprietary despite achieving higher
+      antibody-antigen docking pass rates.
+    topics:
+    - co-folding
+    - antibody-antigen
+    - licensing
 - id: PAPER-0005
   title: Atomic functional site scaffolding in biopolymers with RFdiffusion3
-  authors: [J. Butcher, D. Baker, UW Institute for Protein Design]
+  authors:
+  - J. Butcher
+  - D. Baker
+  - UW Institute for Protein Design
   publication_type: peer_reviewed
   venue: Science
   year: 2026
-  release_date: "2026-10-15"
+  release_date: '2026-10-15'
   version: 2
   doi_or_url: https://www.ipd.uw.edu/2025/12/rfdiffusion3-now-available/
-  topics: [generative-design, protein-design, all-atom]
+  topics:
+  - generative-design
+  - protein-design
+  - all-atom
   experimental_evidence: true
   computational_evidence: true
   independently_reproduced: partial
   passages:
-    - passage_id: PAPER-0005-P1
-      paper_id: PAPER-0005
-      section: Unified All-Atom Diffusion
-      location: Main text & 41-enzyme benchmark
-      text: RFdiffusion3 represents 4 backbone and 10 side-chain atoms per residue in a transformer-based U-Net architecture, consolidating protein binder, DNA binder, symmetric oligomer, and enzyme active-site scaffolding while running roughly ten times faster than RFdiffusion2 across 41 catalytic tasks.
-      topics: [generative-design, protein-design, all-atom]
-
+  - passage_id: PAPER-0005-P1
+    paper_id: PAPER-0005
+    section: Unified All-Atom Diffusion
+    location: Main text & 41-enzyme benchmark
+    text: RFdiffusion3 represents 4 backbone and 10 side-chain atoms per residue in a transformer-based U-Net architecture,
+      consolidating protein binder, DNA binder, symmetric oligomer, and enzyme active-site scaffolding while running
+      roughly ten times faster than RFdiffusion2 across 41 catalytic tasks.
+    topics:
+    - generative-design
+    - protein-design
+    - all-atom
 - id: PAPER-0006
   title: One-shot design of functional protein binders with BindCraft
-  authors: [M. Pacesa, L. Nickel, B. E. Correia]
+  authors:
+  - M. Pacesa
+  - L. Nickel
+  - B. E. Correia
   publication_type: peer_reviewed
   venue: Nature
   year: 2025
-  release_date: "2025-08-20"
+  release_date: '2025-08-20'
   version: 1
   doi_or_url: https://www.nature.com/
-  topics: [generative-design, protein-design, binder-hallucination]
+  topics:
+  - generative-design
+  - protein-design
+  - binder-hallucination
   experimental_evidence: true
   computational_evidence: true
-  independently_reproduced: "yes"
+  independently_reproduced: 'yes'
   passages:
-    - passage_id: PAPER-0006-P1
-      paper_id: PAPER-0006
-      section: Results & Limitations
-      location: Figures 1-2 & Discussion
-      text: BindCraft backpropagates multi-term losses through AlphaFold2-Multimer ensembles followed by MPNNsol stabilization and Rosetta interface filtering, achieving 10% to 100% experimental nanomolar binder hit rates across 12 targets, though ipTM indicates binding presence rather than quantitative affinity rank.
-      topics: [generative-design, protein-design, confidence]
-
+  - passage_id: PAPER-0006-P1
+    paper_id: PAPER-0006
+    section: Results & Limitations
+    location: Figures 1-2 & Discussion
+    text: BindCraft backpropagates multi-term losses through AlphaFold2-Multimer ensembles followed by MPNNsol stabilization
+      and Rosetta interface filtering, achieving 10% to 100% experimental nanomolar binder hit rates across 12 targets,
+      though ipTM indicates binding presence rather than quantitative affinity rank.
+    topics:
+    - generative-design
+    - protein-design
+    - confidence
 - id: PAPER-0007
   title: Generative Flows on Synthetic Pathway for Drug Design and Synthesis-Aware Trillion-Scale Screening
-  authors: [S. Seo, M. Kim, Y. Sung, W. Y. Kim]
+  authors:
+  - S. Seo
+  - M. Kim
+  - Y. Sung
+  - W. Y. Kim
   publication_type: peer_reviewed
   venue: ICLR 2025 / bioRxiv Oct 2026 (RxnFlow v2)
   year: 2026
-  release_date: "2026-10-08"
+  release_date: '2026-10-08'
   version: 2
   doi_or_url: https://github.com/SeonghwanSeo/RxnFlow
-  topics: [generative-chemistry, synthesizability, gflownet]
+  topics:
+  - generative-chemistry
+  - synthesizability
+  - gflownet
   experimental_evidence: true
   computational_evidence: true
   independently_reproduced: partial
   passages:
-    - passage_id: PAPER-0007-P1
-      paper_id: PAPER-0007
-      section: Synthesis-Oriented GFlowNet
-      location: ICLR 2025 & v2.0.0 Release Notes
-      text: RxnFlow constructs small molecules sequentially over curated bimolecular and unimolecular reaction templates and commercial building blocks in trillion-scale chemical spaces, identifying wet-lab validated SLC1A5 leads while separating public GFlowNet templates from in-house Hyper Screening X modules.
-      topics: [generative-chemistry, synthesizability, gflownet]
-
+  - passage_id: PAPER-0007-P1
+    paper_id: PAPER-0007
+    section: Synthesis-Oriented GFlowNet
+    location: ICLR 2025 & v2.0.0 Release Notes
+    text: RxnFlow constructs small molecules sequentially over curated bimolecular and unimolecular reaction templates
+      and commercial building blocks in trillion-scale chemical spaces, identifying wet-lab validated SLC1A5 leads
+      while separating public GFlowNet templates from in-house Hyper Screening X modules.
+    topics:
+    - generative-chemistry
+    - synthesizability
+    - gflownet
 - id: PAPER-0008
-  title: "MACE-OFF: Short-Range Transferable Machine Learning Force Fields for Organic Molecules"
-  authors: [D. P. Kovacs, J. H. Moore, G. Csanyi]
+  title: 'MACE-OFF: Short-Range Transferable Machine Learning Force Fields for Organic Molecules'
+  authors:
+  - D. P. Kovacs
+  - J. H. Moore
+  - G. Csanyi
   publication_type: peer_reviewed
   venue: Journal of the American Chemical Society
   year: 2025
-  release_date: "2025-05-19"
+  release_date: '2025-05-19'
   version: 1
   doi_or_url: https://pubs.acs.org/jacsat/article/147/21/17598/3736678
-  topics: [mlip, molecular-physics, force-fields]
+  topics:
+  - mlip
+  - molecular-physics
+  - force-fields
   experimental_evidence: false
   computational_evidence: true
-  independently_reproduced: "yes"
+  independently_reproduced: 'yes'
   passages:
-    - passage_id: PAPER-0008-P1
-      paper_id: PAPER-0008
-      section: Results & Scope
-      location: JACS 2025, 147(21), 17598
-      text: MACE-OFF23/24 short-range transferable potentials match DFT geometries within ~0.025 A RMSD and reach 1.8 kcal/mol MAE on crystal lattice enthalpies for neutral 10-element organic molecules, while omitting explicit long-range polarizable Coulomb interactions.
-      topics: [mlip, molecular-physics, force-fields]
-
+  - passage_id: PAPER-0008-P1
+    paper_id: PAPER-0008
+    section: Results & Scope
+    location: JACS 2025, 147(21), 17598
+    text: MACE-OFF23/24 short-range transferable potentials match DFT geometries within ~0.025 A RMSD and reach
+      1.8 kcal/mol MAE on crystal lattice enthalpies for neutral 10-element organic molecules, while omitting explicit
+      long-range polarizable Coulomb interactions.
+    topics:
+    - mlip
+    - molecular-physics
+    - force-fields
 - id: PAPER-0009
   title: Extending AIMNet2 to Macrocyclic Peptides through Data-Efficient Continual Training
-  authors: [R. Gao, R. I. Zubatyuk, O. Isayev]
+  authors:
+  - R. Gao
+  - R. I. Zubatyuk
+  - O. Isayev
   publication_type: peer_reviewed
   venue: The Journal of Physical Chemistry A
   year: 2026
-  release_date: "2026-11-12"
+  release_date: '2026-11-12'
   version: 1
   doi_or_url: https://olexandrisayev.com/publications/Gao2026/
-  topics: [mlip, macrocycles, molecular-physics]
+  topics:
+  - mlip
+  - macrocycles
+  - molecular-physics
   experimental_evidence: false
   computational_evidence: true
   independently_reproduced: partial
   passages:
-    - passage_id: PAPER-0009-P1
-      paper_id: PAPER-0009
-      section: Continual Macrocycle Training
-      location: J. Phys. Chem. A 2026, 130(46), 9442-9460
-      text: Continual training of AIMNet2 on fewer than 25,000 macrocyclic peptide conformers lowers CREMP conformational energy RMSE by 25-27% without degrading CONFORGE drug-like molecule accuracy, achieving 0.78 kcal/mol RMSE and exact rank ordering across six cyclosporine A conformers.
-      topics: [mlip, macrocycles, molecular-physics]
-
+  - passage_id: PAPER-0009-P1
+    paper_id: PAPER-0009
+    section: Continual Macrocycle Training
+    location: J. Phys. Chem. A 2026, 130(46), 9442-9460
+    text: Continual training of AIMNet2 on fewer than 25,000 macrocyclic peptide conformers lowers CREMP conformational
+      energy RMSE by 25-27% without degrading CONFORGE drug-like molecule accuracy, achieving 0.78 kcal/mol RMSE
+      and exact rank ordering across six cyclosporine A conformers.
+    topics:
+    - mlip
+    - macrocycles
+    - molecular-physics
 - id: PAPER-0010
-  title: "TxGemma: Efficient and Agentic LLMs for Therapeutics"
-  authors: [S. Azizi, Google Research]
+  title: 'TxGemma: Efficient and Agentic LLMs for Therapeutics'
+  authors:
+  - S. Azizi
+  - Google Research
   publication_type: technical_report
   venue: Health AI Developer Foundations
   year: 2025
-  release_date: "2025-03-25"
+  release_date: '2025-03-25'
   version: 1
   doi_or_url: https://developers.google.com/health-ai-developer-foundations/txgemma/model-card
-  topics: [admet, therapeutic-llm, agentic-workflows]
+  topics:
+  - admet
+  - therapeutic-llm
+  - agentic-workflows
   experimental_evidence: false
   computational_evidence: true
   independently_reproduced: partial
   passages:
-    - passage_id: PAPER-0010-P1
-      paper_id: PAPER-0010
-      section: Model Card & TDC Validation
-      location: Model Card v1.0.0, Table A.11
-      text: TxGemma (2B, 9B, 27B) instruction-tuned on Therapeutics Data Commons matches or exceeds best-in-class models on 50 of 66 tasks (exceeding specialists on 26), while conversational TxGemma-Chat trades raw predictive performance for natural-language explanations and requires domain-specific validation.
-      topics: [admet, therapeutic-llm, calibration]
-
+  - passage_id: PAPER-0010-P1
+    paper_id: PAPER-0010
+    section: Model Card & TDC Validation
+    location: Model Card v1.0.0, Table A.11
+    text: TxGemma (2B, 9B, 27B) instruction-tuned on Therapeutics Data Commons matches or exceeds best-in-class
+      models on 50 of 66 tasks (exceeding specialists on 26), while conversational TxGemma-Chat trades raw predictive
+      performance for natural-language explanations and requires domain-specific validation.
+    topics:
+    - admet
+    - therapeutic-llm
+    - calibration
 - id: PAPER-0011
-  title: "PoseBusters: AI-based docking methods fail to generate physically valid poses or generalise to novel sequences"
-  authors: [M. Buttenschoen, G. M. Morris, C. M. Deane]
+  title: 'PoseBusters: AI-based docking methods fail to generate physically valid poses or generalise to novel sequences'
+  authors:
+  - M. Buttenschoen
+  - G. M. Morris
+  - C. M. Deane
   publication_type: peer_reviewed
   venue: Chemical Science
   year: 2024
-  release_date: "2024-02-15"
+  release_date: '2024-02-15'
   version: 1
   doi_or_url: https://github.com/maabuu/posebusters
-  topics: [physical-validity, benchmarking, co-folding]
+  topics:
+  - physical-validity
+  - benchmarking
+  - co-folding
   experimental_evidence: false
   computational_evidence: true
-  independently_reproduced: "yes"
+  independently_reproduced: 'yes'
   passages:
-    - passage_id: PAPER-0011-P1
-      paper_id: PAPER-0011
-      section: Physical Plausibility Suite
-      location: Main text, Table 1-2
-      text: PoseBusters demonstrates that coordinate RMSD and model confidence scores alone fail to screen out steric clashes, bond-length violations, flatness errors, and stereochemical inversions, and that docking accuracy drops sharply on sequence-disjoint novel targets.
-      topics: [physical-validity, benchmarking, generalization]
-
+  - passage_id: PAPER-0011-P1
+    paper_id: PAPER-0011
+    section: Physical Plausibility Suite
+    location: Main text, Table 1-2
+    text: PoseBusters demonstrates that coordinate RMSD and model confidence scores alone fail to screen out steric
+      clashes, bond-length violations, flatness errors, and stereochemical inversions, and that docking accuracy
+      drops sharply on sequence-disjoint novel targets.
+    topics:
+    - physical-validity
+    - benchmarking
+    - generalization
 - id: PAPER-0012
   title: Independent Late-2026 Audit of All-Atom Co-Folding Generalization, Temporal Cutoffs, and MD Drift
-  authors: [MindWalk & Hesuan Independent Benchmark Synthesis]
+  authors:
+  - MindWalk & Hesuan Independent Benchmark Synthesis
   publication_type: benchmark_audit
   venue: Independent Structural Assessment
   year: 2026
-  release_date: "2026-11-27"
+  release_date: '2026-11-27'
   version: 1
   doi_or_url: https://www.mindwalkai.com/blog/state-of-protein-structure-prediction-2026
-  topics: [co-folding, benchmarking, physical-validity, md-drift, binding-affinity]
+  topics:
+  - co-folding
+  - benchmarking
+  - physical-validity
+  - md-drift
+  - binding-affinity
   experimental_evidence: false
   computational_evidence: true
-  independently_reproduced: "yes"
+  independently_reproduced: 'yes'
   passages:
-    - passage_id: PAPER-0012-P1
-      paper_id: PAPER-0012
-      section: Small-Molecule Generalization & MD Stability
-      location: Sections 3-5
-      text: Independent late-2026 benchmarks show open models match or beat AlphaFold 3 on antibody-antigen docking, but small-molecule generalization to novel chemotypes remains limited, internal ipTM confidence fails to prove binding specificity, training cutoffs differ (June 2023 vs June 2025), and single-frame co-folded hits omitting water competition frequently drift out within 20-40 ns of MD.
-      topics: [co-folding, benchmarking, md-drift, binding-affinity]
+  - passage_id: PAPER-0012-P1
+    paper_id: PAPER-0012
+    section: Small-Molecule Generalization & MD Stability
+    location: Sections 3-5
+    text: Independent late-2026 benchmarks show open models match or beat AlphaFold 3 on antibody-antigen docking,
+      but small-molecule generalization to novel chemotypes remains limited, internal ipTM confidence fails to prove
+      binding specificity, training cutoffs differ (June 2023 vs June 2025), and single-frame co-folded hits omitting
+      water competition frequently drift out within 20-40 ns of MD.
+    topics:
+    - co-folding
+    - benchmarking
+    - md-drift
+    - binding-affinity
+- id: PAPER-0101
+  title: 'UMA: A Family of Universal Models for Atoms and the Open Molecules 2025 (OMol25) Ecosystem'
+  authors:
+  - Meta FAIR Chemistry
+  - D. S. Levine
+  - L. Barroso-Luque
+  publication_type: technical_report
+  venue: arXiv / Meta FAIR Registry (UMA-S-1.2.1)
+  year: 2026
+  release_date: '2026-03-20'
+  version: 2
+  doi_or_url: https://huggingface.co/facebook/UMA
+  topics:
+  - mlip
+  - universal-atomistic
+  - dft
+  - licensing
+  experimental_evidence: false
+  computational_evidence: true
+  independently_reproduced: partial
+  artifacts:
+    code: fairchem_mit
+    weights: fair_chemistry_license_v1
+  passages:
+  - passage_id: PAPER-0101-P1
+    paper_id: PAPER-0101
+    section: Checkpoints, Tasks & FAIR Chemistry License v1
+    location: Model Registry & Section 3 Datasets
+    text: UMA trains across multi-domain DFT datasets (OMol25, OMat24, OC20, ODAC25, OMC25) with updated registry
+      checkpoints including UMA-S-1.2.1 and task-specific levels of theory, while weights are governed by the FAIR
+      Chemistry License v1 containing geographic and acceptable-use restrictions distinct from MIT.
+    topics:
+    - mlip
+    - universal-atomistic
+    - dft
+    - licensing
+    entities:
+    - MODEL-UMA-S-1P2P1
+    - DATASET-OMOL25
+    - DATASET-OMC25
+- id: PAPER-0102
+  title: Scalable Emulation of Protein Equilibrium Ensembles with Generative Deep Learning (BioEmu v1)
+  authors:
+  - S. Lewis
+  - T. Hempel
+  - F. Noe
+  - Microsoft Research AI for Science
+  publication_type: peer_reviewed
+  venue: Science
+  year: 2025
+  release_date: '2025-07-10'
+  version: 1
+  doi_or_url: https://github.com/microsoft/bioemu
+  topics:
+  - conformational-ensembles
+  - protein-dynamics
+  - free-energy
+  experimental_evidence: false
+  computational_evidence: true
+  independently_reproduced: partial
+  passages:
+  - passage_id: PAPER-0102-P1
+    paper_id: PAPER-0102
+    section: Monomer Backbone Equilibrium Sampling
+    location: Model Card v1.0 & Benchmarks
+    text: BioEmu v1 (~31M parameters, MIT license) samples monomer backbone-only conformational ensembles without
+      explicit small-molecule ligands, reporting 0.76 kcal/mol MAE against experimental folding free energies and
+      49% apo vs 85% holo cryptic-pocket coverage on author test sets.
+    topics:
+    - conformational-ensembles
+    - protein-dynamics
+    entities:
+    - MODEL-BIOEMU-V1
+- id: PAPER-0103
+  title: 'BioEmu-2 Model Card and Sampling Specification: All-Atom Multi-Component Biomolecular Ensembles'
+  authors:
+  - Microsoft Research
+  publication_type: model_card
+  venue: Hugging Face / GitHub microsoft/bioemu2
+  year: 2026
+  release_date: '2026-10-19'
+  version: 1
+  doi_or_url: https://huggingface.co/microsoft/bioemu2
+  topics:
+  - conformational-ensembles
+  - all-atom
+  - sample-semantics
+  - licensing
+  experimental_evidence: false
+  computational_evidence: true
+  independently_reproduced: unknown
+  passages:
+  - passage_id: PAPER-0103-P1
+    paper_id: PAPER-0103
+    section: Model Summary & Known Limitations
+    location: MODEL_CARD.md & docs/sampling.md
+    text: BioEmu-2 (~500M parameters, October 2026, MIT license) generates reverse-diffusion all-atom 3D ensembles
+      for multi-chain complexes, bound ligands, and nucleic acids on Linux NVIDIA GPUs (>=80 GB A100 tested), explicitly
+      warning that independent samples are not time-ordered trajectories and sampling frequencies are not calibrated
+      Boltzmann probabilities or binding affinities.
+    topics:
+    - conformational-ensembles
+    - sample-semantics
+    entities:
+    - MODEL-BIOEMU-2
+- id: PAPER-0104
+  title: Accelerated Sampling of Protein Dynamics Using BioEmu-Augmented Molecular Simulation
+  authors:
+  - S. Bhakat
+  - Collaborators
+  publication_type: peer_reviewed
+  venue: Journal of Chemical Information and Modeling
+  year: 2026
+  release_date: '2026-06-22'
+  version: 1
+  doi_or_url: https://doi.org/10.1021/acs.jcim.6c01000
+  topics:
+  - conformational-ensembles
+  - molecular-dynamics
+  - reweighting
+  experimental_evidence: false
+  computational_evidence: true
+  independently_reproduced: partial
+  passages:
+  - passage_id: PAPER-0104-P1
+    paper_id: PAPER-0104
+    section: Generative Seeding + Statistical Mechanical Reweighting
+    location: JCIM 2026, 66(12), 7168-7178
+    text: Seeding short unbiased all-atom molecular dynamics from BioEmu cluster centers followed by statistical
+      mechanical reweighting recovers Boltzmann-weighted kinase conformational populations (such as BRAF V600E DFG-Phe
+      rotamer shifts) while highlighting system-specific limitations of raw generative samples.
+    topics:
+    - conformational-ensembles
+    - molecular-dynamics
+    - reweighting
+    entities:
+    - MODEL-BIOEMU-V1
+- id: PAPER-0105
+  title: 'ether0: Training a Scientific Reasoning Model for Chemistry via Reinforcement Learning from Verifiable
+    Rewards'
+  authors:
+  - S. Narayanan
+  - J. Braza
+  - S. Rodriques
+  - A. D. White
+  - FutureHouse
+  publication_type: preprint
+  venue: arXiv:2506.17238
+  year: 2025
+  release_date: '2025-06-04'
+  version: 1
+  doi_or_url: https://arxiv.org/abs/2506.17238
+  topics:
+  - chemical-reasoning
+  - rlvr
+  - retrosynthesis
+  experimental_evidence: false
+  computational_evidence: true
+  independently_reproduced: partial
+  passages:
+  - passage_id: PAPER-0105-P1
+    paper_id: PAPER-0105
+    section: RLVR Specialist Distillation & Limitations
+    location: arXiv:2506.17238, Sections 2-4
+    text: ether0 fine-tunes Mistral-Small-24B-Instruct-2501 with GRPO verifiable rewards across 640,730 chemistry
+      problems spanning 375 subtasks under Apache-2.0, reasoning in English to emit SMILES while ignoring 3D molecular
+      conformations and separating syntactic constraint satisfaction from wet-lab synthesis.
+    topics:
+    - chemical-reasoning
+    - rlvr
+    entities:
+    - MODEL-ETHER0-24B
+    - DATASET-ETHER0-BENCH
+- id: PAPER-0106
+  title: 'Tahoe-100M: Mapping Drug-Induced Molecular Phenotypes at Single-Cell Resolution'
+  authors:
+  - J. Zhang
+  - A. A. Ubas
+  - V. Svensson
+  - H. Goodarzi
+  - J. Yu
+  publication_type: peer_reviewed
+  venue: Cell
+  year: 2026
+  release_date: '2026-09-17'
+  version: 1
+  doi_or_url: https://www.tahoebio.ai/news/open-sourcing-tahoe-100m
+  topics:
+  - cellular-perturbation
+  - single-cell
+  - virtual-cell
+  experimental_evidence: true
+  computational_evidence: true
+  independently_reproduced: partial
+  passages:
+  - passage_id: PAPER-0106-P1
+    paper_id: PAPER-0106
+    section: Single-Cell Chemical Perturbation Atlas
+    location: Cell 2026-09-17 Main Text
+    text: Tahoe-100M profiles over 100 million single-cell transcriptomes across 50 cancer cell lines treated with
+      more than 1,100 small-molecule compounds across doses, providing the training substrate for cellular perturbation
+      models including State while remaining restricted to in vitro oncology lineages.
+    topics:
+    - cellular-perturbation
+    - single-cell
+    entities:
+    - DATASET-TAHOE-100M
+    - MODEL-STATE-V1
+    - MODEL-TAHOE-X1
+- id: PAPER-0107
+  title: 'The 2026 Virtual Cell Challenge and cell-eval2: Zero-Shot Perturbation Prediction in Unseen Cell Contexts'
+  authors:
+  - Arc Institute
+  - NVIDIA
+  - 10x Genomics
+  - Ultima Genomics
+  publication_type: benchmark_audit
+  venue: Arc Institute / GitHub ArcInstitute/cell-eval2
+  year: 2026
+  release_date: '2026-08-20'
+  version: 2
+  doi_or_url: https://arcinstitute.org/news/virtual-cell-challenge-2026
+  topics:
+  - cellular-perturbation
+  - benchmarking
+  - zero-shot
+  experimental_evidence: true
+  computational_evidence: true
+  independently_reproduced: 'yes'
+  passages:
+  - passage_id: PAPER-0107-P1
+    paper_id: PAPER-0107
+    section: 2026 CRISPRi Unseen-Context Protocol & cell-eval2
+    location: Challenge Specification & docs/metrics.md
+    text: The 2026 Virtual Cell Challenge evaluates CRISPRi genetic knockdown prediction across six unseen cell
+      lines profiled via 10x Flex from basal non-targeting controls using cell-eval2—a distinct metric profile from
+      2025 cell-eval that does not automatically establish small-molecule chemical drug-response generalization.
+    topics:
+    - cellular-perturbation
+    - benchmarking
+    - zero-shot
+    entities:
+    - DATASET-ARC-VCC-2026
+    - DATASET-ARC-VCC-2025
+- id: PAPER-0108
+  title: PLINDER Leakage-Controlled Splits, FDA Draft AI Credibility Guidance (Jan 2025), and EU AI Act Timeline
+  authors:
+  - J. Durairaj et al. (PLINDER)
+  - U.S. FDA (Draft Guidance)
+  - European Commission AI Office
+  publication_type: regulatory_guidance
+  venue: PLINDER Docs / FDA Guidance Portal / EC Digital Strategy FAQ
+  year: 2026
+  release_date: '2026-12-01'
+  version: 1
+  doi_or_url: https://plinder-org.github.io/plinder/contribution/pipeline.html
+  topics:
+  - benchmarking
+  - leakage
+  - credibility
+  - regulatory-governance
+  experimental_evidence: false
+  computational_evidence: true
+  independently_reproduced: 'yes'
+  passages:
+  - passage_id: PAPER-0108-P1
+    paper_id: PAPER-0108
+    section: Context-of-Use Credibility & Multi-Similarity Split Hygiene
+    location: PLINDER Pipeline & FDA/EC Guidance Portals
+    text: PLINDER enforces multi-metric pocket, sequence, and ligand similarity clustering to audit train-test leakage;
+      FDA's January 2025 AI drug-development credibility guidance remains in DRAFT status tied strictly to a declared
+      Context of Use; and European Commission AI Act FAQs specify revised December 2, 2027 and August 2, 2028 high-risk
+      applicability milestones depending on intended purpose rather than a universal August 2026 deadline.
+    topics:
+    - benchmarking
+    - leakage
+    - credibility
+    - regulatory-governance
+    entities:
+    - DATASET-PLINDER

@@ -1,8 +1,8 @@
 """Algebraic typed missingness (`Lifted[T]`) ensuring bot_MISS != 0.0.
 
 Inspired by Enter-series epistemic ledgers: missing experimental measurements,
-uncomputed applicability domains, or failed poses must never be silently coerced
-to 0.0 or evaluated via Python truthiness shortcuts.
+uncomputed applicability domains, incompatible hosts, or failed poses must never be
+silently coerced to 0.0 or evaluated via Python truthiness shortcuts.
 """
 from __future__ import annotations
 
@@ -21,12 +21,18 @@ class EpistemicInvariantError(RuntimeError):
 
 class MissingReason(str, Enum):
     NOT_MEASURED = "NOT_MEASURED"
+    NOT_INDEPENDENTLY_EVALUATED = "NOT_INDEPENDENTLY_EVALUATED"
     OUTSIDE_APPLICABILITY_DOMAIN = "OUTSIDE_APPLICABILITY_DOMAIN"
     DEGENERATE_SAMPLE = "DEGENERATE_SAMPLE"
     POSE_GENERATION_FAILED = "POSE_GENERATION_FAILED"
     UNVERIFIED_EXTERNAL_ARTIFACT = "UNVERIFIED_EXTERNAL_ARTIFACT"
     OPTIONAL_BACKEND_UNAVAILABLE = "OPTIONAL_BACKEND_UNAVAILABLE"
     HARD_FILTER_EXCLUDED = "HARD_FILTER_EXCLUDED"
+    INCOMPATIBLE_SCIENTIFIC_HOST = "INCOMPATIBLE_SCIENTIFIC_HOST"
+    MISSING_DENOMINATOR = "MISSING_DENOMINATOR"
+    EMPTY_NEIGHBOURHOOD = "EMPTY_NEIGHBOURHOOD"
+    UNKNOWN_TRAINING_CUTOFF = "UNKNOWN_TRAINING_CUTOFF"
+    INSUFFICIENT_METADATA = "INSUFFICIENT_METADATA"
 
 
 @dataclass(frozen=True)

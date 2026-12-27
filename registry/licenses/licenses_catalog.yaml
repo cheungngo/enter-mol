@@ -1,0 +1,37 @@
+- id: LIC-MIT
+  name: MIT License
+  spdx_or_family: MIT
+  is_unrestricted_open_source: true
+  permits_unrestricted_commercial_use: true
+  geographic_or_aup_restrictions: false
+  summary: Permissive OSI-approved open-source license.
+- id: LIC-APACHE-2
+  name: Apache License 2.0
+  spdx_or_family: Apache-2.0
+  is_unrestricted_open_source: true
+  permits_unrestricted_commercial_use: true
+  geographic_or_aup_restrictions: false
+  summary: Permissive OSI-approved license with express patent grant.
+- id: LIC-FAIR-CHEM-V1
+  name: FAIR Chemistry License v1
+  spdx_or_family: FAIR-Chemistry-License-v1
+  is_unrestricted_open_source: false
+  permits_unrestricted_commercial_use: false
+  geographic_or_aup_restrictions: true
+  summary: Custom Meta FAIR weight license with geographic and acceptable-use restrictions;
+    NOT equivalent to MIT or generic open-source.
+- id: LIC-AF3-NC
+  name: AlphaFold 3 Non-Commercial Terms
+  spdx_or_family: CC-BY-NC-SA-4.0-like
+  is_unrestricted_open_source: false
+  permits_unrestricted_commercial_use: false
+  geographic_or_aup_restrictions: true
+  summary: Academic non-commercial restriction covering weights and generated outputs.
+- id: LIC-PROPRIETARY
+  name: Proprietary / Closed Enterprise Checkpoint
+  spdx_or_family: Proprietary
+  is_unrestricted_open_source: false
+  permits_unrestricted_commercial_use: false
+  geographic_or_aup_restrictions: true
+  summary: Closed commercial weights unavailable for public download or independent
+    audit.

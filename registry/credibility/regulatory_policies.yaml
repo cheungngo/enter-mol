@@ -1,0 +1,35 @@
+- policy_id: POLICY-FDA-AI-DRAFT-2025-01
+  jurisdiction: US
+  title: Considerations for the Use of Artificial Intelligence To Support Regulatory
+    Decision-Making for Drug and Biological Products
+  document_status: DRAFT_GUIDANCE
+  authority: US_FDA
+  retrieved_at: '2026-12-26'
+  applicability_status: REQUIRES_REVIEW
+  intended_purpose_required: true
+  key_dates:
+    draft_published: '2025-01-07'
+  notes:
+  - Remains labeled DRAFT on the FDA guidance page; never hardcode finalized regulatory
+    compliance.
+  - Frames credibility strictly relative to a declared Context of Use (COU) and risk
+    profile.
+  review_required: true
+- policy_id: POLICY-EU-AI-001
+  jurisdiction: EU
+  title: EU Artificial Intelligence Act — High-Risk Classification & Revised Application
+    Timeline
+  document_status: ENACTED_REVISED_TIMELINE
+  authority: EUROPEAN_COMMISSION
+  retrieved_at: '2026-12-26'
+  applicability_status: REQUIRES_REVIEW
+  intended_purpose_required: true
+  key_dates:
+    annex_iii_high_risk_revised_target: '2027-12-02'
+    annex_i_regulated_products_revised_target: '2028-08-02'
+  notes:
+  - Do not hardcode August 2026 as a universal high-risk deadline; applicability depends
+    on intended purpose and category.
+  - Early exploratory scientific research tools remain distinct from regulated clinical/diagnostic
+    systems.
+  review_required: true

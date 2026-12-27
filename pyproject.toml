@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "enter-mol"
-version = "0.1.0"
-description = "EnterMol — An Open Molecular Intelligence Research Platform with registered evidence, hard-filter citations, and non-promotional hypothesis ledgers."
+version = "0.2.0"
+description = "EnterMol (ENTER-MOL-Λ2) — An Open Molecular Intelligence Research Platform with Molecular Evidence Calculus, Scientific Hosts, Observational Fibre Identifiability, and 40 Executable Separation Rules."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
@@ -17,10 +17,13 @@ keywords = [
   "bioinformatics",
   "drug-discovery",
   "co-folding",
-  "mlip",
+  "conformational-ensembles",
+  "universal-atomistic-models",
+  "virtual-cell-perturbation",
   "scientific-registry",
   "reproducibility",
-  "evidence-ledger",
+  "evidence-calculus",
+  "identifiability",
 ]
 classifiers = [
   "Development Status :: 4 - Beta",
@@ -80,6 +83,7 @@ packages = [
   "entermol.chemistry.fingerprints",
   "entermol.chemistry.similarity",
   "entermol.chemistry.visualization",
+  "entermol.chemistry.reasoning",
   "entermol.structure",
   "entermol.structure.parsers",
   "entermol.structure.alignment",
@@ -92,6 +96,12 @@ packages = [
   "entermol.physics.trajectories",
   "entermol.physics.forcefields",
   "entermol.physics.reference",
+  "entermol.ensembles",
+  "entermol.atomistic",
+  "entermol.perturbation",
+  "entermol.design",
+  "entermol.identifiability",
+  "entermol.credibility",
   "entermol.therapeutics",
   "entermol.therapeutics.properties",
   "entermol.therapeutics.datasets",
@@ -137,6 +147,12 @@ packages = [
   "entermol.adapters.aimnet",
   "entermol.adapters.openmm",
   "entermol.adapters.txgemma",
+  "entermol.adapters.bioemu",
+  "entermol.adapters.bioemu2",
+  "entermol.adapters.uma",
+  "entermol.adapters.ether0",
+  "entermol.adapters.cell_eval",
+  "entermol.adapters.cell_eval2",
   "entermol.api",
   "entermol.api.routes",
   "entermol.api.services",

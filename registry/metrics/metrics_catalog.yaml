@@ -1,0 +1,51 @@
+- id: METRIC-001
+  name: Ligand Heavy-Atom RMSD <= 2.0 A
+  version: '2.0'
+  domain: structural_prediction
+  reduction_convention: fraction_passing_over_total_manifest
+  unit: fraction
+- id: METRIC-002
+  name: PoseBusters All-Check Physical Validity
+  version: '2.0'
+  domain: structural_prediction
+  reduction_convention: boolean_conjunction_pass_rate
+  unit: fraction
+- id: METRIC-003
+  name: Shift-Invariant Relative Energy MAE
+  version: '1.0'
+  domain: atomistic_physics
+  reduction_convention: mean_abs_delta_from_declared_anchor
+  unit: kJ/mol
+- id: METRIC-004
+  name: Per-Component (3N) Atomic Force RMSE
+  version: '1.0'
+  domain: atomistic_physics
+  reduction_convention: PER_COMPONENT_3N
+  unit: eV/A
+- id: METRIC-012
+  name: Common Post-Cutoff PoseBusters-Valid Success Rate
+  version: '1.0'
+  domain: benchmark_intelligence
+  reduction_convention: end_to_end_manifest_denominator
+  unit: fraction
+- id: METRIC-PROFILE-CELL-EVAL-2025
+  name: Arc VCC 2025 cell-eval Profile
+  version: '1.0'
+  domain: cellular_perturbation
+  perturbation_class: GENETIC_PERTURBATION
+  reference_policy: non_targeting_guide_basal
+  evaluation_protocol_id: PROTOCOL-VCC-2025
+- id: METRIC-PROFILE-CELL-EVAL2-2026
+  name: Arc VCC 2026 cell-eval2 Zero-Shot Profile
+  version: '2.0'
+  domain: cellular_perturbation
+  perturbation_class: GENETIC_PERTURBATION
+  reference_policy: non_targeting_guide_basal_unseen_line
+  evaluation_protocol_id: PROTOCOL-VCC-2026-ZERO-SHOT
+- id: METRIC-PROFILE-TAHOE-CHEM-V1
+  name: Tahoe-100M Chemical Perturbation Profile
+  version: '1.0'
+  domain: cellular_perturbation
+  perturbation_class: CHEMICAL_PERTURBATION
+  reference_policy: vehicle_dmso_basal_control
+  evaluation_protocol_id: PROTOCOL-TAHOE-HOLDOUT-V1

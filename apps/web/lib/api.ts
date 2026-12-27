@@ -1,14 +1,25 @@
-export type ReasoningMode = "grounded" | "develop" | "plain";
+export type ReasoningMode =
+  | "grounded"
+  | "develop"
+  | "plain"
+  | "compare"
+  | "review"
+  | "audit";
 
 export type EvidenceClass =
   | "MEASURED"
   | "COMPUTED"
+  | "COMPUTATIONALLY_REPRODUCED"
   | "AUTHOR_REPORTED"
   | "REPRODUCED"
   | "PREDICTED"
+  | "GENERATED"
+  | "PROPOSED"
   | "INFERRED"
   | "HYPOTHESIS"
   | "CONTRADICTED"
+  | "UNRESOLVED"
+  | "PENDING_SOURCE_VERIFICATION"
   | "UNKNOWN";
 
 export interface AskPayload {
@@ -30,6 +41,14 @@ export async function askEnterMol(payload: AskPayload) {
   });
   if (!res.ok) {
     throw new Error(`EnterMol API error: ${res.status}`);
+  }
+  return res.json();
+}
+
+export async function fetchV2Endpoint(path: string) {
+  const res = await fetch(`${API_BASE}/api/v2${path}`);
+  if (!res.ok) {
+    throw new Error(`EnterMol API v2 error (${path}): ${res.status}`);
   }
   return res.json();
 }

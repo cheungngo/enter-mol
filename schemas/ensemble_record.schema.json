@@ -1,0 +1,231 @@
+{
+  "$defs": {
+    "EnsembleQualitySpec": {
+      "additionalProperties": false,
+      "properties": {
+        "total_records": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Total Records"
+        },
+        "accepted_records": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Accepted Records"
+        },
+        "rejected_records": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rejected Records"
+        },
+        "exclusion_reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Exclusion Reasons",
+          "type": "array"
+        }
+      },
+      "title": "EnsembleQualitySpec",
+      "type": "object"
+    },
+    "EnsembleSemanticsSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "record_type": {
+          "default": "GENERATED_ENSEMBLE",
+          "enum": [
+            "GENERATED_ENSEMBLE",
+            "TIME_LAGGED_PREDICTION",
+            "REWEIGHTED_HYBRID_ENSEMBLE"
+          ],
+          "title": "Record Type",
+          "type": "string"
+        },
+        "temporal_order": {
+          "default": "NOT_ESTABLISHED",
+          "enum": [
+            "NOT_ESTABLISHED",
+            "TIME_LAGGED",
+            "ESTABLISHED"
+          ],
+          "title": "Temporal Order",
+          "type": "string"
+        },
+        "equilibrium_calibration": {
+          "default": "NOT_ESTABLISHED",
+          "enum": [
+            "NOT_ESTABLISHED",
+            "STATISTICAL_REWEIGHTED_COMPUTATIONAL",
+            "VALIDATED"
+          ],
+          "title": "Equilibrium Calibration",
+          "type": "string"
+        },
+        "experimental_support": {
+          "default": "NOT_ESTABLISHED",
+          "enum": [
+            "NOT_ESTABLISHED",
+            "PARTIAL_CONCORDANCE",
+            "VALIDATED"
+          ],
+          "title": "Experimental Support",
+          "type": "string"
+        }
+      },
+      "title": "EnsembleSemanticsSpec",
+      "type": "object"
+    },
+    "EnsembleSourceSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "model_id": {
+          "title": "Model Id",
+          "type": "string"
+        },
+        "checkpoint_revision": {
+          "default": "REGISTERED_REVISION",
+          "title": "Checkpoint Revision",
+          "type": "string"
+        },
+        "artifact_id": {
+          "title": "Artifact Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "model_id",
+        "artifact_id"
+      ],
+      "title": "EnsembleSourceSpec",
+      "type": "object"
+    },
+    "EvidenceClass": {
+      "enum": [
+        "MEASURED",
+        "COMPUTED",
+        "COMPUTATIONALLY_REPRODUCED",
+        "AUTHOR_REPORTED",
+        "REPRODUCED",
+        "PREDICTED",
+        "GENERATED",
+        "PROPOSED",
+        "INFERRED",
+        "HYPOTHESIS",
+        "CONTRADICTED",
+        "UNRESOLVED",
+        "PENDING_SOURCE_VERIFICATION",
+        "UNKNOWN"
+      ],
+      "title": "EvidenceClass",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Generative conformational ensemble record (distinct from static StructureRecord & MD TrajectoryRecord).",
+  "properties": {
+    "ensemble_id": {
+      "title": "Ensemble Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": 2,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "target_name": {
+      "default": "",
+      "title": "Target Name",
+      "type": "string"
+    },
+    "host_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Host Id"
+    },
+    "modalities": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Modalities",
+      "type": "array"
+    },
+    "representation": {
+      "default": "all_atom_cartesian",
+      "enum": [
+        "backbone_only",
+        "all_atom_cartesian"
+      ],
+      "title": "Representation",
+      "type": "string"
+    },
+    "source": {
+      "$ref": "#/$defs/EnsembleSourceSpec"
+    },
+    "semantics": {
+      "$ref": "#/$defs/EnsembleSemanticsSpec"
+    },
+    "quality": {
+      "$ref": "#/$defs/EnsembleQualitySpec"
+    },
+    "experimental_evidence_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Experimental Evidence Ids",
+      "type": "array"
+    },
+    "allowed_claims": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Allowed Claims",
+      "type": "array"
+    },
+    "prohibited_claims": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Prohibited Claims",
+      "type": "array"
+    },
+    "evidence_class": {
+      "$ref": "#/$defs/EvidenceClass",
+      "default": "GENERATED"
+    }
+  },
+  "required": [
+    "ensemble_id",
+    "source"
+  ],
+  "title": "EnsembleRecord",
+  "type": "object"
+}

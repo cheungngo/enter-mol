@@ -1,0 +1,50 @@
+- id: COU-0001
+  question_of_interest:
+    description: Retrospective scientific benchmark comparison of open co-folding
+      models on post-cutoff ligands
+  intended_use:
+    category: RESEARCH_ONLY
+    decision_support: false
+    clinical_use: false
+  model:
+    id: MODEL-BOLTZ-2
+    revision: 2.0.0
+  requirements:
+  - REGISTERED_TRAINING_METADATA
+  - VERSIONED_BENCHMARK
+  - UNCERTAINTY_REPORT
+  - REPRODUCIBILITY_REPORT
+  - LIMITATION_STATEMENT
+  requirement_statuses:
+    REGISTERED_TRAINING_METADATA: SATISFIED
+    VERSIONED_BENCHMARK: SATISFIED
+    UNCERTAINTY_REPORT: SATISFIED
+    REPRODUCIBILITY_REPORT: SATISFIED
+    LIMITATION_STATEMENT: SATISFIED
+  review:
+    scientific_review: VERIFIED
+    regulatory_review: NOT_PERFORMED
+- id: COU-0002
+  question_of_interest:
+    description: Prospective atomistic polymorph ranking with UMA under custom weight
+      terms
+  intended_use:
+    category: PRECLINICAL_TRIAGE
+    decision_support: true
+    clinical_use: false
+  model:
+    id: MODEL-UMA-S-1P2P1
+    revision: uma-s-1.2.1
+  requirements:
+  - REGISTERED_TRAINING_METADATA
+  - VERSIONED_BENCHMARK
+  - INDEPENDENT_EXPERIMENTAL_CALORIMETRY
+  - UNRESTRICTED_COMMERCIAL_LICENSE_CLEARANCE
+  requirement_statuses:
+    REGISTERED_TRAINING_METADATA: PARTIAL
+    VERSIONED_BENCHMARK: SATISFIED
+    INDEPENDENT_EXPERIMENTAL_CALORIMETRY: UNKNOWN
+    UNRESTRICTED_COMMERCIAL_LICENSE_CLEARANCE: PARTIAL
+  review:
+    scientific_review: PENDING
+    regulatory_review: NOT_PERFORMED

@@ -1,0 +1,315 @@
+{
+  "$defs": {
+    "EvidenceClass": {
+      "enum": [
+        "MEASURED",
+        "COMPUTED",
+        "COMPUTATIONALLY_REPRODUCED",
+        "AUTHOR_REPORTED",
+        "REPRODUCED",
+        "PREDICTED",
+        "GENERATED",
+        "PROPOSED",
+        "INFERRED",
+        "HYPOTHESIS",
+        "CONTRADICTED",
+        "UNRESOLVED",
+        "PENDING_SOURCE_VERIFICATION",
+        "UNKNOWN"
+      ],
+      "title": "EvidenceClass",
+      "type": "string"
+    },
+    "EvidenceDimensionStatus": {
+      "enum": [
+        "SUPPORTED",
+        "PARTIAL",
+        "UNSUPPORTED",
+        "CONTRADICTED",
+        "UNKNOWN",
+        "NOT_APPLICABLE"
+      ],
+      "title": "EvidenceDimensionStatus",
+      "type": "string"
+    },
+    "EvidenceVector": {
+      "additionalProperties": false,
+      "description": "6-dimensional non-collapsible evidence vector E(C) = (e_p, e_r, e_i, e_x, e_g, e_u).",
+      "properties": {
+        "provenance_completeness": {
+          "$ref": "#/$defs/EvidenceDimensionStatus",
+          "default": "UNKNOWN"
+        },
+        "computational_reproducibility": {
+          "$ref": "#/$defs/EvidenceDimensionStatus",
+          "default": "UNKNOWN"
+        },
+        "independent_reproduction": {
+          "$ref": "#/$defs/EvidenceDimensionStatus",
+          "default": "UNKNOWN"
+        },
+        "experimental_support": {
+          "$ref": "#/$defs/EvidenceDimensionStatus",
+          "default": "UNKNOWN"
+        },
+        "generalization_evidence": {
+          "$ref": "#/$defs/EvidenceDimensionStatus",
+          "default": "UNKNOWN"
+        },
+        "uncertainty_characterization": {
+          "$ref": "#/$defs/EvidenceDimensionStatus",
+          "default": "UNKNOWN"
+        }
+      },
+      "title": "EvidenceVector",
+      "type": "object"
+    },
+    "ReviewStatus": {
+      "enum": [
+        "verified",
+        "pending",
+        "disputed"
+      ],
+      "title": "ReviewStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Typed scientific claim C = (S, P, O, H, E, A, V, L) backward-compatible with v0.1 records.",
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "version": {
+      "default": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "statement": {
+      "title": "Statement",
+      "type": "string"
+    },
+    "claim_type": {
+      "title": "Claim Type",
+      "type": "string"
+    },
+    "subject": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Subject"
+    },
+    "predicate": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Predicate"
+    },
+    "host_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Host Id"
+    },
+    "paper_id": {
+      "title": "Paper Id",
+      "type": "string"
+    },
+    "passage_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Passage Id"
+    },
+    "location": {
+      "title": "Location",
+      "type": "string"
+    },
+    "dataset_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Dataset Id"
+    },
+    "model_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Model Id"
+    },
+    "metric_name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Metric Name"
+    },
+    "metric_value": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Metric Value"
+    },
+    "metric_unit": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Metric Unit"
+    },
+    "missing_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Missing Reason"
+    },
+    "evidence_class": {
+      "$ref": "#/$defs/EvidenceClass"
+    },
+    "independent_validation": {
+      "default": "unknown",
+      "enum": [
+        "reproduced",
+        "contradicted",
+        "pending",
+        "unknown"
+      ],
+      "title": "Independent Validation",
+      "type": "string"
+    },
+    "experimental_validation": {
+      "default": "not_established",
+      "enum": [
+        "established",
+        "partial",
+        "not_established",
+        "unknown"
+      ],
+      "title": "Experimental Validation",
+      "type": "string"
+    },
+    "assumptions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "explicitly_refused": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Explicitly Refused",
+      "type": "array"
+    },
+    "evidence_vector": {
+      "$ref": "#/$defs/EvidenceVector"
+    },
+    "superseded_by": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Superseded By"
+    },
+    "supporting_evidence": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Supporting Evidence",
+      "type": "array"
+    },
+    "contradicting_evidence": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Contradicting Evidence",
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "review_status": {
+      "$ref": "#/$defs/ReviewStatus",
+      "default": "verified"
+    }
+  },
+  "required": [
+    "id",
+    "statement",
+    "claim_type",
+    "paper_id",
+    "location",
+    "evidence_class"
+  ],
+  "title": "ScientificClaim",
+  "type": "object"
+}

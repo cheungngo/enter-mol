@@ -1,0 +1,156 @@
+{
+  "$defs": {
+    "HostEvaluationSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "dataset_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dataset Version"
+        },
+        "split_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Split Id"
+        },
+        "metric_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Metric Version"
+        }
+      },
+      "title": "HostEvaluationSpec",
+      "type": "object"
+    },
+    "HostIdentitySpec": {
+      "additionalProperties": false,
+      "properties": {
+        "entity_registry_version": {
+          "default": "2.0",
+          "title": "Entity Registry Version",
+          "type": "string"
+        },
+        "representation_version": {
+          "default": "1.0",
+          "title": "Representation Version",
+          "type": "string"
+        }
+      },
+      "title": "HostIdentitySpec",
+      "type": "object"
+    },
+    "HostObservationSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "endpoint": {
+          "title": "Endpoint",
+          "type": "string"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "reference_convention": {
+          "default": "declared_reference",
+          "title": "Reference Convention",
+          "type": "string"
+        },
+        "measurement_type": {
+          "default": "computational_reference",
+          "title": "Measurement Type",
+          "type": "string"
+        },
+        "level_of_theory": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Level Of Theory"
+        }
+      },
+      "required": [
+        "endpoint",
+        "unit"
+      ],
+      "title": "HostObservationSpec",
+      "type": "object"
+    },
+    "HostProvenanceSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "status": {
+          "default": "REGISTERED",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id"
+      ],
+      "title": "HostProvenanceSpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Prescribed context in which a molecular observation, prediction, or benchmark is meaningful.",
+  "properties": {
+    "host_id": {
+      "default": "",
+      "title": "Host Id",
+      "type": "string"
+    },
+    "entity_type": {
+      "title": "Entity Type",
+      "type": "string"
+    },
+    "identity": {
+      "$ref": "#/$defs/HostIdentitySpec"
+    },
+    "observation": {
+      "$ref": "#/$defs/HostObservationSpec"
+    },
+    "evaluation": {
+      "$ref": "#/$defs/HostEvaluationSpec"
+    },
+    "provenance": {
+      "$ref": "#/$defs/HostProvenanceSpec"
+    }
+  },
+  "required": [
+    "entity_type",
+    "observation",
+    "provenance"
+  ],
+  "title": "ScientificHost",
+  "type": "object"
+}

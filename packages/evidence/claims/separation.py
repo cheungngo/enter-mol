@@ -1,7 +1,7 @@
-"""Ten executable scientific separation rules inspired by Enter Calculus Companion."""
+"""Forty executable scientific separation rules (SEP-001..SEP-040) inspired by Enter Calculus Companion."""
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import re
 
 from entermol.core.entities.models import EvidenceClass, ModelCard, Prediction, ScientificClaim
@@ -12,6 +12,26 @@ class SeparationRule:
     rule_id: str
     axiom: str
     description: str
+    version: int = 1
+    severity: str = "BLOCKING"
+    source_type: str = "COMPUTATIONAL_ASSERTION"
+    prohibited_target: str = "UNSUPPORTED_PROMOTION"
+    permitted_target: tuple[str, ...] = field(default_factory=tuple)
+    tests: tuple[str, ...] = field(default_factory=tuple)
+
+    def to_dict(self) -> dict[str, object]:
+        return {
+            "id": self.rule_id,
+            "version": self.version,
+            "name": self.axiom,
+            "axiom": self.axiom,
+            "severity": self.severity,
+            "source_type": self.source_type,
+            "prohibited_target": self.prohibited_target,
+            "permitted_target": list(self.permitted_target),
+            "explanation": self.description,
+            "tests": list(self.tests),
+        }
 
 
 @dataclass(frozen=True)
@@ -23,17 +43,56 @@ class SeparationViolation:
 
 
 SEPARATION_RULES: tuple[SeparationRule, ...] = (
-    SeparationRule("SEP-001", "Prediction != Measurement", "Model predictions must never be labeled MEASURED."),
-    SeparationRule("SEP-002", "Confidence != Accuracy", "pLDDT/ipTM measure structural self-consistency, not true RMSD accuracy or binding specificity."),
-    SeparationRule("SEP-003", "Affinity estimate != Experimental affinity", "Predicted affinity and binary binding probability must remain separate from wet-lab Kd/IC50."),
-    SeparationRule("SEP-004", "Structural similarity != Functional equivalence", "High TM-score or scaffold overlap does not establish identical biological activity."),
-    SeparationRule("SEP-005", "Physical validity != Biological activity", "Passing PoseBusters geometry checks does not imply target binding."),
-    SeparationRule("SEP-006", "Simulation stability != Experimental validation", "Short-timescale MD pose retention does not substitute for experimental binding confirmation."),
-    SeparationRule("SEP-007", "Generated explanation != Established mechanism", "Conversational LLM rationales (e.g., TxGemma-Chat) are not mechanistic evidence."),
-    SeparationRule("SEP-008", "Published result != Independently reproduced result", "Author-reported claims remain distinct from independent reproductions."),
-    SeparationRule("SEP-009", "Open-source code != Unrestricted model weights", "Permissive source-code licenses do not guarantee commercial rights to weights or outputs."),
-    SeparationRule("SEP-010", "Proposed synthetic route != Successful synthesis", "Template or retrosynthetic paths require wet-lab yield verification."),
+    # Preserved v0.1.0 SEP-001 .. SEP-010 unchanged in axiom & meaning
+    SeparationRule("SEP-001", "Prediction != Measurement", "Model predictions must never be labeled MEASURED.", 1, "BLOCKING", "MODEL_PREDICTION", "EXPERIMENTAL_MEASUREMENT", ("PREDICTED",), ("test_prediction_is_not_measurement",)),
+    SeparationRule("SEP-002", "Confidence != Accuracy", "pLDDT/ipTM measure structural self-consistency, not true RMSD accuracy or binding specificity.", 1, "BLOCKING", "STRUCTURAL_CONFIDENCE", "COORDINATE_ACCURACY_OR_SPECIFICITY", ("STRUCTURAL_PLAUSIBILITY",), ("test_kabsch_alignment_and_posebusters_clash_detection",)),
+    SeparationRule("SEP-003", "Affinity estimate != Experimental affinity", "Predicted affinity and binary binding probability must remain separate from wet-lab Kd/IC50.", 1, "BLOCKING", "AFFINITY_HEAD_OUTPUT", "EXPERIMENTAL_KD_IC50", ("PREDICTED_AFFINITY",), ("test_adapters_preserve_boltz_dual_heads_and_license_splits",)),
+    SeparationRule("SEP-004", "Structural similarity != Functional equivalence", "High TM-score or scaffold overlap does not establish identical biological activity.", 1, "BLOCKING", "STRUCTURAL_SIMILARITY", "FUNCTIONAL_EQUIVALENCE", ("STRUCTURAL_ALIGNMENT",), ("test_observational_fibre_identifiability_catches_stereoisomer_cliff",)),
+    SeparationRule("SEP-005", "Physical validity != Biological activity", "Passing PoseBusters geometry checks does not imply target binding.", 1, "BLOCKING", "POSEBUSTERS_VALIDITY", "BIOLOGICAL_ACTIVITY", ("STERICALLY_VALID_POSE",), ("test_kabsch_alignment_and_posebusters_clash_detection",)),
+    SeparationRule("SEP-006", "Simulation stability != Experimental validation", "Short-timescale MD pose retention does not substitute for experimental binding confirmation.", 1, "BLOCKING", "MD_POSE_RETENTION", "EXPERIMENTAL_VALIDATION", ("COMPUTATIONAL_STABILITY",), ("test_physics_conformers_mlip_and_md_drift",)),
+    SeparationRule("SEP-007", "Generated explanation != Established mechanism", "Conversational LLM rationales (e.g., TxGemma-Chat) are not mechanistic evidence.", 1, "BLOCKING", "GENERATED_RATIONALE", "BIOLOGICAL_MECHANISM", ("INFERRED_EXPLANATION",), ("test_adapters_preserve_boltz_dual_heads_and_license_splits",)),
+    SeparationRule("SEP-008", "Published result != Independently reproduced result", "Author-reported claims remain distinct from independent reproductions.", 1, "BLOCKING", "AUTHOR_REPORTED", "INDEPENDENTLY_REPRODUCED", ("AUTHOR_REPORTED",), ("test_registered_paper_is_not_reproduction",)),
+    SeparationRule("SEP-009", "Open-source code != Unrestricted model weights", "Permissive source-code licenses do not guarantee commercial rights to weights or outputs.", 1, "BLOCKING", "OPEN_SOURCE_CODE", "UNRESTRICTED_COMMERCIAL_WEIGHTS", ("AXIS_SEPARATED_LICENSE",), ("test_unknown_license_not_unrestricted",)),
+    SeparationRule("SEP-010", "Proposed synthetic route != Successful synthesis", "Template or retrosynthetic paths require wet-lab yield verification.", 1, "BLOCKING", "RETROSYNTHETIC_TEMPLATE", "ISOLATED_SYNTHESIS_YIELD", ("PROPOSED_ROUTE",), ("test_sep_prose_overclaim_detection",)),
+    # Frontier 1: Conformational ensembles & dynamics (SEP-011 .. SEP-015)
+    SeparationRule("SEP-011", "Generated conformational diversity != experimentally observed conformational diversity", "Model-sampled conformers represent computational hypotheses rather than experimentally observed ensembles.", 1, "BLOCKING", "GENERATED_ENSEMBLE", "EXPERIMENTAL_ENSEMBLE", ("MODEL_GENERATED_STRUCTURAL_DIVERSITY",), ("test_generated_artifact_not_experimental_evidence",)),
+    SeparationRule("SEP-012", "Model sampling frequency != calibrated equilibrium probability", "Raw reverse-diffusion sample counts do not represent Boltzmann-calibrated thermodynamic populations.", 1, "BLOCKING", "RAW_SAMPLE_FREQUENCY", "BOLTZMANN_EQUILIBRIUM_PROBABILITY", ("REGISTERED_SAMPLE_STATISTICS",), ("test_sample_frequency_not_equilibrium_probability",)),
+    SeparationRule("SEP-013", "Independent ensemble frames != time-ordered molecular dynamics", "Independently denoised ensemble samples carry no temporal ordering or trajectory continuity.", 1, "BLOCKING", "INDEPENDENT_ENSEMBLE_SAMPLES", "TIME_ORDERED_TRAJECTORY", ("UNORDERED_CONFORMATIONAL_SET",), ("test_independent_samples_have_no_time_order",)),
+    SeparationRule("SEP-014", "Predicted dynamical behavior != experimentally measured kinetics", "Simulated or emulated transitions do not establish experimental k_on, k_off, or folding rates.", 1, "BLOCKING", "EMULATED_DYNAMICS", "MEASURED_KINETIC_RATE", ("COMPUTATIONAL_TRANSITION_HYPOTHESIS",), ("test_missing_calibration_remains_unknown",)),
+    SeparationRule("SEP-015", "A structural state observed in a model output != established biological mechanism", "Sampling a cryptic pocket or rotamer state computationally does not establish allosteric biological mechanism.", 1, "BLOCKING", "SAMPLED_STRUCTURAL_STATE", "ESTABLISHED_ALLOSTERIC_MECHANISM", ("STRUCTURAL_HYPOTHESIS",), ("test_generated_artifact_not_experimental_evidence",)),
+    # Frontier 2: Universal atomistic models & DFT (SEP-016 .. SEP-019)
+    SeparationRule("SEP-016", "MLIP-predicted energy != DFT reference energy", "Machine-learned interatomic potential predictions remain approximations to quantum-chemical references.", 1, "BLOCKING", "MLIP_PREDICTION", "QUANTUM_CHEMICAL_REFERENCE", ("PREDICTED_POTENTIAL_ENERGY",), ("test_relative_energy_shift_invariance",)),
+    SeparationRule("SEP-017", "DFT reference energy != experimental observation", "Density functional theory energies depend on functional/basis choices and are distinct from calorimetric measurements.", 1, "BLOCKING", "DFT_COMPUTATIONAL_REFERENCE", "EXPERIMENTAL_CALORIMETRY", ("COMPUTED_REFERENCE",), ("test_incompatible_reference_blocked",)),
+    SeparationRule("SEP-018", "Low average energy error != universal domain validity", "Low aggregate MAE on one chemical subset does not establish accuracy on out-of-domain elements, charges, or crystals.", 1, "BLOCKING", "SUBSET_AGGREGATE_MAE", "UNIVERSAL_CHEMICAL_VALIDITY", ("DOMAIN_SCOPED_ACCURACY",), ("test_missing_reference_not_zero",)),
+    SeparationRule("SEP-019", "Agreement with one computational reference != agreement with every level of theory", "Energies and forces computed under distinct DFT functionals, basis sets, or spin conventions are non-interchangeable.", 1, "BLOCKING", "SINGLE_THEORY_AGREEMENT", "CROSS_FUNCTIONAL_EQUIVALENCE", ("HOST_BOUND_AGREEMENT",), ("test_incompatible_reference_blocked",)),
+    # Frontier 3: Generative binder & antibody research (SEP-020 .. SEP-023)
+    SeparationRule("SEP-020", "Generated design != experimentally established function", "De novo generated binder or antibody sequences require wet-lab expression and binding assays.", 1, "BLOCKING", "GENERATED_SEQUENCE_DESIGN", "EXPERIMENTAL_BINDER_FUNCTION", ("GENERATED_PROPOSAL",), ("test_generative_denominator_incomparability",)),
+    SeparationRule("SEP-021", "Agreement between computational models != independent experimental verification", "Refolding a generated design in Chai-1 or AF2 provides computational cross-checking, not experimental proof.", 1, "BLOCKING", "MULTI_MODEL_REFOLD_AGREEMENT", "EXPERIMENTAL_CONFIRMATION", ("COMPUTATIONAL_CONCORDANCE",), ("test_two_model_agreement_not_experimental",)),
+    SeparationRule("SEP-022", "Published success percentage != unconditional probability of success", "Reported binder hit rates depend strictly on the evaluated denominator (generated vs filtered vs expressed).", 1, "BLOCKING", "CONDITIONAL_REPORTED_HIT_RATE", "UNCONDITIONAL_SUCCESS_PROBABILITY", ("DENOMINATOR_SCOPED_RATE",), ("test_generative_denominator_incomparability",)),
+    SeparationRule("SEP-023", "Public research paper != publicly available checkpoint", "Publishing a generative design study or web demo does not imply open-weight availability.", 1, "BLOCKING", "PUBLISHED_DESIGN_MANUSCRIPT", "OPEN_CHECKPOINT_WEIGHTS", ("AVAILABILITY_SPLIT_RECORD",), ("test_design_registry_availability_split",)),
+    # Frontier 4: RLVR chemical reasoning (SEP-024 .. SEP-027)
+    SeparationRule("SEP-024", "Verifiable training reward != scientific truth", "Passing deterministic syntactic, formula, or heuristic RL rewards does not establish real-world chemical truth.", 1, "BLOCKING", "RLVR_REWARD_SATISFACTION", "EMPIRICAL_CHEMICAL_TRUTH", ("VERIFIED_CONSTRAINT_OUTPUT",), ("test_rlvr_verifiable_answer_accounting",)),
+    SeparationRule("SEP-025", "Generated explanation != mechanistic evidence", "Chain-of-thought chemical reasoning traces are model narratives, not mechanistic or kinetic proof.", 1, "BLOCKING", "CHAIN_OF_THOUGHT_TRACE", "MECHANISTIC_EVIDENCE", ("UNVERIFIED_REASONING_TRACE",), ("test_generated_explanation_not_mechanism",)),
+    SeparationRule("SEP-026", "Syntactically valid molecular representation != experimentally validated molecular behavior", "A valence-valid SMILES satisfying formula constraints does not prove stability, synthesizability, or bioactivity.", 1, "BLOCKING", "VALID_SMILES_OUTPUT", "VALIDATED_MOLECULAR_BEHAVIOR", ("SYNTACTICALLY_VALID_CANDIDATE",), ("test_rlvr_verifiable_answer_accounting",)),
+    SeparationRule("SEP-027", "Correct benchmark answer != unrestricted real-world generalization", "High score on a held-out chemistry QA split does not establish prospective out-of-distribution discovery.", 1, "BLOCKING", "BENCHMARK_QA_ACCURACY", "PROSPECTIVE_DISCOVERY_VALIDITY", ("BENCHMARK_SCOPED_ACCURACY",), ("test_rlvr_verifiable_answer_accounting",)),
+    # Frontier 5: Cellular evidence & virtual cell models (SEP-028 .. SEP-032)
+    SeparationRule("SEP-028", "Predicted cellular response != measured cellular response", "Virtual-cell post-perturbation expression predictions remain distinct from single-cell sequencing measurements.", 1, "BLOCKING", "VIRTUAL_CELL_PREDICTION", "MEASURED_TRANSCRIPTOME", ("PREDICTED_PERTURBATION_PROFILE",), ("test_cellular_metric_profile_separation",)),
+    SeparationRule("SEP-029", "Transcriptional association != established causal mechanism", "Observed or predicted differential gene expression does not by itself isolate direct molecular target mechanism.", 1, "BLOCKING", "TRANSCRIPTIONAL_SHIFT", "CAUSAL_PATHWAY_MECHANISM", ("OBSERVED_EXPRESSION_SIGNATURE",), ("test_cellular_metric_profile_separation",)),
+    SeparationRule("SEP-030", "Cellular response != clinical effectiveness", "In vitro cancer cell-line perturbation shifts do not establish in vivo therapeutic efficacy or safety.", 1, "BLOCKING", "IN_VITRO_CELLULAR_RESPONSE", "CLINICAL_EFFICACY", ("PRECLINICAL_CELLULAR_EVIDENCE",), ("test_bridge_requires_declared_evidence",)),
+    SeparationRule("SEP-031", "Genetic perturbation benchmark performance != chemical perturbation benchmark performance", "CRISPRi knockdown generalization (e.g., cell-eval2) cannot automatically claim small-molecule dose-response generalization.", 1, "BLOCKING", "GENETIC_PERTURBATION_BENCHMARK", "CHEMICAL_PERTURBATION_GENERALIZATION", ("MODALITY_SCOPED_CELL_BENCHMARK",), ("test_mvp007_cellular_metric_revision_separation",)),
+    SeparationRule("SEP-032", "Performance in a registered cellular context != generalization to every cellular context", "Interpolation within seen cell lines does not establish zero-shot transfer to unseen lineages or primary tissues.", 1, "BLOCKING", "SEEN_CONTEXT_CELL_BENCHMARK", "UNIVERSAL_TISSUE_TRANSFER", ("CONTEXT_BOUND_CELL_EVALUATION",), ("test_mvp007_cellular_metric_revision_separation",)),
+    # Frontier 6 & 7: Leakage, lineage, reproducibility, credibility & conjecture pilots (SEP-033 .. SEP-040)
+    SeparationRule("SEP-033", "Post-cutoff record != guaranteed absence of training overlap", "Releasing a PDB structure after a model's training cutoff does not exclude homologous targets or analog ligands in training.", 1, "BLOCKING", "TEMPORAL_POST_CUTOFF_STATUS", "ZERO_LEAKAGE_CERTIFICATION", ("TEMPORALLY_POST_CUTOFF_ONLY",), ("test_common_temporal_cohort",)),
+    SeparationRule("SEP-034", "Missing training manifest != clean training manifest", "Undisclosed or unavailable training data manifests must remain UNKNOWN rather than VERIFIED_NO_LEAKAGE.", 1, "BLOCKING", "UNKNOWN_TRAINING_INFORMATION", "VERIFIED_NO_LEAKAGE", ("LEAKAGE_STATUS_UNKNOWN",), ("test_unknown_training_cutoff_not_clean",)),
+    SeparationRule("SEP-035", "Aggregate correlation != reliable individual resolution", "Moderate global Pearson r (~0.62-0.66) cannot reliably resolve close congeneric analogs within 0.5 kcal/mol.", 1, "BLOCKING", "GLOBAL_BENCHMARK_CORRELATION", "PAIRWISE_CONGENERIC_RESOLUTION", ("COARSE_TRIAGE_ENRICHMENT",), ("test_sep035_aggregate_correlation_vs_local_resolution",)),
+    SeparationRule("SEP-036", "Shared model ancestry != independent evidence", "Models sharing training corpora, teacher distillation, or AF2/AF3 architectural trunks do not supply independent evidence.", 1, "BLOCKING", "SHARED_LINEAGE_CONCORDANCE", "INDEPENDENT_REPLICATION", ("CORRELATED_LINEAGE_OBSERVATION",), ("test_shared_lineage_not_independent",)),
+    SeparationRule("SEP-037", "Computational reproducibility != scientific correctness", "Bitwise-reproducible execution of a model checkpoint verifies software determinism, not physical or biological truth.", 1, "BLOCKING", "DETERMINISTIC_COMPUTATIONAL_RERUN", "EMPIRICAL_SCIENTIFIC_CORRECTNESS", ("COMPUTATIONALLY_REPRODUCED",), ("test_credibility_non_compensatory_readiness",)),
+    SeparationRule("SEP-038", "Context-specific credibility != unrestricted credibility", "Satisfying credibility requirements for retrospective research triage never transfers automatically to clinical or regulatory decisions.", 1, "BLOCKING", "RESEARCH_COU_CREDIBILITY", "CLINICAL_OR_UNRESTRICTED_CREDIBILITY", ("COU_SCOPED_ASSESSMENT",), ("test_research_context_not_clinical_context",)),
+    SeparationRule("SEP-039", "Completed evidence checklist != regulatory approval", "Meeting internal EnterMol dossier requirements never constitutes FDA approval, EU AI Act conformity, or clinical validation.", 1, "BLOCKING", "COMPLETE_EVIDENCE_DOSSIER", "REGULATORY_APPROVAL_CLAIM", ("EVIDENCE_REQUIREMENTS_MET",), ("test_dossier_not_regulatory_approval",)),
+    SeparationRule("SEP-040", "Interactive conjecture calculation != verified scientific discovery", "Recalculating a mathematical conjecture pilot never increments standing problem bars or promotes evidence status.", 1, "BLOCKING", "CONJECTURE_PILOT_EVALUATION", "VERIFIED_SCIENTIFIC_DISCOVERY", ("NON_PROMOTIONAL_PILOT_OUTPUT",), ("test_mvp009_conjecture_recalculation_zero_bar_increment",)),
 )
+
+SEPARATION_RULES_BY_ID: dict[str, SeparationRule] = {r.rule_id: r for r in SEPARATION_RULES}
 
 _OVERCLAIM_PATTERNS: tuple[tuple[str, str, re.Pattern[str]], ...] = (
     ("SEP-002", "Confidence != Accuracy", re.compile(r"high\s+iptm\s+proves\s+binding", re.I)),
@@ -41,11 +100,25 @@ _OVERCLAIM_PATTERNS: tuple[tuple[str, str, re.Pattern[str]], ...] = (
     ("SEP-006", "Simulation stability != Experimental validation", re.compile(r"md\s+stable\s+confirms\s+clinical|md\s+proves\s+experimental\s+binding", re.I)),
     ("SEP-007", "Generated explanation != Established mechanism", re.compile(r"llm\s+explanation\s+proves\s+mechanism|chat\s+rationale\s+establishes\s+mechanism", re.I)),
     ("SEP-010", "Proposed synthetic route != Successful synthesis", re.compile(r"rxnflow\s+guarantees\s+synthesis|template\s+route\s+proves\s+yield", re.I)),
+    ("SEP-012", "Model sampling frequency != calibrated equilibrium probability", re.compile(r"sampling\s+frequency\s+proves\s+boltzmann|raw\s+ensemble\s+counts\s+equal\s+equilibrium", re.I)),
+    ("SEP-013", "Independent ensemble frames != time-ordered molecular dynamics", re.compile(r"independent\s+samples\s+establish\s+trajectory|unordered\s+frames\s+prove\s+kinetics", re.I)),
+    ("SEP-017", "DFT reference energy != experimental observation", re.compile(r"dft\s+energy\s+is\s+experimental\s+calorimetry", re.I)),
+    ("SEP-021", "Agreement between computational models != independent experimental verification", re.compile(r"refolding\s+agreement\s+proves\s+experimental\s+binding", re.I)),
+    ("SEP-025", "Generated explanation != mechanistic evidence", re.compile(r"chain[- ]of[- ]thought\s+proves\s+mechanism", re.I)),
+    ("SEP-031", "Genetic perturbation benchmark performance != chemical perturbation benchmark performance", re.compile(r"crispri\s+score\s+proves\s+small[- ]molecule\s+generalization", re.I)),
+    ("SEP-034", "Missing training manifest != clean training manifest", re.compile(r"undisclosed\s+training\s+set\s+is\s+leakage[- ]free", re.I)),
+    ("SEP-039", "Completed evidence checklist != regulatory approval", re.compile(r"dossier\s+grants\s+fda\s+approval|automatically\s+eu\s+ai\s+act\s+compliant", re.I)),
 )
 
 
 class SeparationRuleEngine:
-    """Executable verifier ensuring EnterMol data structures and reports respect SEP-001..SEP-010."""
+    """Executable verifier ensuring EnterMol data structures, dossiers, and reports respect SEP-001..SEP-040."""
+
+    def get_rule(self, rule_id: str) -> SeparationRule:
+        return SEPARATION_RULES_BY_ID[rule_id]
+
+    def list_rules(self) -> list[SeparationRule]:
+        return list(SEPARATION_RULES)
 
     def audit_claim(self, claim: ScientificClaim) -> list[SeparationViolation]:
         violations: list[SeparationViolation] = []
@@ -53,8 +126,21 @@ class SeparationRuleEngine:
             violations.append(
                 SeparationViolation(
                     rule_id="SEP-008",
-                    axiom="Published result != Independently reproduced result",
+                    axiom=SEPARATION_RULES_BY_ID["SEP-008"].axiom,
                     detail=f"Claim {claim.id} is marked REPRODUCED without independent_validation='reproduced'.",
+                )
+            )
+        if claim.evidence_class == EvidenceClass.MEASURED and claim.claim_type in (
+            "model_prediction",
+            "generated_ensemble",
+            "generated_design",
+            "virtual_cell_prediction",
+        ):
+            violations.append(
+                SeparationViolation(
+                    rule_id="SEP-001",
+                    axiom=SEPARATION_RULES_BY_ID["SEP-001"].axiom,
+                    detail=f"Claim {claim.id} marks computational {claim.claim_type!r} as MEASURED.",
                 )
             )
         for rule_id, axiom, pattern in _OVERCLAIM_PATTERNS:
@@ -76,7 +162,7 @@ class SeparationRuleEngine:
                 violations.append(
                     SeparationViolation(
                         rule_id="SEP-003",
-                        axiom="Affinity estimate != Experimental affinity",
+                        axiom=SEPARATION_RULES_BY_ID["SEP-003"].axiom,
                         detail=f"Prediction {pred.id} binary probability {pred.value} outside [0, 1] — suspected log10(IC50) conflation.",
                     )
                 )
@@ -84,7 +170,7 @@ class SeparationRuleEngine:
                 violations.append(
                     SeparationViolation(
                         rule_id="SEP-002",
-                        axiom="Confidence != Accuracy",
+                        axiom=SEPARATION_RULES_BY_ID["SEP-002"].axiom,
                         detail=f"Prediction {pred.id} ipTM carries physical unit {pred.unit!r}.",
                     )
                 )
@@ -96,11 +182,31 @@ class SeparationRuleEngine:
             violations.append(
                 SeparationViolation(
                     rule_id="SEP-009",
-                    axiom="Open-source code != Unrestricted model weights",
+                    axiom=SEPARATION_RULES_BY_ID["SEP-009"].axiom,
                     detail=(
-                        f"Model {model.id} ({model.name}) is not cleared for commercial deployment "
-                        f"(code={model.licensing.source_code.value}, weights={model.licensing.model_weights.value}, "
-                        f"outputs={model.licensing.generated_outputs.value})."
+                        f"Model {model.id} ({model.name}) is not cleared for unrestricted commercial deployment "
+                        f"(code={model.licensing.source_code.value}, spdx={model.licensing.source_code_spdx}, "
+                        f"weights={model.licensing.model_weights.value}, outputs={model.licensing.generated_outputs.value})."
+                    ),
+                )
+            )
+        return violations
+
+    def audit_congeneric_resolution_claim(
+        self,
+        global_pearson_r: float,
+        claimed_energy_resolution_kcal_mol: float,
+    ) -> list[SeparationViolation]:
+        """SEP-035: Aggregate correlation (~0.62-0.66) does not resolve close analogs 0.5 kcal/mol apart."""
+        violations: list[SeparationViolation] = []
+        if global_pearson_r < 0.80 and claimed_energy_resolution_kcal_mol <= 0.60:
+            violations.append(
+                SeparationViolation(
+                    rule_id="SEP-035",
+                    axiom=SEPARATION_RULES_BY_ID["SEP-035"].axiom,
+                    detail=(
+                        f"Global correlation r={global_pearson_r:.2f} cannot support reliable pairwise "
+                        f"{claimed_energy_resolution_kcal_mol:.2f} kcal/mol congeneric resolution."
                     ),
                 )
             )

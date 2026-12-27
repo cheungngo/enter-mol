@@ -34,7 +34,7 @@ def test_fastapi_endpoints_and_epistemic_headers() -> None:
 
     prob_res = client.get("/api/v1/problems")
     assert prob_res.status_code == 200
-    assert len(prob_res.json()["problems"]) == 6
+    assert len(prob_res.json()["problems"]) == 16
 
     conn_res = client.get("/api/v1/connections")
     assert conn_res.status_code == 200

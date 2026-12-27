@@ -1,5 +1,6 @@
 - id: CLAIM-0001
-  statement: Boltz-2 predicts protein-ligand structure and binding affinity simultaneously at ~1000x the speed of physics-based FEP under an MIT license.
+  statement: Boltz-2 predicts protein-ligand structure and binding affinity simultaneously at ~1000x the speed of
+    physics-based FEP under an MIT license.
   claim_type: capability_and_efficiency
   paper_id: PAPER-0002
   passage_id: PAPER-0002-P1
@@ -10,13 +11,14 @@
   metric_unit: normalized_pass_rate
   evidence_class: AUTHOR_REPORTED
   independent_validation: pending
-  contradicting_evidence: [CLAIM-0002]
+  contradicting_evidence:
+  - CLAIM-0002
   limitations:
-    - June 1, 2023 training cutoff requires post-2023 homology filtering
-    - Continuous log10(IC50) and binary binder heads have distinct applicability regimes
-
+  - June 1, 2023 training cutoff requires post-2023 homology filtering
+  - Continuous log10(IC50) and binary binder heads have distinct applicability regimes
 - id: CLAIM-0002
-  statement: Independent late-2026 evaluations find co-folding pose accuracy drops substantially on truly novel chemotypes and single-frame poses omitting explicit water often drift out within 20-40 ns of MD.
+  statement: Independent late-2026 evaluations find co-folding pose accuracy drops substantially on truly novel
+    chemotypes and single-frame poses omitting explicit water often drift out within 20-40 ns of MD.
   claim_type: independent_limitation_audit
   paper_id: PAPER-0012
   passage_id: PAPER-0012-P1
@@ -27,22 +29,24 @@
   metric_unit: normalized_pass_rate
   evidence_class: REPRODUCED
   independent_validation: reproduced
-  contradicting_evidence: [CLAIM-0001]
+  contradicting_evidence:
+  - CLAIM-0001
   limitations:
-    - Rankings remain sensitive to evaluation subset composition and MSA depth
-
+  - Rankings remain sensitive to evaluation subset composition and MSA depth
 - id: CLAIM-0003
-  statement: High ipTM measures structural plausibility of a predicted complex rather than binding specificity or quantitative dissociation constant Kd.
+  statement: High ipTM measures structural plausibility of a predicted complex rather than binding specificity or
+    quantitative dissociation constant Kd.
   claim_type: methodological_separation
   paper_id: PAPER-0012
   passage_id: PAPER-0012-P1
   location: Section 4 & BindCraft Discussion
   evidence_class: REPRODUCED
   independent_validation: reproduced
-  supporting_evidence: [CLAIM-0006]
-
+  supporting_evidence:
+  - CLAIM-0006
 - id: CLAIM-0004
-  statement: Coordinate RMSD and internal confidence scores fail to guarantee PoseBusters steric and stereochemical validity without explicit physical checks.
+  statement: Coordinate RMSD and internal confidence scores fail to guarantee PoseBusters steric and stereochemical
+    validity without explicit physical checks.
   claim_type: physical_validity
   paper_id: PAPER-0011
   passage_id: PAPER-0011-P1
@@ -50,9 +54,9 @@
   dataset_id: DATASET-POSEBUSTERS
   evidence_class: REPRODUCED
   independent_validation: reproduced
-
 - id: CLAIM-0005
-  statement: RFdiffusion3 unifies all-atom protein, DNA, oligomer, and enzyme active-site scaffolding while running ~10x faster than RFdiffusion2 across 41 enzyme tasks.
+  statement: RFdiffusion3 unifies all-atom protein, DNA, oligomer, and enzyme active-site scaffolding while running
+    ~10x faster than RFdiffusion2 across 41 enzyme tasks.
   claim_type: generative_performance
   paper_id: PAPER-0005
   passage_id: PAPER-0005-P1
@@ -60,9 +64,9 @@
   model_id: MODEL-RFDIFFUSION3
   evidence_class: AUTHOR_REPORTED
   independent_validation: pending
-
 - id: CLAIM-0006
-  statement: BindCraft achieves 10-100% one-shot experimental nanomolar binder hit rates across 12 diverse targets by backpropagating through AF2-Multimer weights.
+  statement: BindCraft achieves 10-100% one-shot experimental nanomolar binder hit rates across 12 diverse targets
+    by backpropagating through AF2-Multimer weights.
   claim_type: experimental_validation
   paper_id: PAPER-0006
   passage_id: PAPER-0006-P1
@@ -70,9 +74,9 @@
   model_id: MODEL-BINDCRAFT
   evidence_class: MEASURED
   independent_validation: reproduced
-
 - id: CLAIM-0007
-  statement: MACE-OFF23(M) reproduces DFT geometries within ~0.025 A and crystal lattice enthalpies within 1.8 kcal/mol MAE for neutral organic molecules.
+  statement: MACE-OFF23(M) reproduces DFT geometries within ~0.025 A and crystal lattice enthalpies within 1.8 kcal/mol
+    MAE for neutral organic molecules.
   claim_type: potential_accuracy
   paper_id: PAPER-0008
   passage_id: PAPER-0008-P1
@@ -85,10 +89,10 @@
   evidence_class: REPRODUCED
   independent_validation: reproduced
   limitations:
-    - Neutral 10-element organic domain only; lacks explicit long-range polarizable electrostatics
-
+  - Neutral 10-element organic domain only; lacks explicit long-range polarizable electrostatics
 - id: CLAIM-0008
-  statement: AIMNet2-macro achieves 0.78 kcal/mol RMSE and exact conformer rank ordering across six cyclosporine A macrocyclic conformers after continual training on <25,000 conformers.
+  statement: AIMNet2-macro achieves 0.78 kcal/mol RMSE and exact conformer rank ordering across six cyclosporine
+    A macrocyclic conformers after continual training on <25,000 conformers.
   claim_type: potential_accuracy
   paper_id: PAPER-0009
   passage_id: PAPER-0009-P1
@@ -100,9 +104,9 @@
   metric_unit: kcal/mol
   evidence_class: AUTHOR_REPORTED
   independent_validation: pending
-
 - id: CLAIM-0009
-  statement: TxGemma matches or surpasses best-in-class models on 50 of 66 TDC tasks (beating specialist models on 26), whereas TxGemma-Chat trades raw predictive performance for conversational explanations.
+  statement: TxGemma matches or surpasses best-in-class models on 50 of 66 TDC tasks (beating specialist models
+    on 26), whereas TxGemma-Chat trades raw predictive performance for conversational explanations.
   claim_type: benchmark_comparison
   paper_id: PAPER-0010
   passage_id: PAPER-0010-P1
@@ -112,10 +116,10 @@
   evidence_class: AUTHOR_REPORTED
   independent_validation: pending
   limitations:
-    - Conversational explanations are inferred rationales, not mechanistic proofs (SEP-007)
-
+  - Conversational explanations are inferred rationales, not mechanistic proofs (SEP-007)
 - id: CLAIM-0010
-  statement: RxnFlow v2 combines reaction-template GFlowNets with building-block compatibility constraints to identify wet-lab validated SLC1A5 lead compounds.
+  statement: RxnFlow v2 combines reaction-template GFlowNets with building-block compatibility constraints to identify
+    wet-lab validated SLC1A5 lead compounds.
   claim_type: synthesis_aware_generation
   paper_id: PAPER-0007
   passage_id: PAPER-0007-P1
@@ -123,3 +127,192 @@
   model_id: MODEL-RXNFLOW-V2
   evidence_class: AUTHOR_REPORTED
   independent_validation: pending
+- id: CLAIM-0101
+  version: 1
+  subject: MODEL-UMA-S-1P2P1
+  predicate: periodic_lattice_energy_mae
+  host_id: HOST-0002
+  statement: UMA-S reports <= 3 kJ/mol lattice energy accuracy on OMC25 molecular crystals under author evaluation,
+    while independent cross-domain reproduction and FAIR Chemistry License v1 commercial clearance remain separate.
+  claim_type: atomistic_model_card_claim
+  paper_id: PAPER-0101
+  passage_id: PAPER-0101-P1
+  location: Model Registry & OMC25 Section
+  dataset_id: DATASET-OMC25
+  model_id: MODEL-UMA-S-1P2P1
+  metric_name: lattice_energy_mae
+  metric_value: 3.0
+  metric_unit: kJ/mol
+  evidence_class: AUTHOR_REPORTED
+  independent_validation: pending
+  experimental_validation: not_established
+  assumptions:
+  - Reference calculations use identical periodic PBE-D3 conventions.
+  - Evaluation belongs strictly to the registered OMC25 split.
+  explicitly_refused:
+  - Universal accuracy across all chemical domains (SEP-018).
+  - Experimental calorimetric confirmation (SEP-017).
+  - Unrestricted MIT-equivalent commercial licensing (SEP-009).
+  evidence_vector:
+    provenance_completeness: SUPPORTED
+    computational_reproducibility: PARTIAL
+    independent_reproduction: UNKNOWN
+    experimental_support: UNSUPPORTED
+    generalization_evidence: PARTIAL
+    uncertainty_characterization: UNKNOWN
+  limitations:
+  - FAIR Chemistry License v1 contains geographic and acceptable-use restrictions.
+- id: CLAIM-0102
+  version: 1
+  subject: MODEL-BIOEMU-2
+  predicate: all_atom_ensemble_sampling_semantics
+  host_id: HOST-0004
+  statement: BioEmu-2 (~500M parameters, MIT license, Oct 2026) samples all-atom Cartesian conformational ensembles
+    for multi-chain complexes, ligands, and nucleic acids, but raw sample frequencies are uncalibrated and unordered.
+  claim_type: ensemble_semantics_boundary
+  paper_id: PAPER-0103
+  passage_id: PAPER-0103-P1
+  location: MODEL_CARD.md Known Limitations
+  model_id: MODEL-BIOEMU-2
+  evidence_class: AUTHOR_REPORTED
+  independent_validation: unknown
+  experimental_validation: not_established
+  assumptions:
+  - Sufficient MSA depth and <10k token complex size.
+  explicitly_refused:
+  - Calibrated Boltzmann state probabilities (SEP-012).
+  - Time-ordered MD trajectories or kinetic rates (SEP-013, SEP-014).
+  - Quantitative ligand binding-affinity prediction.
+  evidence_vector:
+    provenance_completeness: SUPPORTED
+    computational_reproducibility: SUPPORTED
+    independent_reproduction: UNKNOWN
+    experimental_support: UNSUPPORTED
+    generalization_evidence: PARTIAL
+    uncertainty_characterization: PARTIAL
+  limitations:
+  - Upstream inference requires Linux + NVIDIA GPU (>=80 GB A100 tested).
+- id: CLAIM-0103
+  version: 1
+  subject: MODEL-BIOEMU-V1
+  predicate: md_reweighted_boltzmann_recovery
+  host_id: HOST-0004
+  statement: Seeding short unbiased all-atom MD from BioEmu monomer cluster centers with statistical mechanical
+    reweighting recovers kinase DFG rotamer population shifts faster than unseeded MD.
+  claim_type: hybrid_simulation_protocol
+  paper_id: PAPER-0104
+  passage_id: PAPER-0104-P1
+  location: JCIM 2026, 66(12), 7168-7178
+  model_id: MODEL-BIOEMU-V1
+  evidence_class: COMPUTATIONALLY_REPRODUCED
+  independent_validation: pending
+  experimental_validation: partial
+  evidence_vector:
+    provenance_completeness: SUPPORTED
+    computational_reproducibility: SUPPORTED
+    independent_reproduction: PARTIAL
+    experimental_support: PARTIAL
+    generalization_evidence: PARTIAL
+    uncertainty_characterization: SUPPORTED
+  limitations:
+  - Monomer-seeded protocol remains subject to Amber/GROMACS force-field approximations.
+- id: CLAIM-0104
+  version: 1
+  subject: MODEL-ETHER0-24B
+  predicate: rlvr_chemical_reasoning_efficiency
+  host_id: HOST-0005
+  statement: ether0 (24B, Apache-2.0) trained via RLVR across 375 chemistry subtasks generates syntactically valid
+    constrained SMILES and 1-step retrosynthetic proposals while omitting 3D conformational physics.
+  claim_type: chemical_reasoning_benchmark
+  paper_id: PAPER-0105
+  passage_id: PAPER-0105-P1
+  location: arXiv:2506.17238 Sections 2-4
+  dataset_id: DATASET-ETHER0-BENCH
+  model_id: MODEL-ETHER0-24B
+  evidence_class: AUTHOR_REPORTED
+  independent_validation: pending
+  explicitly_refused:
+  - Wet-lab synthetic yield guarantee (SEP-010, SEP-026).
+  - Mechanistic proof from chain-of-thought reasoning traces (SEP-025).
+  evidence_vector:
+    provenance_completeness: SUPPORTED
+    computational_reproducibility: SUPPORTED
+    independent_reproduction: UNKNOWN
+    experimental_support: UNSUPPORTED
+    generalization_evidence: PARTIAL
+    uncertainty_characterization: UNKNOWN
+- id: CLAIM-0105
+  version: 1
+  subject: DATASET-TAHOE-100M
+  predicate: single_cell_chemical_perturbation_atlas
+  host_id: HOST-CELL-TAHOE-V1
+  statement: Tahoe-100M maps >100M single-cell transcriptomes across 50 cancer cell lines and >1,100 small molecules
+    to train perturbation predictors such as State, without establishing clinical efficacy or primary normal-tissue
+    transfer.
+  claim_type: cellular_perturbation_atlas
+  paper_id: PAPER-0106
+  passage_id: PAPER-0106-P1
+  location: Cell 2026-09-17
+  dataset_id: DATASET-TAHOE-100M
+  model_id: MODEL-STATE-V1
+  evidence_class: MEASURED
+  independent_validation: pending
+  experimental_validation: established
+  explicitly_refused:
+  - Clinical effectiveness (SEP-030)
+  - Universal cell-context generalization (SEP-032)
+  evidence_vector:
+    provenance_completeness: SUPPORTED
+    computational_reproducibility: SUPPORTED
+    independent_reproduction: PARTIAL
+    experimental_support: SUPPORTED
+    generalization_evidence: PARTIAL
+    uncertainty_characterization: PARTIAL
+- id: CLAIM-0106
+  version: 1
+  subject: DATASET-ARC-VCC-2026
+  predicate: cell_eval2_zero_shot_crispri_protocol
+  host_id: HOST-CELL-VCC-2026
+  statement: Arc Virtual Cell Challenge 2026 (cell-eval2) benchmarks zero-shot CRISPRi knockdown prediction in six
+    unseen 10x Flex cell lines using a distinct metric profile from 2025 cell-eval.
+  claim_type: benchmark_protocol_separation
+  paper_id: PAPER-0107
+  passage_id: PAPER-0107-P1
+  location: VCC 2026 Specification
+  dataset_id: DATASET-ARC-VCC-2026
+  evidence_class: REPRODUCED
+  independent_validation: reproduced
+  explicitly_refused:
+  - Automatic chemical small-molecule perturbation transfer (SEP-031)
+  evidence_vector:
+    provenance_completeness: SUPPORTED
+    computational_reproducibility: SUPPORTED
+    independent_reproduction: SUPPORTED
+    experimental_support: SUPPORTED
+    generalization_evidence: SUPPORTED
+    uncertainty_characterization: SUPPORTED
+- id: CLAIM-0107
+  version: 1
+  subject: MODEL-CHAI-2
+  predicate: enterprise_closed_antibody_claims
+  statement: Commercial de novo antibody capability announcements for closed checkpoints (Chai-2, Chai-3, IsoDDE)
+    remain PENDING_SOURCE_VERIFICATION until primary evaluation denominators, cutoffs, and independent reproductions
+    are registered.
+  claim_type: unverified_commercial_claim_quarantine
+  paper_id: PAPER-0004
+  passage_id: PAPER-0004-P1
+  location: Enterprise Release Notes Audit
+  model_id: MODEL-CHAI-2
+  missing_reason: NOT_INDEPENDENTLY_EVALUATED
+  evidence_class: PENDING_SOURCE_VERIFICATION
+  independent_validation: unknown
+  explicitly_refused:
+  - Public open-weight availability (SEP-023)
+  - Clean leakage certification without manifest (SEP-034)
+  evidence_vector:
+    provenance_completeness: PARTIAL
+    computational_reproducibility: UNSUPPORTED
+    independent_reproduction: UNSUPPORTED
+    experimental_support: UNKNOWN
+    generalization_evidence: UNKNOWN
+    uncertainty_characterization: UNKNOWN

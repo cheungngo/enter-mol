@@ -1,0 +1,103 @@
+- id: BRIDGE-0001
+  title: Computational Multi-Model Agreement to Experimental Binding Confirmation
+  source_claim_type: COMPUTATIONAL_MODEL_AGREEMENT
+  destination_claim_type: EXPERIMENTAL_CONFIRMATION
+  host_id: HOST-0003
+  requirements:
+  - id: REQ-INDEP-EXP-ASSAY
+    description: Independent wet-lab binding measurement (SPR, ITC, or BLI) on the registered host.
+    status: UNKNOWN
+  - id: REQ-SHARED-LINEAGE-CLEAR
+    description: Absence of shared training/distillation lineage inflation across concordant models.
+    status: FAILED
+  witness_ids:
+  - CLAIM-0003
+  - CLAIM-0004
+  falsifier_ids:
+  - CLAIM-0002
+  held_fixed:
+  - Registered model outputs
+  - Registered benchmark conditions
+  asserted:
+  - Computational structural concordance has been observed across co-folding runs.
+  explicitly_refused:
+  - Experimental binding confirmation
+  - Biological mechanism
+  - Clinical effectiveness
+  independent_review: false
+  bar_increment: 0
+- id: BRIDGE-0002
+  title: Generative Ensemble Sample Frequency to Calibrated Boltzmann Equilibrium Population
+  source_claim_type: RAW_ENSEMBLE_SAMPLING_FREQUENCY
+  destination_claim_type: CALIBRATED_BOLTZMANN_POPULATION
+  host_id: HOST-0004
+  requirements:
+  - id: REQ-STAT-MECH-REWEIGHT
+    description: Unbiased MD + statistical mechanical reweighting (MSM/SFA/MBAR) on explicit-solvent force field.
+    status: UNKNOWN
+  - id: REQ-SPECTROSCOPIC-ANCHOR
+    description: Experimental NMR/smFRET/HDX population validation.
+    status: UNKNOWN
+  witness_ids:
+  - PAPER-0103
+  - PAPER-0104
+  falsifier_ids: []
+  held_fixed:
+  - BioEmu-2 reverse-diffusion Cartesian samples
+  asserted:
+  - Plausible alternative conformational states are sampled.
+  explicitly_refused:
+  - Direct thermodynamic free energy Delta G from raw frame counts (SEP-012)
+  - Kinetic transition rates k_on/k_off (SEP-013/014)
+  independent_review: false
+  bar_increment: 0
+- id: BRIDGE-0003
+  title: CRISPRi Genetic Perturbation Score to Small-Molecule Drug Response Generalization
+  source_claim_type: GENETIC_PERTURBATION_BENCHMARK_SCORE
+  destination_claim_type: CHEMICAL_PERTURBATION_GENERALIZATION
+  host_id: HOST-CELL-VCC-2026
+  requirements:
+  - id: REQ-POLYPHARMACOLOGY-MAP
+    description: Validated off-target polypharmacology, permeability, and residence-time equivalence.
+    status: FAILED
+  - id: REQ-MATCHED-CHEM-BENCHMARK
+    description: Independent dose-response chemical perturbation evaluation on unseen cell contexts.
+    status: UNKNOWN
+  witness_ids:
+  - PAPER-0106
+  - PAPER-0107
+  falsifier_ids: []
+  held_fixed:
+  - cell-eval2 zero-shot CRISPRi 10x Flex evaluation
+  asserted:
+  - Genetic knockdown transcriptional transfer is measured in unseen lines.
+  explicitly_refused:
+  - Small-molecule dose-response generalization (SEP-031)
+  - In vivo clinical efficacy (SEP-030)
+  independent_review: false
+  bar_increment: 0
+- id: BRIDGE-0004
+  title: DFT Reference Potential Parity to Experimental Condensed-Phase Calorimetry
+  source_claim_type: MLIP_TO_DFT_ENERGY_PARITY
+  destination_claim_type: EXPERIMENTAL_CONDENSED_PHASE_THERMODYNAMICS
+  host_id: HOST-0001
+  requirements:
+  - id: REQ-SOLVATION-ENTROPY
+    description: Explicit condensed-phase free-energy sampling including anharmonic & solvent reorganization entropy.
+    status: UNKNOWN
+  - id: REQ-CALORIMETRIC-BENCHMARK
+    description: Experimental ITC or sublimation enthalpy comparison.
+    status: UNKNOWN
+  witness_ids:
+  - PAPER-0008
+  - PAPER-0101
+  falsifier_ids: []
+  held_fixed:
+  - Registered level-of-theory DFT single-point energies
+  asserted:
+  - MLIP approximates the chosen DFT functional within domain.
+  explicitly_refused:
+  - Exact experimental calorimetry (SEP-017)
+  - Universal validity across functionals/elements (SEP-018/019)
+  independent_review: false
+  bar_increment: 0

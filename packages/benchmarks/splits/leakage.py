@@ -47,7 +47,8 @@ def audit_dataset_leakage(
         if sc != "ACYCLIC" and sc in train_scaffolds:
             scaffold_leaks += 1
         tfp = circular_fingerprint(tm)
-        max_sim = max((tanimoto_similarity(tfp, tr_fp) for tr_fp in train_fps), default=0.0)
+        sims = [tanimoto_similarity(tfp, tr_fp) for tr_fp in train_fps]
+        max_sim = max(sims) if sims else -1.0
         if max_sim >= tanimoto_threshold:
             tanimoto_leaks += 1
 

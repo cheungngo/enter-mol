@@ -1,96 +1,419 @@
 - id: PROBLEM-001
   title: Generalization to unfamiliar chemical scaffolds
-  question: How reliably do current molecular co-folding and affinity models extrapolate beyond training chemotypes and temporal PDB cutoffs?
+  question: How reliably do current molecular co-folding and affinity models extrapolate beyond training chemotypes
+    and temporal PDB cutoffs?
   domain: structural_and_chemical_generalization
   is_solved: false
   bars:
-    - label: Known-like ligand pose recovery
-      segments: [FILLED, FILLED, FILLED, EMPTY]
-      evidence_refs: [PAPER-0001, PAPER-0002, PAPER-0003]
-    - label: Post-cutoff novel chemotype affinity ranking
-      segments: [FILLED, MUTED, EMPTY, EMPTY]
-      evidence_refs: [PAPER-0012]
-      notes: Preprint single-split benchmarks recorded as MUTED pending multi-lab blinded holdouts.
+  - label: Known-like ligand pose recovery
+    segments:
+    - FILLED
+    - FILLED
+    - FILLED
+    - EMPTY
+    evidence_refs:
+    - PAPER-0001
+    - PAPER-0002
+    - PAPER-0003
+  - label: Post-cutoff novel chemotype affinity ranking
+    segments:
+    - FILLED
+    - MUTED
+    - EMPTY
+    - EMPTY
+    evidence_refs:
+    - PAPER-0012
+    notes: Preprint single-split benchmarks recorded as MUTED pending multi-lab blinded holdouts.
   explicit_non_claims:
-    - High pass rates on pre-2023 PDB complexes do not close novel-chemotype generalization.
-  related_hypotheses: [HYP-0002]
-
+  - High pass rates on pre-2023 PDB complexes do not close novel-chemotype generalization.
+  related_hypotheses:
+  - HYP-0002
 - id: PROBLEM-002
   title: Confidence versus physical validity
-  question: Can co-folding models eliminate high-confidence poses that violate steric, bond-length, chiral, or explicit-water stability constraints?
+  question: Can co-folding models eliminate high-confidence poses that violate steric, bond-length, chiral, or explicit-water
+    stability constraints?
   domain: structural_intelligence
   is_solved: false
   bars:
-    - label: PoseBusters static clash auditing & potential steering
-      segments: [FILLED, FILLED, MUTED, EMPTY]
-      evidence_refs: [PAPER-0002, PAPER-0011]
-    - label: Explicit-water dynamic pocket retention
-      segments: [FILLED, EMPTY, EMPTY]
-      evidence_refs: [PAPER-0012]
+  - label: PoseBusters static clash auditing & potential steering
+    segments:
+    - FILLED
+    - FILLED
+    - MUTED
+    - EMPTY
+    evidence_refs:
+    - PAPER-0002
+    - PAPER-0011
+  - label: Explicit-water dynamic pocket retention
+    segments:
+    - FILLED
+    - EMPTY
+    - EMPTY
+    evidence_refs:
+    - PAPER-0012
   explicit_non_claims:
-    - High ipTM is not evidence of steric validity or binding specificity.
-  related_hypotheses: [HYP-0001]
-
+  - High ipTM is not evidence of steric validity or binding specificity.
+  related_hypotheses:
+  - HYP-0001
 - id: PROBLEM-003
   title: Transferability of machine-learning potentials
-  question: How does MLIP accuracy change across charged species, long-range polarizable environments, metalloenzymes, and condensed-phase solvation?
+  question: How does MLIP accuracy change across charged species, long-range polarizable environments, metalloenzymes,
+    and condensed-phase solvation?
   domain: physical_intelligence
   is_solved: false
   bars:
-    - label: Neutral organic & continual macrocycle conformers
-      segments: [FILLED, FILLED, MUTED, EMPTY]
-      evidence_refs: [PAPER-0008, PAPER-0009]
-    - label: Long-range polarizable protein-ligand explicit-solvent FEP
-      segments: [MUTED, EMPTY, EMPTY]
-      evidence_refs: [PAPER-0008]
+  - label: Neutral organic & continual macrocycle conformers
+    segments:
+    - FILLED
+    - FILLED
+    - MUTED
+    - EMPTY
+    evidence_refs:
+    - PAPER-0008
+    - PAPER-0009
+  - label: Long-range polarizable protein-ligand explicit-solvent FEP
+    segments:
+    - MUTED
+    - EMPTY
+    - EMPTY
+    evidence_refs:
+    - PAPER-0008
   explicit_non_claims:
-    - Gas-phase DFT conformer parity does not establish condensed-phase binding free energy accuracy.
-  related_hypotheses: [HYP-0003]
-
+  - Gas-phase DFT conformer parity does not establish condensed-phase binding free energy accuracy.
+  related_hypotheses:
+  - HYP-0003
 - id: PROBLEM-004
   title: Therapeutic language-model reliability
-  question: Do therapeutic LLM predictions calibrate across prospective chemical series, and do generated explanations correspond to true biological mechanisms?
+  question: Do therapeutic LLM predictions calibrate across prospective chemical series, and do generated explanations
+    correspond to true biological mechanisms?
   domain: therapeutic_intelligence
   is_solved: false
   bars:
-    - label: Multi-task TDC retrospective parity
-      segments: [FILLED, FILLED, EMPTY]
-      evidence_refs: [PAPER-0010]
-    - label: Prospective causal mechanism verification
-      segments: [MUTED, EMPTY, EMPTY]
-      evidence_refs: [PAPER-0010]
+  - label: Multi-task TDC retrospective parity
+    segments:
+    - FILLED
+    - FILLED
+    - EMPTY
+    evidence_refs:
+    - PAPER-0010
+  - label: Prospective causal mechanism verification
+    segments:
+    - MUTED
+    - EMPTY
+    - EMPTY
+    evidence_refs:
+    - PAPER-0010
   explicit_non_claims:
-    - Conversational TxGemma-Chat output is never counted as mechanistic validation (SEP-007).
-  related_hypotheses: [HYP-0004]
-
+  - Conversational TxGemma-Chat output is never counted as mechanistic validation (SEP-007).
+  related_hypotheses:
+  - HYP-0004
 - id: PROBLEM-005
   title: Benchmark contamination
-  question: How much apparent 2024-2026 molecular AI progress derives from scaffold, sequence, or temporal cutoff overlap between training and test sets?
+  question: How much apparent 2024-2026 molecular AI progress derives from scaffold, sequence, or temporal cutoff
+    overlap between training and test sets?
   domain: benchmark_intelligence
   is_solved: false
   bars:
-    - label: Automated cutoff & scaffold leakage detection
-      segments: [FILLED, FILLED, EMPTY]
-      evidence_refs: [PAPER-0011, PAPER-0012]
-    - label: Standardized zero-leakage federated blind evaluation
-      segments: [MUTED, EMPTY, EMPTY]
-      evidence_refs: [PAPER-0003, PAPER-0012]
+  - label: Automated cutoff & scaffold leakage detection
+    segments:
+    - FILLED
+    - FILLED
+    - EMPTY
+    evidence_refs:
+    - PAPER-0011
+    - PAPER-0012
+  - label: Standardized zero-leakage federated blind evaluation
+    segments:
+    - MUTED
+    - EMPTY
+    - EMPTY
+    evidence_refs:
+    - PAPER-0003
+    - PAPER-0012
   explicit_non_claims:
-    - Leaderboard rankings across mismatched June 2023 vs June 2025 cutoffs are non-comparable.
-  related_hypotheses: [HYP-0002]
-
+  - Leaderboard rankings across mismatched June 2023 vs June 2025 cutoffs are non-comparable.
+  related_hypotheses:
+  - HYP-0002
 - id: PROBLEM-006
   title: Reproducibility of published performance
-  question: What fraction of reported molecular foundation model claims can be independently recovered using publicly released code, weights, and data?
+  question: What fraction of reported molecular foundation model claims can be independently recovered using publicly
+    released code, weights, and data?
   domain: provenance_and_reproducibility
   is_solved: false
   bars:
-    - label: Open-weight permissive model releases (MIT / Apache-2.0)
-      segments: [FILLED, FILLED, EMPTY]
-      evidence_refs: [PAPER-0002, PAPER-0003, PAPER-0005]
-    - label: Bit-reproducible training corpus & independent lab replication
-      segments: [FILLED, MUTED, EMPTY, EMPTY]
-      evidence_refs: [PAPER-0012]
+  - label: Open-weight permissive model releases (MIT / Apache-2.0)
+    segments:
+    - FILLED
+    - FILLED
+    - EMPTY
+    evidence_refs:
+    - PAPER-0002
+    - PAPER-0003
+    - PAPER-0005
+  - label: Bit-reproducible training corpus & independent lab replication
+    segments:
+    - FILLED
+    - MUTED
+    - EMPTY
+    - EMPTY
+    evidence_refs:
+    - PAPER-0012
   explicit_non_claims:
-    - Open-source inference code with closed or non-commercial weights does not close commercial reproducibility.
+  - Open-source inference code with closed or non-commercial weights does not close commercial reproducibility.
   related_hypotheses: []
+- id: PROBLEM-007
+  title: Experimental calibration of generative conformational ensembles
+  question: When is a generative biomolecular ensemble statistic experimentally calibrated rather than an uncalibrated
+    sampler artifact?
+  domain: conformational_ensembles
+  is_solved: false
+  bars:
+  - label: Monomer & all-atom ensemble artifact schema + semantics locks
+    segments:
+    - FILLED
+    - FILLED
+    - MUTED
+    - EMPTY
+    evidence_refs:
+    - PAPER-0102
+    - PAPER-0103
+  - label: MD reweighting & NMR/smFRET/HDX population calibration
+    segments:
+    - FILLED
+    - MUTED
+    - EMPTY
+    - EMPTY
+    evidence_refs:
+    - PAPER-0104
+  explicit_non_claims:
+  - Raw BioEmu-2 sample counts never establish Boltzmann populations (SEP-012).
+  related_hypotheses:
+  - HYP-0008
+- id: PROBLEM-008
+  title: Cross-domain accuracy of universal atomistic models
+  question: Can a universal atomistic foundation model maintain chemical accuracy across organic molecules, molecular
+    crystals, catalysis, and charged condensed phases under compatible hosts?
+  domain: universal_atomistic_physics
+  is_solved: false
+  bars:
+  - label: Multi-dataset DFT pretraining & level-of-theory host binding
+    segments:
+    - FILLED
+    - FILLED
+    - EMPTY
+    evidence_refs:
+    - PAPER-0008
+    - PAPER-0101
+  - label: Independent cross-domain calorimetric & reactive validation
+    segments:
+    - MUTED
+    - EMPTY
+    - EMPTY
+    evidence_refs:
+    - PAPER-0101
+  explicit_non_claims:
+  - Low MAE on one DFT functional does not transfer across incompatible levels of theory (SEP-018/019).
+  related_hypotheses:
+  - HYP-0003
+- id: PROBLEM-009
+  title: Comparability of generative binder and antibody success rates
+  question: When are reported de novo binder and antibody experimental hit percentages statistically comparable
+    across publications?
+  domain: generative_design_evaluation
+  is_solved: false
+  bars:
+  - label: Denominator taxonomy (generated vs filtered vs expressed)
+    segments:
+    - FILLED
+    - MUTED
+    - EMPTY
+    evidence_refs:
+    - PAPER-0005
+    - PAPER-0006
+  - label: Blinded shared-target open-weight head-to-head wet-lab trials
+    segments:
+    - EMPTY
+    - EMPTY
+    - EMPTY
+    evidence_refs: []
+  explicit_non_claims:
+  - Percentages over pre-filtered top-10 picks are incomparable with unfiltered one-shot denominators (SEP-022).
+  related_hypotheses: []
+- id: PROBLEM-010
+  title: Out-of-benchmark transfer of RLVR chemical reasoning
+  question: When does verifiable-reward chemical reasoning accuracy transfer beyond held-out SMILES tasks to real
+    laboratory synthesis and multi-parameter optimization?
+  domain: chemical_reasoning
+  is_solved: false
+  bars:
+  - label: RLVR syntactic & formula/retrosynthesis benchmark verification
+    segments:
+    - FILLED
+    - MUTED
+    - EMPTY
+    evidence_refs:
+    - PAPER-0105
+  - label: Prospective wet-lab synthesis & activity-cliff validation
+    segments:
+    - EMPTY
+    - EMPTY
+    - EMPTY
+    evidence_refs: []
+  explicit_non_claims:
+  - Satisfying an RLVR reward verifier is not empirical chemical truth (SEP-024).
+  related_hypotheses:
+  - HYP-0004
+- id: PROBLEM-011
+  title: Cross-context generalization of virtual cell perturbation models
+  question: What cellular benchmark evidence supports zero-shot perturbation transfer across unseen cell lineages,
+    modalities (CRISPRi vs small molecule), and primary human tissues?
+  domain: cellular_intelligence
+  is_solved: false
+  bars:
+  - label: 100M-cell oncology chemical atlas & unseen-line CRISPRi benchmarks
+    segments:
+    - FILLED
+    - FILLED
+    - MUTED
+    - EMPTY
+    evidence_refs:
+    - PAPER-0106
+    - PAPER-0107
+  - label: Primary non-oncology human tissue & clinical translation bridge
+    segments:
+    - EMPTY
+    - EMPTY
+    - EMPTY
+    evidence_refs: []
+  explicit_non_claims:
+  - CRISPRi cell-eval2 performance does not establish small-molecule drug generalization (SEP-031).
+  related_hypotheses:
+  - HYP-0008
+- id: PROBLEM-012
+  title: Model ranking stability under stricter leakage controls
+  question: Can molecular model rankings remain stable when restricted to common temporal post-cutoff, pocket-disjoint,
+    and cold-scaffold evaluation cohorts?
+  domain: benchmark_intelligence
+  is_solved: false
+  bars:
+  - label: Evaluation definition, dataset identity & temporal metadata audited
+    segments:
+    - FILLED
+    - FILLED
+    - FILLED
+    - EMPTY
+    evidence_refs:
+    - PAPER-0012
+    - PAPER-0108
+  - label: Shared lineage audit, common cohorts & external replication
+    segments:
+    - MUTED
+    - EMPTY
+    - EMPTY
+    - EMPTY
+    evidence_refs:
+    - PAPER-0108
+  explicit_non_claims:
+  - Unqualified global '#1 model' leaderboards across mismatched cutoffs are scientifically inadmissible.
+  related_hypotheses:
+  - HYP-0006
+- id: PROBLEM-013
+  title: Representation-induced molecular non-identifiability
+  question: Which physical, pharmacological, and dynamical properties are mathematically unidentifiable from a given
+    molecular or structural representation?
+  domain: identifiability
+  is_solved: false
+  bars:
+  - label: Exact fibre diameter & minimax lower-bound certificates
+    segments:
+    - FILLED
+    - FILLED
+    - EMPTY
+    evidence_refs:
+    - PAPER-0011
+    - PAPER-0012
+  - label: Interval-certified multi-assay representation sufficiency atlas
+    segments:
+    - MUTED
+    - EMPTY
+    - EMPTY
+    evidence_refs: []
+  explicit_non_claims:
+  - Zero observed collisions in a small sample do not prove global representation sufficiency.
+  related_hypotheses:
+  - HYP-0005
+- id: PROBLEM-014
+  title: Shared model and dataset lineage non-independence
+  question: When does shared training data, AF2/AF3 distillation, or benchmark ancestry invalidate statistical independence
+    across concordant models?
+  domain: evidence_calculus
+  is_solved: false
+  bars:
+  - label: Typed SHARED_LINEAGE & MODEL_DEPENDENCY graph tracking
+    segments:
+    - FILLED
+    - MUTED
+    - EMPTY
+    evidence_refs:
+    - PAPER-0003
+    - PAPER-0012
+  - label: Empirical cross-checkpoint residual covariance estimation
+    segments:
+    - EMPTY
+    - EMPTY
+    - EMPTY
+    evidence_refs: []
+  explicit_non_claims:
+  - Agreement between two models trained on overlapping PDB snapshots is not independent replication (SEP-036).
+  related_hypotheses:
+  - HYP-0007
+- id: PROBLEM-015
+  title: Sufficient evidence for a declared Context of Use
+  question: What non-compensatory provenance, uncertainty, leakage, and validation evidence is sufficient for a
+    declared research or regulatory Context of Use?
+  domain: credibility_and_governance
+  is_solved: false
+  bars:
+  - label: Non-compensatory COU checklist & versioned draft guidance registry
+    segments:
+    - FILLED
+    - FILLED
+    - EMPTY
+    evidence_refs:
+    - PAPER-0108
+  - label: Prospective regulator-audited qualification case studies
+    segments:
+    - MUTED
+    - EMPTY
+    - EMPTY
+    evidence_refs:
+    - PAPER-0108
+  explicit_non_claims:
+  - Satisfying an internal evidence checklist never constitutes FDA approval or EU AI Act compliance (SEP-039).
+  related_hypotheses: []
+- id: PROBLEM-016
+  title: Invariance of scientific conclusions under representation change
+  question: Which molecular discovery conclusions survive upgrades from 1D SMILES and 2D graphs to static 3D co-folding,
+    all-atom ensembles, and explicit-solvent dynamics?
+  domain: cross_pillar_identifiability
+  is_solved: false
+  bars:
+  - label: Cross-representation fibre & conditional bridge contracts
+    segments:
+    - FILLED
+    - MUTED
+    - EMPTY
+    evidence_refs:
+    - PAPER-0012
+    - PAPER-0104
+  - label: Prospective multi-layer invariance benchmark closure
+    segments:
+    - EMPTY
+    - EMPTY
+    - EMPTY
+    evidence_refs: []
+  explicit_non_claims:
+  - Conclusions sensitive to arbitrary representation conventions remain host-bound.
+  related_hypotheses:
+  - HYP-0005
+  - HYP-0008

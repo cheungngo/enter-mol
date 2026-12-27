@@ -1,12 +1,44 @@
-# Ten Executable Scientific Separation Rules (`SEP-001`..`SEP-010`)
+# Forty Executable Scientific Separation Rules (`SEP-001`..`SEP-040`)
 
-- `SEP-001`: `Prediction != Measurement`
-- `SEP-002`: `Confidence != Accuracy` (`pLDDT` / `ipTM` != RMSD or binding specificity)
-- `SEP-003`: `Affinity estimate != Experimental affinity` (Boltz-2 continuous `log10(IC50)` != binary binder probability != wet-lab $K_d$)
-- `SEP-004`: `Structural similarity != Functional equivalence`
-- `SEP-005`: `Physical validity != Biological activity`
-- `SEP-006`: `Simulation stability != Experimental validation`
-- `SEP-007`: `Generated explanation != Established mechanism`
-- `SEP-008`: `Published result != Independently reproduced result`
-- `SEP-009`: `Open-source code != Unrestricted model weights`
-- `SEP-010`: `Proposed synthetic route != Successful synthesis`
+| ID | Axiom | Source Type | Prohibited Promotion | Explanation |
+|---|---|---|---|---|
+| `SEP-001` | `Prediction != Measurement` | `MODEL_PREDICTION` | `EXPERIMENTAL_MEASUREMENT` | Model predictions must never be labeled MEASURED. |
+| `SEP-002` | `Confidence != Accuracy` | `STRUCTURAL_CONFIDENCE` | `COORDINATE_ACCURACY_OR_SPECIFICITY` | pLDDT/ipTM measure structural self-consistency, not true RMSD accuracy or binding specificity. |
+| `SEP-003` | `Affinity estimate != Experimental affinity` | `AFFINITY_HEAD_OUTPUT` | `EXPERIMENTAL_KD_IC50` | Predicted affinity and binary binding probability must remain separate from wet-lab Kd/IC50. |
+| `SEP-004` | `Structural similarity != Functional equivalence` | `STRUCTURAL_SIMILARITY` | `FUNCTIONAL_EQUIVALENCE` | High TM-score or scaffold overlap does not establish identical biological activity. |
+| `SEP-005` | `Physical validity != Biological activity` | `POSEBUSTERS_VALIDITY` | `BIOLOGICAL_ACTIVITY` | Passing PoseBusters geometry checks does not imply target binding. |
+| `SEP-006` | `Simulation stability != Experimental validation` | `MD_POSE_RETENTION` | `EXPERIMENTAL_VALIDATION` | Short-timescale MD pose retention does not substitute for experimental binding confirmation. |
+| `SEP-007` | `Generated explanation != Established mechanism` | `GENERATED_RATIONALE` | `BIOLOGICAL_MECHANISM` | Conversational LLM rationales (e.g., TxGemma-Chat) are not mechanistic evidence. |
+| `SEP-008` | `Published result != Independently reproduced result` | `AUTHOR_REPORTED` | `INDEPENDENTLY_REPRODUCED` | Author-reported claims remain distinct from independent reproductions. |
+| `SEP-009` | `Open-source code != Unrestricted model weights` | `OPEN_SOURCE_CODE` | `UNRESTRICTED_COMMERCIAL_WEIGHTS` | Permissive source-code licenses do not guarantee commercial rights to weights or outputs. |
+| `SEP-010` | `Proposed synthetic route != Successful synthesis` | `RETROSYNTHETIC_TEMPLATE` | `ISOLATED_SYNTHESIS_YIELD` | Template or retrosynthetic paths require wet-lab yield verification. |
+| `SEP-011` | `Generated conformational diversity != experimentally observed conformational diversity` | `GENERATED_ENSEMBLE` | `EXPERIMENTAL_ENSEMBLE` | Model-sampled conformers represent computational hypotheses rather than experimentally observed ensembles. |
+| `SEP-012` | `Model sampling frequency != calibrated equilibrium probability` | `RAW_SAMPLE_FREQUENCY` | `BOLTZMANN_EQUILIBRIUM_PROBABILITY` | Raw reverse-diffusion sample counts do not represent Boltzmann-calibrated thermodynamic populations. |
+| `SEP-013` | `Independent ensemble frames != time-ordered molecular dynamics` | `INDEPENDENT_ENSEMBLE_SAMPLES` | `TIME_ORDERED_TRAJECTORY` | Independently denoised ensemble samples carry no temporal ordering or trajectory continuity. |
+| `SEP-014` | `Predicted dynamical behavior != experimentally measured kinetics` | `EMULATED_DYNAMICS` | `MEASURED_KINETIC_RATE` | Simulated or emulated transitions do not establish experimental k_on, k_off, or folding rates. |
+| `SEP-015` | `A structural state observed in a model output != established biological mechanism` | `SAMPLED_STRUCTURAL_STATE` | `ESTABLISHED_ALLOSTERIC_MECHANISM` | Sampling a cryptic pocket or rotamer state computationally does not establish allosteric biological mechanism. |
+| `SEP-016` | `MLIP-predicted energy != DFT reference energy` | `MLIP_PREDICTION` | `QUANTUM_CHEMICAL_REFERENCE` | Machine-learned interatomic potential predictions remain approximations to quantum-chemical references. |
+| `SEP-017` | `DFT reference energy != experimental observation` | `DFT_COMPUTATIONAL_REFERENCE` | `EXPERIMENTAL_CALORIMETRY` | Density functional theory energies depend on functional/basis choices and are distinct from calorimetric measurements. |
+| `SEP-018` | `Low average energy error != universal domain validity` | `SUBSET_AGGREGATE_MAE` | `UNIVERSAL_CHEMICAL_VALIDITY` | Low aggregate MAE on one chemical subset does not establish accuracy on out-of-domain elements, charges, or crystals. |
+| `SEP-019` | `Agreement with one computational reference != agreement with every level of theory` | `SINGLE_THEORY_AGREEMENT` | `CROSS_FUNCTIONAL_EQUIVALENCE` | Energies and forces computed under distinct DFT functionals, basis sets, or spin conventions are non-interchangeable. |
+| `SEP-020` | `Generated design != experimentally established function` | `GENERATED_SEQUENCE_DESIGN` | `EXPERIMENTAL_BINDER_FUNCTION` | De novo generated binder or antibody sequences require wet-lab expression and binding assays. |
+| `SEP-021` | `Agreement between computational models != independent experimental verification` | `MULTI_MODEL_REFOLD_AGREEMENT` | `EXPERIMENTAL_CONFIRMATION` | Refolding a generated design in Chai-1 or AF2 provides computational cross-checking, not experimental proof. |
+| `SEP-022` | `Published success percentage != unconditional probability of success` | `CONDITIONAL_REPORTED_HIT_RATE` | `UNCONDITIONAL_SUCCESS_PROBABILITY` | Reported binder hit rates depend strictly on the evaluated denominator (generated vs filtered vs expressed). |
+| `SEP-023` | `Public research paper != publicly available checkpoint` | `PUBLISHED_DESIGN_MANUSCRIPT` | `OPEN_CHECKPOINT_WEIGHTS` | Publishing a generative design study or web demo does not imply open-weight availability. |
+| `SEP-024` | `Verifiable training reward != scientific truth` | `RLVR_REWARD_SATISFACTION` | `EMPIRICAL_CHEMICAL_TRUTH` | Passing deterministic syntactic, formula, or heuristic RL rewards does not establish real-world chemical truth. |
+| `SEP-025` | `Generated explanation != mechanistic evidence` | `CHAIN_OF_THOUGHT_TRACE` | `MECHANISTIC_EVIDENCE` | Chain-of-thought chemical reasoning traces are model narratives, not mechanistic or kinetic proof. |
+| `SEP-026` | `Syntactically valid molecular representation != experimentally validated molecular behavior` | `VALID_SMILES_OUTPUT` | `VALIDATED_MOLECULAR_BEHAVIOR` | A valence-valid SMILES satisfying formula constraints does not prove stability, synthesizability, or bioactivity. |
+| `SEP-027` | `Correct benchmark answer != unrestricted real-world generalization` | `BENCHMARK_QA_ACCURACY` | `PROSPECTIVE_DISCOVERY_VALIDITY` | High score on a held-out chemistry QA split does not establish prospective out-of-distribution discovery. |
+| `SEP-028` | `Predicted cellular response != measured cellular response` | `VIRTUAL_CELL_PREDICTION` | `MEASURED_TRANSCRIPTOME` | Virtual-cell post-perturbation expression predictions remain distinct from single-cell sequencing measurements. |
+| `SEP-029` | `Transcriptional association != established causal mechanism` | `TRANSCRIPTIONAL_SHIFT` | `CAUSAL_PATHWAY_MECHANISM` | Observed or predicted differential gene expression does not by itself isolate direct molecular target mechanism. |
+| `SEP-030` | `Cellular response != clinical effectiveness` | `IN_VITRO_CELLULAR_RESPONSE` | `CLINICAL_EFFICACY` | In vitro cancer cell-line perturbation shifts do not establish in vivo therapeutic efficacy or safety. |
+| `SEP-031` | `Genetic perturbation benchmark performance != chemical perturbation benchmark performance` | `GENETIC_PERTURBATION_BENCHMARK` | `CHEMICAL_PERTURBATION_GENERALIZATION` | CRISPRi knockdown generalization (e.g., cell-eval2) cannot automatically claim small-molecule dose-response generalization. |
+| `SEP-032` | `Performance in a registered cellular context != generalization to every cellular context` | `SEEN_CONTEXT_CELL_BENCHMARK` | `UNIVERSAL_TISSUE_TRANSFER` | Interpolation within seen cell lines does not establish zero-shot transfer to unseen lineages or primary tissues. |
+| `SEP-033` | `Post-cutoff record != guaranteed absence of training overlap` | `TEMPORAL_POST_CUTOFF_STATUS` | `ZERO_LEAKAGE_CERTIFICATION` | Releasing a PDB structure after a model's training cutoff does not exclude homologous targets or analog ligands in training. |
+| `SEP-034` | `Missing training manifest != clean training manifest` | `UNKNOWN_TRAINING_INFORMATION` | `VERIFIED_NO_LEAKAGE` | Undisclosed or unavailable training data manifests must remain UNKNOWN rather than VERIFIED_NO_LEAKAGE. |
+| `SEP-035` | `Aggregate correlation != reliable individual resolution` | `GLOBAL_BENCHMARK_CORRELATION` | `PAIRWISE_CONGENERIC_RESOLUTION` | Moderate global Pearson r (~0.62-0.66) cannot reliably resolve close congeneric analogs within 0.5 kcal/mol. |
+| `SEP-036` | `Shared model ancestry != independent evidence` | `SHARED_LINEAGE_CONCORDANCE` | `INDEPENDENT_REPLICATION` | Models sharing training corpora, teacher distillation, or AF2/AF3 architectural trunks do not supply independent evidence. |
+| `SEP-037` | `Computational reproducibility != scientific correctness` | `DETERMINISTIC_COMPUTATIONAL_RERUN` | `EMPIRICAL_SCIENTIFIC_CORRECTNESS` | Bitwise-reproducible execution of a model checkpoint verifies software determinism, not physical or biological truth. |
+| `SEP-038` | `Context-specific credibility != unrestricted credibility` | `RESEARCH_COU_CREDIBILITY` | `CLINICAL_OR_UNRESTRICTED_CREDIBILITY` | Satisfying credibility requirements for retrospective research triage never transfers automatically to clinical or regulatory decisions. |
+| `SEP-039` | `Completed evidence checklist != regulatory approval` | `COMPLETE_EVIDENCE_DOSSIER` | `REGULATORY_APPROVAL_CLAIM` | Meeting internal EnterMol dossier requirements never constitutes FDA approval, EU AI Act conformity, or clinical validation. |
+| `SEP-040` | `Interactive conjecture calculation != verified scientific discovery` | `CONJECTURE_PILOT_EVALUATION` | `VERIFIED_SCIENTIFIC_DISCOVERY` | Recalculating a mathematical conjecture pilot never increments standing problem bars or promotes evidence status. |

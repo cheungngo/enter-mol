@@ -70,4 +70,4 @@ def test_adapters_preserve_boltz_dual_heads_and_license_splits() -> None:
     assert separated["quantitative_prediction"]["evidence_class"] == "PREDICTED"
     assert separated["conversational_rationale"]["evidence_class"] == "INFERRED"
     assert separated["conversational_rationale"]["established_biological_mechanism"] is False
-    assert len(ADAPTER_CATALOG) == 9
+    assert len(ADAPTER_CATALOG) == 15

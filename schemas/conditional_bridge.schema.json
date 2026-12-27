@@ -1,0 +1,128 @@
+{
+  "$defs": {
+    "BridgeRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "status": {
+          "default": "UNKNOWN",
+          "enum": [
+            "SATISFIED",
+            "PARTIAL",
+            "FAILED",
+            "UNKNOWN"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "witness_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Witness Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "description"
+      ],
+      "title": "BridgeRequirement",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Formal conditional bridge B = (A, Z, H, P, W, F) inspired by enter.grok.me emergence bridges.",
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "source_claim_type": {
+      "title": "Source Claim Type",
+      "type": "string"
+    },
+    "destination_claim_type": {
+      "title": "Destination Claim Type",
+      "type": "string"
+    },
+    "host_id": {
+      "title": "Host Id",
+      "type": "string"
+    },
+    "requirements": {
+      "items": {
+        "$ref": "#/$defs/BridgeRequirement"
+      },
+      "title": "Requirements",
+      "type": "array"
+    },
+    "witness_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Witness Ids",
+      "type": "array"
+    },
+    "falsifier_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Falsifier Ids",
+      "type": "array"
+    },
+    "held_fixed": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Held Fixed",
+      "type": "array"
+    },
+    "asserted": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Asserted",
+      "type": "array"
+    },
+    "explicitly_refused": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Explicitly Refused",
+      "type": "array"
+    },
+    "independent_review": {
+      "default": false,
+      "title": "Independent Review",
+      "type": "boolean"
+    },
+    "bar_increment": {
+      "const": 0,
+      "default": 0,
+      "title": "Bar Increment",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "source_claim_type",
+    "destination_claim_type",
+    "host_id",
+    "requirements"
+  ],
+  "title": "ConditionalBridgeContract",
+  "type": "object"
+}

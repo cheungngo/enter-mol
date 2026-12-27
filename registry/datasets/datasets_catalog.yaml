@@ -1,55 +1,144 @@
 - id: DATASET-POSEBUSTERS
   name: PoseBusters Benchmark Set
-  version: "v2"
+  version: v2
   domain: protein_ligand_docking
   task_type: pose_accuracy_and_physical_validity
   sample_count: 428
   measurement_type: MEASURED
   split_strategy: temporal_pdb_holdout_and_sequence_identity
-  temporal_cutoff: "2021-09-30"
+  temporal_cutoff: '2021-09-30'
   known_leakage_risks:
-    - Models trained with 2023-2025 cutoffs (Boltz-2, OpenBind-0, Protenix) overlap post-2021 PoseBusters entries unless re-filtered by date and homology.
+  - Models trained with 2023-2025 cutoffs (Boltz-2, OpenBind-0, Protenix) overlap post-2021 PoseBusters entries
+    unless re-filtered by date and homology.
   license_spdx: CC-BY-4.0
-
 - id: DATASET-TDC-66
   name: Therapeutics Data Commons 66-Task Suite
-  version: "2025.03"
+  version: '2025.03'
   domain: admet_and_dti
   task_type: multi_task_classification_and_regression
   sample_count: 66
   measurement_type: MEASURED
   split_strategy: scaffold_and_cold_target_splits
   known_leakage_risks:
-    - Analog series scaffold overlap across public ChEMBL-derived assays can inflate apparent generalization.
+  - Analog series scaffold overlap across public ChEMBL-derived assays can inflate apparent generalization.
   license_spdx: Mixed-Commercial-Filtered
-
 - id: DATASET-MPCONF196-CREMP
   name: MPCONF196 & CREMP Macrocyclic Peptide Conformer Suite
-  version: "1.0"
+  version: '1.0'
   domain: quantum_conformer_energetics
   task_type: conformer_relative_energy_and_forces
   sample_count: 196
   measurement_type: COMPUTED
   split_strategy: sequence_disjoint_macrocycles
   license_spdx: CC-BY-4.0
-
 - id: DATASET-TORSIONNET500
   name: TorsionNet-500 Drug Fragment Dihedral Profiles
-  version: "1.0"
+  version: '1.0'
   domain: quantum_torsion_barriers
   task_type: dihedral_energy_scan
   sample_count: 500
   measurement_type: COMPUTED
   split_strategy: fragment_disjoint
   license_spdx: MIT
-
 - id: DATASET-ABAG-2026
   name: Post-Cutoff Antibody-Antigen Docking Holdout
-  version: "2026.11"
+  version: '2026.11'
   domain: antibody_antigen_cofolding
   task_type: complex_dockq_evaluation
   sample_count: 120
   measurement_type: MEASURED
   split_strategy: post_june_2025_date_and_cdr_homology_holdout
-  temporal_cutoff: "2025-06-01"
+  temporal_cutoff: '2025-06-01'
   license_spdx: CC-BY-4.0
+- id: DATASET-OMOL25
+  name: Open Molecules 2025 (OMol25)
+  version: '2025.05'
+  domain: quantum_chemistry_dft
+  task_type: atomistic_energy_forces_charges_spins
+  sample_count: 100000000
+  sample_count_status: AUTHOR_REPORTED_APPROX
+  measurement_type: COMPUTED
+  split_strategy: compositional_and_domain_stratified_holdouts
+  known_leakage_risks:
+  - Verify functional/basis level-of-theory compatibility before cross-dataset aggregation (SEP-019).
+  license_spdx: Open-Data-License-OMol25
+  source_url: https://huggingface.co/facebook/OMol25
+  host_id: HOST-0001
+- id: DATASET-OMC25
+  name: Open Molecular Crystals 2025 (OMC25)
+  version: '2025.06'
+  domain: molecular_crystal_polymorphs
+  task_type: periodic_lattice_energy_and_forces
+  sample_count: null
+  sample_count_status: PENDING_SOURCE_VERIFICATION
+  measurement_type: COMPUTED
+  split_strategy: molecule_disjoint_periodic_crystals
+  license_spdx: Open-Data-License-OMC25
+  host_id: HOST-0002
+- id: DATASET-PLINDER
+  name: PLINDER Protein-Ligand Interaction Dataset & Split Pipeline
+  version: 2025.06-preview
+  domain: protein_ligand_cofolding
+  task_type: leakage_audited_complex_prediction
+  sample_count: 400000
+  sample_count_status: AUTHOR_REPORTED_APPROX
+  measurement_type: MEASURED
+  split_strategy: pocket_sequence_interaction_and_ligand_similarity_clustering
+  temporal_cutoff: '2025-06-30'
+  known_leakage_risks:
+  - Models with 2021 vs 2023 vs 2025 cutoffs require common temporal cohort alignment (EQ-0110).
+  license_spdx: CC-BY-4.0
+  source_url: https://plinder-org.github.io/plinder/
+  host_id: HOST-0003
+- id: DATASET-TAHOE-100M
+  name: Tahoe-100M Single-Cell Chemical Perturbation Atlas
+  version: 2026.09-cell
+  domain: cellular_transcriptomics_perturbation
+  task_type: dose_dependent_chemical_perturbation_response
+  sample_count: 100000000
+  sample_count_status: AUTHOR_REPORTED_APPROX
+  measurement_type: MEASURED
+  split_strategy: compound_and_cell_line_holdouts
+  known_leakage_risks:
+  - 50 cancer cell lines do not establish primary normal human tissue generalization (SEP-032).
+  license_spdx: Open-Source-Tahoe
+  source_url: https://www.tahoebio.ai/news/open-sourcing-tahoe-100m
+  host_id: HOST-CELL-TAHOE-V1
+- id: DATASET-ARC-VCC-2025
+  name: Arc Virtual Cell Challenge 2025 Perturbation Corpus
+  version: 2025.11-release
+  domain: cellular_genetic_perturbation
+  task_type: crispr_perturbation_prediction_v1
+  sample_count: null
+  sample_count_status: REGISTERED_EXTERNAL_RELEASE
+  measurement_type: MEASURED
+  split_strategy: held_out_test_perturbations_2025
+  license_spdx: Arc-Virtual-Cell-Atlas-Terms
+  source_url: https://arcinstitute.org/news/virtual-cell-challenge-2026
+  host_id: HOST-CELL-VCC-2025
+- id: DATASET-ARC-VCC-2026
+  name: Arc Virtual Cell Challenge 2026 Unseen-Context CRISPRi 10x Flex Set
+  version: 2026.10-flex6
+  domain: cellular_genetic_perturbation
+  task_type: zero_shot_unseen_cell_line_crispri_prediction
+  sample_count: 6
+  sample_count_status: UNSEEN_CELL_LINE_CONTEXTS
+  measurement_type: MEASURED
+  split_strategy: six_unseen_cell_lines_basal_ntc_only
+  known_leakage_risks:
+  - Evaluated via cell-eval2 on CRISPRi; cannot claim small-molecule perturbation transfer (SEP-031).
+  license_spdx: Arc-Virtual-Cell-Atlas-Terms
+  source_url: https://arcinstitute.org/news/virtual-cell-challenge-2026
+  host_id: HOST-CELL-VCC-2026
+- id: DATASET-ETHER0-BENCH
+  name: FutureHouse ether0 Verifiable Chemistry Reasoning Benchmark
+  version: '2025.06'
+  domain: chemical_reasoning
+  task_type: rlvr_verifiable_smiles_and_reaction_qa
+  sample_count: 375
+  sample_count_status: SUBTASK_COUNT_ACROSS_18_CATEGORIES
+  measurement_type: COMPUTED
+  split_strategy: withheld_reaction_and_scaffold_splits
+  license_spdx: Apache-2.0
+  source_url: https://huggingface.co/datasets/futurehouse/ether0-benchmark
+  host_id: HOST-0005

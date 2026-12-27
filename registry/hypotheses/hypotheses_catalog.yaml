@@ -1,24 +1,29 @@
 - id: HYP-0001
-  title: Structural confidence (ipTM/pLDDT) is insufficient to establish physical validity or MD retention of small-molecule poses.
+  title: Structural confidence (ipTM/pLDDT) is insufficient to establish physical validity or MD retention of small-molecule
+    poses.
   category: structural_prediction
   status: under_review
   held_fixed:
-    - Target protein sequence and post-cutoff small-molecule test ligand
-    - Single-frame all-atom co-folding inference without explicit solvent molecules
-  asserted: >
-    A non-trivial fraction of high-ipTM (>0.80) co-folded poses exhibit either PoseBusters VdW clashes
+  - Target protein sequence and post-cutoff small-molecule test ligand
+  - Single-frame all-atom co-folding inference without explicit solvent molecules
+  asserted: 'A non-trivial fraction of high-ipTM (>0.80) co-folded poses exhibit either PoseBusters VdW clashes
     or >2.5 A pocket drift within 40 ns of explicit-water molecular dynamics.
+
+    '
   explicitly_refused:
-    - Does not assert co-folding models are useless for hit enrichment
-    - Not used as a premise for experimental Kd determination
-    - Moving the clash/MD decay pilot slider does not promote this hypothesis
-  supporting_evidence: [CLAIM-0002, CLAIM-0003, CLAIM-0004]
+  - Does not assert co-folding models are useless for hit enrichment
+  - Not used as a premise for experimental Kd determination
+  - Moving the clash/MD decay pilot slider does not promote this hypothesis
+  supporting_evidence:
+  - CLAIM-0002
+  - CLAIM-0003
+  - CLAIM-0004
   contradicting_evidence: []
   required_evidence:
-    - Post-June-2025 homology-clean complex benchmark
-    - Paired PoseBusters + triplicate 50 ns explicit-water OpenMM simulations
+  - Post-June-2025 homology-clean complex benchmark
+  - Paired PoseBusters + triplicate 50 ns explicit-water OpenMM simulations
   limitations:
-    - Force-field parameterization sensitivity during MD verification
+  - Force-field parameterization sensitivity during MD verification
   pilot_formula_id: clash_decay_pilot
   pilot_default_params:
     p_conf: 0.85
@@ -28,25 +33,30 @@
   premise_eligible: false
   bar_increment: 0
   resolution: unresolved
-
 - id: HYP-0002
-  title: Scaffold and temporal training overlap account for over one-third of apparent R^2 gains on public affinity benchmarks.
+  title: Scaffold and temporal training overlap account for over one-third of apparent R^2 gains on public affinity
+    benchmarks.
   category: benchmark_contamination
   status: under_review
   held_fixed:
-    - Fixed protein-ligand affinity regression head architecture
-    - Identical assay endpoint units
-  asserted: >
-    Apparent test R^2 inflates linearly with Bemis-Murcko scaffold overlap and pre-cutoff PDB complex leakage relative to strict cold-scaffold post-cutoff splits.
+  - Fixed protein-ligand affinity regression head architecture
+  - Identical assay endpoint units
+  asserted: 'Apparent test R^2 inflates linearly with Bemis-Murcko scaffold overlap and pre-cutoff PDB complex leakage
+    relative to strict cold-scaffold post-cutoff splits.
+
+    '
   explicitly_refused:
-    - Does not claim zero progress on true out-of-distribution generalization
-    - Not a formal premise
-  supporting_evidence: [CLAIM-0002, CLAIM-0004]
-  contradicting_evidence: [CLAIM-0001]
+  - Does not claim zero progress on true out-of-distribution generalization
+  - Not a formal premise
+  supporting_evidence:
+  - CLAIM-0002
+  - CLAIM-0004
+  contradicting_evidence:
+  - CLAIM-0001
   required_evidence:
-    - Stratified leakage ablation across June 2023 and June 2025 cutoffs
+  - Stratified leakage ablation across June 2023 and June 2025 cutoffs
   limitations:
-    - Undisclosed proprietary training mixtures prevent exact overlap auditing on closed checkpoints
+  - Undisclosed proprietary training mixtures prevent exact overlap auditing on closed checkpoints
   pilot_formula_id: scaffold_leakage_inflation
   pilot_default_params:
     true_r2: 0.42
@@ -55,25 +65,29 @@
   premise_eligible: false
   bar_increment: 0
   resolution: unresolved
-
 - id: HYP-0003
-  title: Sub-kcal/mol MLIP conformer accuracy is required to stabilize Boltzmann rank ordering of chameleonic macrocyclic drugs.
+  title: Sub-kcal/mol MLIP conformer accuracy is required to stabilize Boltzmann rank ordering of chameleonic macrocyclic
+    drugs.
   category: molecular_physics
   status: exploratory
   held_fixed:
-    - Neutral or zwitterionic macrocyclic peptide ring topology (MW 800-1300 Da)
-    - Vacuum or implicit-dielectric conformer ensemble
-  asserted: >
-    Potentials exceeding 1.5 kcal/mol conformer RMSE scramble low-lying Boltzmann weights at 298.15 K, whereas continual macrocycle training (<1.0 kcal/mol RMSE) recovers bioactive rank order.
+  - Neutral or zwitterionic macrocyclic peptide ring topology (MW 800-1300 Da)
+  - Vacuum or implicit-dielectric conformer ensemble
+  asserted: 'Potentials exceeding 1.5 kcal/mol conformer RMSE scramble low-lying Boltzmann weights at 298.15 K,
+    whereas continual macrocycle training (<1.0 kcal/mol RMSE) recovers bioactive rank order.
+
+    '
   explicitly_refused:
-    - Does not replace explicit membrane-permeability kinetic simulations
-    - Not a premise
-  supporting_evidence: [CLAIM-0007, CLAIM-0008]
+  - Does not replace explicit membrane-permeability kinetic simulations
+  - Not a premise
+  supporting_evidence:
+  - CLAIM-0007
+  - CLAIM-0008
   contradicting_evidence: []
   required_evidence:
-    - Multi-solvent NMR NOE macrocycle ensemble comparison
+  - Multi-solvent NMR NOE macrocycle ensemble comparison
   limitations:
-    - Neglects explicit solvent hydrogen-bond re-organization entropy
+  - Neglects explicit solvent hydrogen-bond re-organization entropy
   pilot_formula_id: macrocycle_boltzmann_strain
   pilot_default_params:
     n_conformers: 25.0
@@ -81,28 +95,139 @@
   premise_eligible: false
   bar_increment: 0
   resolution: unresolved
-
 - id: HYP-0004
-  title: Fluent therapeutic LLM rationales exhibit high mechanistic false-discovery risk when separated from causal perturbation evidence.
+  title: Fluent therapeutic LLM rationales exhibit high mechanistic false-discovery risk when separated from causal
+    perturbation evidence.
   category: therapeutic_intelligence
   status: under_review
   held_fixed:
-    - Instruction-tuned therapeutic LLM generating toxicity or BBB rationales from 1D SMILES
-  asserted: >
-    Conversational structural explanations remain plausible even when underlying QSAR predictions rely on spurious dataset shortcuts rather than causal toxicophores.
+  - Instruction-tuned therapeutic LLM generating toxicity or BBB rationales from 1D SMILES
+  asserted: 'Conversational structural explanations remain plausible even when underlying QSAR predictions rely
+    on spurious dataset shortcuts rather than causal toxicophores.
+
+    '
   explicitly_refused:
-    - Does not dispute utility of conversational interfaces for hypothesis brainstorming
-    - Never treated as experimental proof (SEP-007)
-  supporting_evidence: [CLAIM-0009]
+  - Does not dispute utility of conversational interfaces for hypothesis brainstorming
+  - Never treated as experimental proof (SEP-007)
+  supporting_evidence:
+  - CLAIM-0009
   contradicting_evidence: []
   required_evidence:
-    - Matched matched-molecular-pair (MMP) counterfactual wet-lab toxicophore ablation
+  - Matched matched-molecular-pair (MMP) counterfactual wet-lab toxicophore ablation
   limitations:
-    - Lack of standardized mechanistic ground truth across TDC endpoints
+  - Lack of standardized mechanistic ground truth across TDC endpoints
   pilot_formula_id: conformal_rationale_gap
   pilot_default_params:
-    p_plausible_rationale: 0.80
+    p_plausible_rationale: 0.8
     p_causal_identifiable: 0.25
+  premise_eligible: false
+  bar_increment: 0
+  resolution: unresolved
+- id: HYP-0005
+  title: Exact observational collisions impose an irreducible minimax error floor on deterministic molecular predictors.
+  category: identifiability
+  status: under_review
+  held_fixed:
+  - Registered observation map Phi(x) (e.g., chirality-blind 2D fingerprint or single-frame static ipTM)
+  - Comparable scientific hosts and consistent target measurement units
+  asserted: Whenever two registered molecules collide on the same observational fibre with certified separation
+    D_cert > 0, every deterministic predictor restricted to Phi incurs worst-case error >= D_cert / 2.
+  explicitly_refused:
+  - Universal conclusions about richer 3D/chiral/ensemble representations
+  - Claims about unobserved chemical series
+  - Recalculating E_min >= D_f(o)/2 never increments standing problem bars (BAR_INCREMENT = 0)
+  supporting_evidence:
+  - CLAIM-0003
+  - CLAIM-0004
+  contradicting_evidence: []
+  required_evidence:
+  - Interval-certified multi-lab assay replicates on colliding stereoisomer and decoy pairs
+  limitations:
+  - Empirical fibre diameter is bounded below by observed sample coverage
+  pilot_formula_id: representation_ambiguity_minimax
+  pilot_default_params:
+    fibre_diameter: 3.5
+    measurement_interval_half_width: 0.15
+  premise_eligible: false
+  bar_increment: 0
+  resolution: unresolved
+- id: HYP-0006
+  title: Co-folding and affinity model rankings reorder under common post-cutoff and novel-scaffold evaluation cohorts.
+  category: benchmark_intelligence
+  status: under_review
+  held_fixed:
+  - Shared evaluation metric definition and identical coordinate alignment protocol
+  - Verified model training cutoffs across compared checkpoints
+  asserted: Restricting evaluation from all registered complexes (VIEW-001) to the common post-cutoff novel-scaffold
+    cohort (VIEW-005/VIEW-006) produces substantial Kendall ranking instability (Delta_rank = 1 - tau > 0.25).
+  explicitly_refused:
+  - Every ranking shift demonstrates intentional data leakage
+  - A restricted benchmark cohort automatically equals prospective clinical success
+  supporting_evidence:
+  - CLAIM-0002
+  contradicting_evidence:
+  - CLAIM-0001
+  required_evidence:
+  - Blinded post-2025 PLINDER/OpenBind follow-on congeneric series evaluation
+  limitations:
+  - Small post-cutoff sample sizes widen paired group bootstrap intervals
+  pilot_formula_id: benchmark_ranking_instability
+  pilot_default_params:
+    kendall_tau: 0.333333
+  premise_eligible: false
+  bar_increment: 0
+  resolution: unresolved
+- id: HYP-0007
+  title: Shared training corpora and distillation ancestry compress the effective independent sample size of multi-model
+    concordance.
+  category: evidence_calculus
+  status: exploratory
+  held_fixed:
+  - n concordant model predictions evaluated on an identical target host
+  - Illustrative equal-variance equicorrelated error assumption rho in [0, 1]
+  asserted: When models share PDB/AFDB distillation trunks or reaction datasets, effective evidence count collapses
+    toward n_eff = n / (1 + (n - 1)*rho) rather than n independent replications.
+  explicitly_refused:
+  - Model lineage graphs alone do not supply a measured correlation coefficient rho
+  - Never used as a formal premise
+  supporting_evidence:
+  - CLAIM-0003
+  contradicting_evidence: []
+  required_evidence:
+  - Empirical residual error covariance matrices across AF3, Boltz-2, Chai-1, OpenFold3, and Protenix
+  limitations:
+  - Equicorrelation is an illustrative pedagogical model rather than heterogeneous residual law
+  pilot_formula_id: shared_lineage_effective_n
+  pilot_default_params:
+    n_records: 10.0
+    assumed_correlation_rho: 0.5
+  premise_eligible: false
+  bar_increment: 0
+  resolution: unresolved
+- id: HYP-0008
+  title: Cross-layer molecular-to-cellular-to-clinical claims fail systematically when conditional bridge requirements
+    remain unverified.
+  category: conditional_bridges
+  status: under_review
+  held_fixed:
+  - High computational concordance in an upstream layer (pose geometry, DFT energy, or in vitro transcriptomics)
+  asserted: Without explicit satisfaction of permeability, residence-time, polypharmacology, and host-transfer bridge
+    premises, upstream computational agreement does not establish downstream biological or clinical endpoints.
+  explicitly_refused:
+  - Does not claim upstream physical or cellular models lack triage utility
+  - PROPOSAL (BAR_INCREMENT = 0)
+  supporting_evidence:
+  - CLAIM-0002
+  - CLAIM-0004
+  contradicting_evidence: []
+  required_evidence:
+  - Registered multi-layer prospective bridge calibration datasets
+  limitations:
+  - Bridge requirement checklists depend on domain-specific assay standards
+  pilot_formula_id: scientific_bridge_incompleteness
+  pilot_default_params:
+    total_requirements: 4.0
+    satisfied_requirements: 1.0
   premise_eligible: false
   bar_increment: 0
   resolution: unresolved

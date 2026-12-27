@@ -1,0 +1,45 @@
+manifest_id: MANIFEST-COMMON-COHORT-2026
+benchmark_id: BENCH-COFOLD-2026-01
+host_id: HOST-0003
+models:
+  MODEL-AF3:
+    training_cutoff: '2021-09-30'
+    manifest_disclosed: true
+  MODEL-BOLTZ-2:
+    training_cutoff: '2023-06-01'
+    manifest_disclosed: true
+  MODEL-OPENFOLD3:
+    training_cutoff: '2025-06-01'
+    manifest_disclosed: true
+  MODEL-PROTENIX-V1:
+    training_cutoff: '2025-06-01'
+    manifest_disclosed: true
+records:
+- record_id: REC-2022-A
+  public_release_date: '2022-04-10'
+  is_exact_duplicate: false
+  is_novel_entity_group: true
+  is_novel_scaffold: true
+  independently_reproduced: true
+  provenance_complete: true
+- record_id: REC-2024-B
+  public_release_date: '2024-08-19'
+  is_exact_duplicate: false
+  is_novel_entity_group: true
+  is_novel_scaffold: false
+  independently_reproduced: true
+  provenance_complete: true
+- record_id: REC-2025-C
+  public_release_date: '2025-11-03'
+  is_exact_duplicate: false
+  is_novel_entity_group: true
+  is_novel_scaffold: true
+  independently_reproduced: true
+  provenance_complete: true
+- record_id: REC-2026-D
+  public_release_date: '2026-03-14'
+  is_exact_duplicate: false
+  is_novel_entity_group: true
+  is_novel_scaffold: true
+  independently_reproduced: false
+  provenance_complete: true

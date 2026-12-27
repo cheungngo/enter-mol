@@ -1,0 +1,31 @@
+- id: BENCH-RUN-COFOLD-2026
+  benchmark_id: BENCH-COFOLD-2026-01
+  dataset_id: DATASET-PLINDER
+  dataset_revision: 2025.06-preview
+  host_id: HOST-0003
+  metric_id: METRIC-012
+  model_cutoffs:
+    MODEL-AF3: '2021-09-30'
+    MODEL-CHAI-1: '2021-09-30'
+    MODEL-BOLTZ-2: '2023-06-01'
+    MODEL-OPENFOLD3: '2025-06-01'
+    MODEL-PROTENIX-V1: '2025-06-01'
+  common_temporal_cutoff: '2025-06-01'
+  views_available:
+  - VIEW-001
+  - VIEW-002
+  - VIEW-003
+  - VIEW-004
+  - VIEW-005
+  - VIEW-006
+  - VIEW-007
+  - VIEW-008
+  leakage_audit:
+    exact_record_overlap: CLEAR
+    temporal_overlap: CLEAR
+    molecular_scaffold_overlap: DETECTED
+    entity_family_overlap: UNKNOWN
+    source_dataset_overlap: UNKNOWN
+    benchmark_contamination: UNKNOWN
+    model_lineage_overlap: DETECTED
+    overall_status: PARTIALLY_CHARACTERIZED

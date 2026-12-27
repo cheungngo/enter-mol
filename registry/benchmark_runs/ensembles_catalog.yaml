@@ -1,0 +1,59 @@
+- ensemble_id: ENS-0001
+  schema_version: 2
+  target_name: BRAF_V600E_KD_LIGAND_COMPLEX
+  host_id: HOST-0004
+  modalities:
+  - multi_chain_proteins
+  - bound_ligands
+  representation: all_atom_cartesian
+  source:
+    model_id: MODEL-BIOEMU-2
+    checkpoint_revision: bioemu2-2026-10
+    artifact_id: ARTIFACT-BIOEMU2-0001
+  semantics:
+    record_type: GENERATED_ENSEMBLE
+    temporal_order: NOT_ESTABLISHED
+    equilibrium_calibration: NOT_ESTABLISHED
+    experimental_support: NOT_ESTABLISHED
+  quality:
+    total_records: 500
+    accepted_records: 438
+    rejected_records: 62
+    exclusion_reasons:
+    - steric_clash
+    - chain_discontinuity
+  allowed_claims:
+  - MODEL_GENERATED_STRUCTURAL_DIVERSITY
+  - REGISTERED_SAMPLE_STATISTICS
+  prohibited_claims:
+  - EXPERIMENTALLY_MEASURED_POPULATION
+  - CALIBRATED_THERMODYNAMIC_PROBABILITY
+  - OBSERVED_KINETIC_RATE
+- ensemble_id: ENS-0002
+  schema_version: 2
+  target_name: CDK2_APO_MONOMER
+  host_id: HOST-0004
+  modalities:
+  - protein_monomer
+  representation: backbone_only
+  source:
+    model_id: MODEL-BIOEMU-V1
+    checkpoint_revision: bioemu-v1.0
+    artifact_id: ARTIFACT-BIOEMU1-0002
+  semantics:
+    record_type: REWEIGHTED_HYBRID_ENSEMBLE
+    temporal_order: NOT_ESTABLISHED
+    equilibrium_calibration: STATISTICAL_REWEIGHTED_COMPUTATIONAL
+    experimental_support: PARTIAL_CONCORDANCE
+  quality:
+    total_records: 500
+    accepted_records: 472
+    rejected_records: 28
+    exclusion_reasons:
+    - steric_clash
+  allowed_claims:
+  - MODEL_GENERATED_STRUCTURAL_DIVERSITY
+  - REGISTERED_SAMPLE_STATISTICS
+  prohibited_claims:
+  - EXPERIMENTALLY_MEASURED_POPULATION
+  - OBSERVED_KINETIC_RATE

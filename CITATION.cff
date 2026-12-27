@@ -2,7 +2,7 @@ cff-version: 1.2.0
 title: "EnterMol: An Open Molecular Intelligence Research Platform"
 message: "If you use EnterMol in your scientific workflows, please cite it using these metadata."
 type: software
-version: 0.1.0
+version: 0.2.0
 date-released: "2026-12-27"
 license: MIT
 authors:
@@ -10,7 +10,9 @@ authors:
 keywords:
   - molecular-intelligence
   - computational-chemistry
-  - scientific-evidence-registry
+  - scientific-evidence-calculus
+  - observational-fibre-identifiability
   - reproducibility
-  - co-folding
-  - machine-learning-force-fields
+  - conformational-ensembles
+  - universal-atomistic-models
+  - virtual-cell-perturbation

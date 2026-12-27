@@ -1,0 +1,49 @@
+{
+  "report_id": "ATOM-REP-UMA-001",
+  "model_id": "MODEL-UMA-S-1P2P1",
+  "checkpoint_revision": "uma-s-1.2.1",
+  "reference_dataset_id": "DATASET-MPCONF196-CREMP",
+  "reference_dataset_version": "1.0",
+  "host_id": "HOST-0001",
+  "independent_evaluation": "PENDING",
+  "conventions": {
+    "composition": "C12H22N2O2",
+    "atom_ordering": [
+      "C",
+      "C",
+      "N",
+      "O"
+    ],
+    "charge_convention": 0,
+    "spin_multiplicity": 1,
+    "periodic_boundary": "MOLECULAR_NON_PERIODIC",
+    "energy_reference": "conformer_0_anchor",
+    "level_of_theory": "wB97M-D3(BJ)/def2-TZVPPD",
+    "energy_unit": "kJ/mol",
+    "force_unit": "eV/A",
+    "force_reduction_convention": "PER_COMPONENT_3N"
+  },
+  "systems": [
+    {
+      "system_id": "CONF-0",
+      "domain": "organic_reference_fixtures",
+      "is_reference_anchor": true,
+      "predicted_energy": -1000.0,
+      "reference_energy": -1000.0
+    },
+    {
+      "system_id": "CONF-1",
+      "domain": "organic_reference_fixtures",
+      "is_reference_anchor": false,
+      "predicted_energy": -995.4,
+      "reference_energy": -995.0
+    },
+    {
+      "system_id": "CONF-2",
+      "domain": "organic_reference_fixtures",
+      "is_reference_anchor": false,
+      "predicted_energy": -988.2,
+      "reference_energy": -989.0
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+- host_id: HOST-0001
+  entity_type: atomistic_molecular_benchmark
+  identity:
+    entity_registry_version: '2.0'
+    representation_version: 3d_cartesian_v1
+  observation:
+    endpoint: relative_energy
+    unit: kJ/mol
+    reference_convention: declared_conformer_group_anchor
+    measurement_type: computational_reference
+    level_of_theory: wB97M-V/def2-TZVPD-OMol25
+  evaluation:
+    dataset_version: '2025.05'
+    split_id: omol-val-01
+    metric_version: mae-delta-e-v1
+  provenance:
+    source_id: PAPER-0101
+    status: REGISTERED
+- host_id: HOST-0002
+  entity_type: atomistic_crystal_benchmark
+  identity:
+    entity_registry_version: '2.0'
+    representation_version: periodic_cell_v1
+  observation:
+    endpoint: lattice_energy
+    unit: kJ/mol
+    reference_convention: isolated_gas_phase_molecule_reference
+    measurement_type: computational_reference
+    level_of_theory: PBE-D3-periodic-OMC25
+  evaluation:
+    dataset_version: '2025.06'
+    split_id: omc-holdout-01
+    metric_version: lattice-mae-v1
+  provenance:
+    source_id: PAPER-0101
+    status: REGISTERED
+- host_id: HOST-0003
+  entity_type: cofolding_complex_benchmark
+  identity:
+    entity_registry_version: '2.0'
+    representation_version: all_atom_complex_v2
+  observation:
+    endpoint: ligand_pose_rmsd_and_posebusters
+    unit: A
+    reference_convention: kabsch_pocket_aligned_heavy_atom
+    measurement_type: experimental_xray_cryoem_reference
+  evaluation:
+    dataset_version: 2025.06-preview
+    split_id: VIEW-006
+    metric_version: pb-rmsd2a-v2
+  provenance:
+    source_id: PAPER-0108
+    status: REGISTERED
+- host_id: HOST-0004
+  entity_type: conformational_ensemble_audit
+  identity:
+    entity_registry_version: '2.0'
+    representation_version: all_atom_ensemble_v2
+  observation:
+    endpoint: conformational_state_coverage
+    unit: dimensionless
+    reference_convention: uncalibrated_reverse_diffusion_samples
+    measurement_type: model_generated_ensemble
+  evaluation:
+    dataset_version: '2026.10'
+    split_id: paired-apo-holo-v1
+    metric_version: rmsd-coverage-v1
+  provenance:
+    source_id: PAPER-0103
+    status: REGISTERED
+- host_id: HOST-0005
+  entity_type: chemical_reasoning_benchmark
+  identity:
+    entity_registry_version: '2.0'
+    representation_version: 1d_smiles_v1
+  observation:
+    endpoint: verifiable_smiles_constraint_accuracy
+    unit: dimensionless
+    reference_convention: deterministic_rdkit_or_valence_verifier
+    measurement_type: verifiable_reward_evaluation
+  evaluation:
+    dataset_version: '2025.06'
+    split_id: ether0-test-v1
+    metric_version: verified-acc-v1
+  provenance:
+    source_id: PAPER-0105
+    status: REGISTERED
+- host_id: HOST-CELL-TAHOE-V1
+  entity_type: cellular_perturbation_benchmark
+  identity:
+    entity_registry_version: '2.0'
+    representation_version: sc_transcriptome_v1
+  observation:
+    endpoint: drug_induced_transcriptional_shift
+    unit: dimensionless
+    reference_convention: vehicle_dmso_basal_control
+    measurement_type: single_cell_rna_seq
+  evaluation:
+    dataset_version: 2026.09-cell
+    split_id: tahoe-holdout-v1
+    metric_version: METRIC-PROFILE-TAHOE-CHEM-V1
+  provenance:
+    source_id: PAPER-0106
+    status: REGISTERED
+- host_id: HOST-CELL-VCC-2025
+  entity_type: cellular_perturbation_benchmark
+  identity:
+    entity_registry_version: '2.0'
+    representation_version: sc_transcriptome_v1
+  observation:
+    endpoint: crispr_perturbation_shift
+    unit: dimensionless
+    reference_convention: non_targeting_guide_basal
+    measurement_type: single_cell_rna_seq
+  evaluation:
+    dataset_version: 2025.11-release
+    split_id: vcc-2025-test
+    metric_version: METRIC-PROFILE-CELL-EVAL-2025
+  provenance:
+    source_id: PAPER-0107
+    status: REGISTERED
+- host_id: HOST-CELL-VCC-2026
+  entity_type: cellular_perturbation_benchmark
+  identity:
+    entity_registry_version: '2.0'
+    representation_version: sc_10x_flex_v2
+  observation:
+    endpoint: zero_shot_crispri_knockdown_shift
+    unit: dimensionless
+    reference_convention: non_targeting_guide_basal_unseen_line
+    measurement_type: single_cell_10x_flex
+  evaluation:
+    dataset_version: 2026.10-flex6
+    split_id: vcc-2026-unseen6
+    metric_version: METRIC-PROFILE-CELL-EVAL2-2026
+  provenance:
+    source_id: PAPER-0107
+    status: REGISTERED

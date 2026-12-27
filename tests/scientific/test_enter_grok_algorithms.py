@@ -71,7 +71,7 @@ def test_observational_fibre_identifiability_catches_stereoisomer_cliff() -> Non
 def test_problem_bar_ledger_muted_non_counting_and_terminal_empty_lock() -> None:
     reg = ScientificRegistry.load()
     rows = ProblemBarLedger(list(reg.problems.values())).summary()
-    assert len(rows) == 6
+    assert len(rows) == 16
     assert all(r["terminal_bar_empty"] is True for r in rows)
 
     # Attempting to close the terminal bar of an unsolved standing problem raises EpistemicInvariantError

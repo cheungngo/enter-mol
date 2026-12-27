@@ -1,59 +1,330 @@
 - id: EQ-0001
   name: Reflection-Corrected Kabsch Coordinate RMSD
   domain: structural_intelligence
-  latex: '\mathrm{RMSD}(\mathbf{P}, \mathbf{Q}) = \min_{\mathbf{R} \in SO(3), \mathbf{t}} \sqrt{\frac{1}{N} \sum_{i=1}^{N} \|\mathbf{R}\mathbf{p}_i + \mathbf{t} - \mathbf{q}_i\|_2^2}'
+  latex: \mathrm{RMSD}(\mathbf{P}, \mathbf{Q}) = \min_{\mathbf{R} \in SO(3), \mathbf{t}} \sqrt{\frac{1}{N} \sum_{i=1}^{N}
+    \|\mathbf{R}\mathbf{p}_i + \mathbf{t} - \mathbf{q}_i\|_2^2}
   variables:
     P: Mobile atomic coordinates (N x 3)
     Q: Reference atomic coordinates (N x 3)
     R: Proper rotation matrix with det(R) = +1
   scope_and_assumptions:
-    - Requires 1-to-1 atom correspondence and finite coordinates
-    - Sensitive to global hinge motion; pair with superposition-free lDDT
-  paper_ids: [PAPER-0011]
-
+  - Requires 1-to-1 atom correspondence and finite coordinates
+  - Sensitive to global hinge motion; pair with superposition-free lDDT
+  paper_ids:
+  - PAPER-0011
 - id: EQ-0002
   name: Zhang-Skolnick Global TM-Score
   domain: structural_intelligence
-  latex: '\mathrm{TM\text{-}score} = \max \left[ \frac{1}{L_N} \sum_{i=1}^{L_{\mathrm{ali}}} \frac{1}{1 + (d_i / d_0(L_N))^2} \right], \quad d_0(L_N) = 1.24\sqrt[3]{L_N - 15} - 1.8'
+  latex: \mathrm{TM\text{-}score} = \max \left[ \frac{1}{L_N} \sum_{i=1}^{L_{\mathrm{ali}}} \frac{1}{1 + (d_i /
+    d_0(L_N))^2} \right], \quad d_0(L_N) = 1.24\sqrt[3]{L_N - 15} - 1.8
   variables:
     L_N: Length of target reference structure
     d_i: Distance between aligned residue pair i
   scope_and_assumptions:
-    - Length-independent global fold similarity in (0, 1]
-  paper_ids: [PAPER-0001, PAPER-0012]
-
+  - Length-independent global fold similarity in (0, 1]
+  paper_ids:
+  - PAPER-0001
+  - PAPER-0012
 - id: EQ-0003
   name: Boltzmann Conformer Ensemble Population & Bioactive Strain Penalty
   domain: physical_intelligence
-  latex: 'p_i = \frac{\exp(-\Delta E_i / k_B T)}{\sum_{j} \exp(-\Delta E_j / k_B T)}, \quad \Delta G_{\mathrm{strain}}(b) = -k_B T \ln p_b'
+  latex: p_i = \frac{\exp(-\Delta E_i / k_B T)}{\sum_{j} \exp(-\Delta E_j / k_B T)}, \quad \Delta G_{\mathrm{strain}}(b)
+    = -k_B T \ln p_b
   variables:
     Delta_E_i: Conformer energy relative to global minimum (kcal/mol)
     p_b: Equilibrium Boltzmann weight of bioactive pose b
   scope_and_assumptions:
-    - Rigid-rotor harmonic-oscillator entropy differences neglected unless vibrational Hessian supplied
-  paper_ids: [PAPER-0008, PAPER-0009]
-
+  - Rigid-rotor harmonic-oscillator entropy differences neglected unless vibrational Hessian supplied
+  paper_ids:
+  - PAPER-0008
+  - PAPER-0009
 - id: EQ-0004
   name: Observational Fibre Impurity & Empirical Modulus of Continuity
   domain: benchmark_intelligence
-  latex: '\Delta_{\mathrm{fibre}}(\Phi, y) = \sup_{o \in \mathcal{O}} \operatorname{diam}\big(y(\Phi^{-1}(o))\big), \quad \omega(\delta) = \sup\big\{|y(x_1) - y(x_2)| : d_{\mathcal{O}}(\Phi(x_1), \Phi(x_2)) \le \delta\big\}'
+  latex: '\Delta_{\mathrm{fibre}}(\Phi, y) = \sup_{o \in \mathcal{O}} \operatorname{diam}\big(y(\Phi^{-1}(o))\big),
+    \quad \omega(\delta) = \sup\big\{|y(x_1) - y(x_2)| : d_{\mathcal{O}}(\Phi(x_1), \Phi(x_2)) \le \delta\big\}'
   variables:
     Phi: Observation or molecular representation map (e.g. 2D fingerprint or static pose score)
     y: Target physical or biological measurement
     delta: Observation-space neighborhood radius
   scope_and_assumptions:
-    - Inspired by Enter Calculus Companion observational fibre identifiability
-    - Non-zero exact fibre impurity (omega(0) > 0) proves non-identifiability (e.g. chiral activity cliffs on achiral fingerprints)
-  paper_ids: [PAPER-0011, PAPER-0012]
-
+  - Inspired by Enter Calculus Companion observational fibre identifiability
+  - Non-zero exact fibre impurity (omega(0) > 0) proves non-identifiability (e.g. chiral activity cliffs on achiral
+    fingerprints)
+  paper_ids:
+  - PAPER-0011
+  - PAPER-0012
 - id: EQ-0005
   name: Hard-Filtered Reciprocal Rank Fusion (RRF)
   domain: literature_intelligence
-  latex: '\mathrm{RRF}(d \mid \mathcal{S}) = \mathbb{I}[d \in \mathcal{R}_{\mathcal{S}}] \sum_{m \in \{\mathrm{BM25}, \mathrm{char4}\}} \frac{1}{k + r_m(d)}'
+  latex: \mathrm{RRF}(d \mid \mathcal{S}) = \mathbb{I}[d \in \mathcal{R}_{\mathcal{S}}] \sum_{m \in \{\mathrm{BM25},
+    \mathrm{char4}\}} \frac{1}{k + r_m(d)}
   variables:
     R_S: Hard-filtered admissible passage subset defined by user manuscript/evidence selection S
     r_m: Rank of passage d within admissible subset under retriever m
     k: Rank smoothing constant (60)
   scope_and_assumptions:
-    - Out-of-scope documents receive exact zero admissibility rather than a soft score penalty
-  paper_ids: [PAPER-0012]
+  - Out-of-scope documents receive exact zero admissibility rather than a soft score penalty
+  paper_ids:
+  - PAPER-0012
+- id: EQ-0101
+  name: Scientific host compatibility relation
+  domain: evidence_calculus
+  latex: \mathrm{Comp}(H_1, H_2) \in \{\mathrm{IDENTICAL}, \mathrm{COMPATIBLE}, \mathrm{CONDITIONAL}, \mathrm{INCOMPATIBLE},
+    \mathrm{INSUFFICIENT}\}
+  classification: FORMAL_PREDICATE
+  variables:
+    H_1: Left ScientificHost
+    H_2: Right ScientificHost
+  scope_and_assumptions:
+  - Evaluated prior to any numerical comparison, ranking, or contradiction claim
+  implementation_package: core.scientific_host
+  implementation_function: ScientificHostCompatibilityEngine.compare
+  paper_ids:
+  - PAPER-0108
+- id: EQ-0102
+  name: Exact observational fibre
+  domain: identifiability
+  latex: 'F_o = \{x \in \mathcal{X} : \Phi(x) = o\}'
+  classification: MATHEMATICAL_DEFINITION
+  variables:
+    Phi: Observation map
+    o: Observed representation
+  scope_and_assumptions:
+  - Requires compatible scientific hosts and deterministic observation map
+  implementation_package: identifiability.fibres
+  implementation_function: audit_exact_fibres
+  paper_ids:
+  - PAPER-0011
+- id: EQ-0103
+  name: Empirical fibre diameter
+  domain: identifiability
+  latex: D_f(o) = \sup_{x_1, x_2 \in F_o} |f(x_1) - f(x_2)|
+  classification: MATHEMATICAL_DEFINITION
+  variables:
+    f: Target molecular property
+    F_o: Exact observational fibre
+  scope_and_assumptions:
+  - D_f(o) > 0 certifies exact non-identifiability on the registered sample
+  implementation_package: identifiability.fibres
+  implementation_function: audit_exact_fibres
+  paper_ids:
+  - PAPER-0011
+- id: EQ-0104
+  name: Minimax observational ambiguity lower bound
+  domain: identifiability
+  latex: \inf_{g} \sup_{x \in F_o} |g(o) - f(x)| \geq \frac{D_f(o)}{2}
+  classification: MATHEMATICAL_RESULT
+  variables:
+    g: Any deterministic estimator from observation o
+    D_f: Fibre diameter
+  scope_and_assumptions:
+  - Scalar real-valued target
+  - Exact observational fibre
+  - Absolute error loss
+  - Comparable observations
+  implementation_package: identifiability.lower_bounds
+  implementation_function: compute_minimax_ambiguity_lower_bound
+  interactive_pilot_enabled: true
+  paper_ids:
+  - PAPER-0011
+  - PAPER-0012
+- id: EQ-0105
+  name: Interval-certified target separation
+  domain: identifiability
+  latex: D_{\mathrm{cert}}(o) = \max\left(0, \max_{i \in F_o} l_i - \min_{j \in F_o} u_j\right)
+  classification: MATHEMATICAL_RESULT
+  variables:
+    l_i: Lower measurement interval bound
+    u_j: Upper measurement interval bound
+  scope_and_assumptions:
+  - Prevents false collision flags caused purely by overlapping assay uncertainty
+  implementation_package: identifiability.lower_bounds
+  implementation_function: compute_interval_certified_separation
+  paper_ids:
+  - PAPER-0012
+- id: EQ-0106
+  name: Empirical modulus of continuity
+  domain: identifiability
+  latex: \omega(\delta) = \sup_{\substack{x_i, x_j \\ d(\Phi_i, \Phi_j) \le \delta}} |y_i - y_j|
+  classification: EMPIRICAL_ESTIMATOR
+  variables:
+    delta: Observation distance tolerance
+    d: Registered observation metric
+  scope_and_assumptions:
+  - Distinguishes EMPIRICAL_EXACT from EMPIRICAL_APPROXIMATE; empty neighborhood returns Lifted.missing
+  implementation_package: identifiability.modulus
+  implementation_function: compute_empirical_modulus_curve
+  paper_ids:
+  - PAPER-0011
+  - PAPER-0012
+- id: EQ-0107
+  name: Relative-energy MAE
+  domain: atomistic_physics
+  latex: \mathrm{MAE}_{\Delta E} = \frac{1}{N} \sum_{i=1}^{N} \left|(E_i^{\mathrm{pred}} - E_r^{\mathrm{pred}})
+    - (E_i^{\mathrm{ref}} - E_r^{\mathrm{ref}})\right|
+  classification: EVALUATION_METRIC
+  variables:
+    E_r: Common declared reference energy within compatible composition group
+  scope_and_assumptions:
+  - Invariant to constant absolute atomic reference energy offsets
+  implementation_package: atomistic.energy_metrics
+  implementation_function: compute_relative_energy_errors
+  paper_ids:
+  - PAPER-0008
+  - PAPER-0101
+- id: EQ-0108
+  name: Force-component RMSE
+  domain: atomistic_physics
+  latex: \mathrm{RMSE}_F = \sqrt{\frac{1}{3N} \sum_{i=1}^{N} \|\mathbf{F}_i^{\mathrm{pred}} - \mathbf{F}_i^{\mathrm{ref}}\|_2^2}
+  classification: EVALUATION_METRIC
+  variables:
+    F_i: 3D Cartesian force vector on atom i
+    N: Atom count
+  scope_and_assumptions:
+  - Per-component 3N reduction is kept distinct from per-atom vector-norm reduction
+  implementation_package: atomistic.force_metrics
+  implementation_function: compute_force_rmse
+  paper_ids:
+  - PAPER-0008
+  - PAPER-0101
+- id: EQ-0109
+  name: Group-weighted paired difference
+  domain: benchmark_intelligence
+  latex: \bar{d}_{\mathrm{group}} = \frac{1}{G} \sum_{g=1}^{G} \left(\frac{1}{|g|} \sum_{i \in g} (e_i^A - e_i^B)\right)
+  classification: STATISTICAL_ESTIMAND
+  variables:
+    G: Number of independent target/scaffold clusters
+  scope_and_assumptions:
+  - Resamples independent scientific groups rather than correlated rows
+  implementation_package: benchmarks.statistics.grouped_bootstrap
+  implementation_function: grouped_paired_bootstrap
+  paper_ids:
+  - PAPER-0108
+- id: EQ-0110
+  name: Common temporal evaluation cohort
+  domain: benchmark_intelligence
+  latex: 'T_{\mathrm{common}} = \max_{j \in \{1..k\}} T_j, \quad D_{\mathrm{common}} = \{x_i \in D : T_i > T_{\mathrm{common}}\}'
+  classification: COHORT_DEFINITION
+  variables:
+    T_j: Verified training cutoff of model j
+    T_i: First public release date of record i
+  scope_and_assumptions:
+  - Fails closed if any compared model lacks a verified training cutoff (SEP-034)
+  implementation_package: benchmarks.splits.cohorts
+  implementation_function: build_common_temporal_cohort
+  paper_ids:
+  - PAPER-0012
+  - PAPER-0108
+- id: EQ-0111
+  name: Verification coverage & verified accuracy
+  domain: chemical_reasoning
+  latex: \mathrm{Acc}_{\mathrm{ver}} = \frac{N_{\mathrm{correct,ver}}}{N_{\mathrm{eligible}}}, \quad \mathrm{Cov}
+    = \frac{N_{\mathrm{answered}}}{N_{\mathrm{eligible}}}
+  classification: EVALUATION_METRIC
+  variables:
+    N_eligible: Total eligible benchmark prompts
+  scope_and_assumptions:
+  - Returns Lifted.missing when N_eligible = 0
+  implementation_package: chemistry.reasoning.evaluator
+  implementation_function: evaluate_verifiable_reasoning_benchmark
+  paper_ids:
+  - PAPER-0105
+- id: EQ-0112
+  name: Unsupported claim rate
+  domain: chemical_reasoning
+  latex: \mathrm{UCR} = \frac{N_{\mathrm{unsupported}}}{N_{\mathrm{audited\ claims}}}
+  classification: EVALUATION_METRIC
+  variables:
+    N_unsupported: Assertions lacking registered external verification
+  scope_and_assumptions:
+  - Returns Lifted.missing when N_audited = 0
+  implementation_package: chemistry.reasoning.evaluator
+  implementation_function: evaluate_verifiable_reasoning_benchmark
+  paper_ids:
+  - PAPER-0105
+- id: EQ-0113
+  name: Ranking instability
+  domain: benchmark_intelligence
+  latex: \Delta_{\mathrm{rank}} = 1 - \tau(R_{\mathrm{all}}, R_{\mathrm{restricted}})
+  classification: EVALUATION_METRIC
+  variables:
+    tau: Kendall rank correlation across shared models
+  scope_and_assumptions:
+  - Quantifies leaderboard reordering under stricter leakage controls
+  implementation_package: benchmarks.statistics.grouped_bootstrap
+  implementation_function: kendall_ranking_instability
+  interactive_pilot_enabled: true
+  paper_ids:
+  - PAPER-0012
+  - PAPER-0108
+- id: EQ-0114
+  name: Illustrative effective evidence size
+  domain: evidence_calculus
+  latex: n_{\mathrm{eff}} = \frac{n}{1 + (n - 1)\rho}
+  classification: MATHEMATICAL_MODEL
+  variables:
+    n: Reported concordant records
+    rho: Assumed equal pairwise correlation
+  scope_and_assumptions:
+  - Requires equal-variance equicorrelated assumption; lineage alone does not supply measured rho
+  implementation_package: benchmarks.statistics.grouped_bootstrap
+  implementation_function: effective_sample_size_shared_lineage
+  interactive_pilot_enabled: true
+  paper_ids:
+  - PAPER-0012
+- id: EQ-0115
+  name: Non-compensatory credibility predicate
+  domain: credibility_governance
+  latex: \mathrm{Ready}(H) = \bigwedge_{r_i \in R(H)} \mathbb{I}[S(r_i) = \mathrm{SATISFIED}]
+  classification: FORMAL_PREDICATE
+  variables:
+    R(H): Mandatory evidence requirements for Context of Use H
+  scope_and_assumptions:
+  - Strong benchmark metrics never compensate for missing mandatory provenance
+  implementation_package: credibility.evidence_requirements
+  implementation_function: evaluate_credibility_readiness
+  paper_ids:
+  - PAPER-0108
+- id: EQ-0116
+  name: Conditional bridge admission
+  domain: evidence_calculus
+  latex: \mathrm{Admit}(B) \iff \left(\forall p \in P_B,\ \mathrm{Sat}(p)\right) \land (F_B = \emptyset) \land \mathrm{Rev}(B)
+  classification: FORMAL_PREDICATE
+  variables:
+    P_B: Required bridge premises
+    F_B: Active falsifiers
+  scope_and_assumptions:
+  - Admitted bridges remain scope-bound and carry BAR_INCREMENT = 0
+  implementation_package: evidence.bridge_contracts
+  implementation_function: evaluate_bridge
+  interactive_pilot_enabled: true
+  paper_ids:
+  - PAPER-0012
+- id: EQ-0117
+  name: Hard-scope retrieval restriction
+  domain: literature_intelligence
+  latex: 'D_{\mathrm{allowed}} = \left\{d \in D : \bigwedge_{i=1}^{m} P_i(d)\right\}, \quad R(d, q) = \sum_{j=1}^{k}
+    \frac{w_j}{c + \mathrm{rank}_j(d, q)}'
+  classification: RETRIEVAL_INVARIANT
+  variables:
+    P_i: Boolean manuscript/host/preprint/version restrictions
+  scope_and_assumptions:
+  - No out-of-scope record can enter results regardless of semantic score
+  implementation_package: literature.retrieval.hard_filter
+  implementation_function: HardFilterEvidenceRetriever.retrieve_scoped_envelope
+  paper_ids:
+  - PAPER-0012
+- id: EQ-0118
+  name: Segmented scientific progress invariant
+  domain: evidence_calculus
+  latex: \mathrm{Filled}(P) \le |\mathcal{M}_P| - 1 \quad \text{whenever } \mathrm{Status}(P) = \mathrm{OPEN}
+  classification: LEDGER_INVARIANT
+  variables:
+    M_P: Ordered milestones of standing open problem P
+  scope_and_assumptions:
+  - Proposals, pilots, and unverified preprints carry BAR_INCREMENT = 0
+  implementation_package: evidence.verification.problem_ledger
+  implementation_function: problem_progress
+  paper_ids:
+  - PAPER-0012

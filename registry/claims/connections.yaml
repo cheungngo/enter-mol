@@ -2,29 +2,82 @@
   source_id: PAPER-0001
   target_id: PAPER-0003
   kind: SOURCE_DEPENDENCY
-  rationale: OpenFold3 reimplements AlphaFold 3 architectural concepts under Apache-2.0 without inheriting AF3 weights as a premise.
-
+  rationale: OpenFold3 reimplements AlphaFold 3 architectural concepts under Apache-2.0 without inheriting AF3 weights
+    as a premise.
 - edge_id: EDGE-002
   source_id: PAPER-0011
   target_id: PAPER-0012
   kind: DECLARED_PREREQUISITE
-  rationale: Late-2026 co-folding audits adopt PoseBusters physical plausibility checks as a declared evaluation prerequisite.
+  rationale: Late-2026 co-folding audits adopt PoseBusters physical plausibility checks as a declared evaluation
+    prerequisite.
   verified_passage_id: PAPER-0011-P1
-
 - edge_id: EDGE-003
   source_id: MODEL-BOLTZ-2
   target_id: PAPER-0012
   kind: SEPARATION
-  rationale: SEP-002/003/006 separation boundary between single-frame co-folded ipTM/affinity estimates and explicit-water MD / wet-lab Kd.
-
+  rationale: SEP-002/003/006 separation boundary between single-frame co-folded ipTM/affinity estimates and explicit-water
+    MD / wet-lab Kd.
 - edge_id: EDGE-004
   source_id: CLAIM-0001
   target_id: CLAIM-0002
   kind: CONTRADICTION
-  rationale: Divergence between author-reported co-folding benchmark pass rates and post-cutoff novel-chemotype generalization.
-
+  rationale: Divergence between author-reported co-folding benchmark pass rates and post-cutoff novel-chemotype
+    generalization.
 - edge_id: EDGE-005
   source_id: HYP-0001
   target_id: PAPER-0012
   kind: EMERGENCE_PROPOSAL
-  rationale: Proposed observational-fibre bridge linking static co-folding clash rates with 40 ns MD water-displacement drift (purple proposal, bar_increment = 0).
+  rationale: Proposed observational-fibre bridge linking static co-folding clash rates with 40 ns MD water-displacement
+    drift (purple proposal, bar_increment = 0).
+- edge_id: EDGE-006
+  source_id: MODEL-BIOEMU-2
+  target_id: MODEL-BIOEMU-V1
+  kind: SUPERSEDES
+  rationale: BioEmu-2 replaces monomer backbone sampling with ~500M all-atom multi-component diffusion without inheriting
+    v1 folding-free-energy calibration claims (SUPERSEDES != DECLARED_PREREQUISITE).
+- edge_id: EDGE-007
+  source_id: DATASET-OMOL25
+  target_id: MODEL-UMA-S-1P2P1
+  kind: DATASET_DEPENDENCY
+  rationale: UMA checkpoints depend on OMol25 wB97M-V DFT reference calculations.
+- edge_id: EDGE-008
+  source_id: MODEL-AF3
+  target_id: MODEL-ISODDE
+  kind: MODEL_DEPENDENCY
+  rationale: IsoDDE builds on Isomorphic/DeepMind structural modeling lineage under closed commercial terms.
+- edge_id: EDGE-009
+  source_id: PAPER-0012
+  target_id: CLAIM-0003
+  kind: INDEPENDENT_REPRODUCTION
+  rationale: Late-2026 independent structural audits reproduce the non-equivalence between ipTM and Kd specificity.
+  verified_passage_id: PAPER-0012-P1
+- edge_id: EDGE-010
+  source_id: BRIDGE-0002
+  target_id: CLAIM-0103
+  kind: CONDITIONAL_BRIDGE
+  rationale: Statistical-mechanical MD reweighting bridges raw BioEmu ensemble seeds to Boltzmann conformational
+    populations within force-field scope (bar_increment = 0).
+- edge_id: EDGE-011
+  source_id: CLAIM-0004
+  target_id: CLAIM-0001
+  kind: COUNTEREXAMPLE
+  rationale: High-confidence clashing poses provide concrete counterexample witnesses against treating confidence
+    scores alone as physical binding proof.
+  verified_passage_id: PAPER-0011-P1
+- edge_id: EDGE-012
+  source_id: MODEL-BOLTZ-2
+  target_id: MODEL-BOLTZGEN
+  kind: SHARED_LINEAGE
+  rationale: Shared architectural and training ecosystem ancestry requires non-independence accounting during refolding
+    cross-checks (SEP-036).
+- edge_id: EDGE-013
+  source_id: DATASET-TAHOE-100M
+  target_id: MODEL-STATE-V1
+  kind: DATASET_DEPENDENCY
+  rationale: State perturbation model pretrains on Tahoe-100M single-cell chemical response profiles.
+- edge_id: EDGE-014
+  source_id: DATASET-ARC-VCC-2025
+  target_id: DATASET-ARC-VCC-2026
+  kind: SEPARATION
+  rationale: cell-eval (2025) and cell-eval2 (2026 unseen-cell-line 10x Flex CRISPRi) use distinct metric profiles
+    and cannot be merged without host reconciliation.
