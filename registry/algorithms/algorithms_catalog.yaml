@@ -134,3 +134,154 @@
   - EMOL04vX
   execution_level: H3
   bar_increment: 0
+- id: ALG-TRACE-1
+  name: TRACE Unified Typed Recovery and Ambiguity Calculus for Evidence
+  priority: P0
+  rank_section_24: 1
+  originality_potential: Very high
+  practical_value: Very high
+  module: entermol.calculus.trace
+  suite: EMOL08
+  execution_level: H4
+  bar_increment: 0
+- id: ALG-ASSAY-CONN-1
+  name: Bipartite Assay Connectivity & Contrast Identifiability Certificate
+  priority: P0
+  rank_section_24: 3
+  originality_potential: Very high
+  practical_value: Very high
+  module: entermol.assays
+  suite: EMOL04
+  execution_level: H3
+  bar_increment: 0
+- id: ALG-MQL-1
+  name: Molecular Quotient Lattice (Partial-Order Equivalence Hierarchy)
+  priority: P0
+  rank_section_24: 4
+  originality_potential: High
+  practical_value: Very high
+  module: entermol.calculus.quotient_lattice
+  suite: EMOL04
+  execution_level: H3
+  bar_increment: 0
+- id: ALG-ACDE-1
+  name: Activity-Cliff Cause Decomposition Engine (Experiment vs Representation vs
+    Model)
+  priority: P0
+  rank_section_24: 6
+  originality_potential: Very high
+  practical_value: Very high
+  module: entermol.medchem
+  suite: EMOL04
+  execution_level: H3
+  bar_increment: 0
+- id: ALG-MDC-1
+  name: Molecular Difference Calculus & Covariance-Aware Nonadditivity Z-Test
+  priority: P0
+  rank_section_24: 7
+  originality_potential: High
+  practical_value: Very high
+  module: entermol.medchem
+  suite: EMOL04
+  execution_level: H3
+  bar_increment: 0
+- id: ALG-MRD-1
+  name: Pythagorean Molecular Recoverability Deficit & 9-Rung Resolution Ladder
+  priority: P0
+  rank_section_24: 8
+  originality_potential: Very high
+  practical_value: High
+  module: entermol.calculus.recovery
+  suite: EMOL04
+  execution_level: H3
+  bar_increment: 0
+- id: ALG-EMNA-1
+  name: Workflow Operator Noncommutativity Commutator Audit
+  priority: P1
+  rank_section_24: 9
+  originality_potential: Very high
+  practical_value: High
+  module: entermol.calculus.noncommutativity
+  suite: EMOL08
+  execution_level: H3
+  bar_increment: 0
+- id: ALG-EMIT-1
+  name: Molecular Scalar Invariance & SO(3) Force Equivariance Testing
+  priority: P1
+  rank_section_24: 10
+  originality_potential: High
+  practical_value: Very high
+  module: entermol.calculus.invariance
+  suite: EMOL05
+  execution_level: H3
+  bar_increment: 0
+- id: ALG-TCR-HODGE-1
+  name: Thermodynamic Cycle Residual & Weighted Graph Hodge Decomposition
+  priority: P1
+  rank_section_24: 11
+  originality_potential: High
+  practical_value: High
+  module: entermol.binding
+  suite: EMOL05
+  execution_level: H3
+  bar_increment: 0
+- id: ALG-POSC-1
+  name: Partial-Observation Selectivity Interval Calculus
+  priority: P1
+  rank_section_24: 12
+  originality_potential: High
+  practical_value: Very high
+  module: entermol.therapeutics.selectivity
+  suite: EMOL04
+  execution_level: H3
+  bar_increment: 0
+- id: ALG-GPBC-1
+  name: Genetic-to-Pharmacological Bridge Calculus (11-Package enter-genomics Bridge)
+  priority: P1
+  rank_section_24: 14
+  originality_potential: Very high
+  practical_value: Very high
+  module: entermol.targets
+  suite: EMOL07
+  execution_level: H3
+  bar_increment: 0
+- id: ALG-EMCE-1
+  name: Scientific Counterexample & Delta-Debugging Minimization Engine
+  priority: P1
+  rank_section_24: 15
+  originality_potential: Very high
+  practical_value: High
+  module: entermol.calculus.closure
+  suite: EMOL08
+  execution_level: H3
+  bar_increment: 0
+- id: ALG-MMC-1
+  name: Asymmetric Multiscale Molecular Coverage & TwoNN Intrinsic Dimension
+  priority: P1
+  rank_section_24: 16
+  originality_potential: High
+  practical_value: High
+  module: entermol.chemspace
+  suite: EMOL04
+  execution_level: H3
+  bar_increment: 0
+- id: ALG-PRF-1
+  name: 4PL Hill Curve Constrained Profile-Likelihood Pharmacological Response Fibre
+  priority: P1
+  rank_section_24: 17
+  originality_potential: Very high
+  practical_value: High
+  module: entermol.pharmacology
+  suite: EMOL05
+  execution_level: H3
+  bar_increment: 0
+- id: ALG-SETT-1
+  name: 10-Family x 6-Stratum Safety Evidence Triangulation Tensor
+  priority: P1
+  rank_section_24: 18
+  originality_potential: High
+  practical_value: Very high
+  module: entermol.safety.toxicology
+  suite: EMOL06
+  execution_level: H3
+  bar_increment: 0

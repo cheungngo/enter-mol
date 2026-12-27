@@ -1,0 +1,60 @@
+- id: OBS-CONTRACT-MQL-001
+  name: Standardized Molecular Identity Observation Channel
+  stages:
+  - raw_molblock
+  - desalted_parent
+  - connectivity_skeleton
+  - morgan_r2_2048
+  discarded_information:
+  - counterion_stoichiometry
+  - stereochemical_parity_at_connectivity_stage
+  - 3d_conformer_boltzmann_weights
+  applicable_rules:
+  - SEP-041
+  - SEP-079
+  bar_increment: 0
+- id: OBS-CONTRACT-ASSAY-002
+  name: Heterogeneous Bioassay Dose-Response Channel
+  stages:
+  - raw_plate_fluorescence
+  - normalized_percent_inhibition
+  - fitted_4pl_ic50
+  - thresholded_binary_active
+  discarded_information:
+  - hill_slope_steepness
+  - partial_efficacy_ceiling_emax
+  - censoring_boundary_direction
+  applicable_rules:
+  - SEP-069
+  - SEP-070
+  - SEP-071
+  bar_increment: 0
+- id: OBS-CONTRACT-ENSEMBLE-003
+  name: Conformational Ensemble to Static Pose Summary Channel
+  stages:
+  - boltzmann_microstate_distribution
+  - ensemble_average_observable
+  - single_minimum_energy_pose
+  discarded_information:
+  - conformational_entropy
+  - excited_bioactive_microstate_variance
+  - cryptic_pocket_opening_probability
+  applicable_rules:
+  - SEP-020
+  - SEP-072
+  bar_increment: 0
+- id: OBS-CONTRACT-GENOMIC-004
+  name: Human Genetic Association to Pharmacological Modulation Channel
+  stages:
+  - gwas_coloc_mr_twas_signal
+  - target_gene_assignment
+  - adult_pharmacological_perturbation_hypothesis
+  discarded_information:
+  - developmental_timing_window
+  - agonism_vs_antagonism_vs_degradation_sign
+  - on_target_tissue_safety_liability
+  applicable_rules:
+  - SEP-029
+  - SEP-074
+  - SEP-075
+  bar_increment: 0

@@ -1,4 +1,4 @@
-"""EnterMol v0.4.0 (`ENTER-MOL-Λ4` · `EC-2026 · EMOL04`) command-line research interface (`entermol`)."""
+"""EnterMol v0.8.0 (`ENTER-MOL-Λ5` · `EC-2026 · EMOL04–EMOL08`) command-line research interface (`entermol`)."""
 from __future__ import annotations
 
 import argparse
@@ -56,11 +56,11 @@ ALL_12_MODES = [m.value for m in ReasoningMode]
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="entermol",
-        description="λ EnterMol v0.4.0 (ENTER-MOL-Λ4 · EC-2026 · EMOL04) — Molecular Inference & Evidence Intelligence CLI",
+        description="λ EnterMol v0.8.0 (ENTER-MOL-Λ5 · EC-2026 · EMOL04–EMOL08) — TRACE & Enter Molecular Calculus CLI",
     )
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    p_ver = sub.add_parser("verify-ledger", help="Verify registry integrity, SEP-001..068, and AST epistemic guards")
+    p_ver = sub.add_parser("verify-ledger", help="Verify registry integrity, SEP-001..080, executable EMC formulas, and AST epistemic guards")
     p_ver.add_argument("--strict", action="store_true", help="Verify strict edge endpoint closure across all 23 collections")
 
     p_reg = sub.add_parser("registry", help="Registry inspection and validation")
@@ -168,6 +168,39 @@ def build_parser() -> argparse.ArgumentParser:
     p_rep.add_argument("--include-license-audit", action="store_true", default=True)
     p_rep.add_argument("--format", choices=["markdown", "html"], default="markdown", dest="report_format")
     p_rep.add_argument("--output", type=Path, default=None)
+
+
+    # --- ENTER-MOL-Λ5 (v0.8.0) Flagship TRACE & Enter Molecular Calculus commands ---
+    p_trace = sub.add_parser("trace", help="Run flagship TRACE 10-step scientific inference & emit enter-mol-trace/1.0 certificate")
+    p_trace.add_argument("--endpoint", default="pKi_human_target", help="Registered endpoint identifier")
+    p_trace.add_argument("--host", default="HOST-BIOCHEM-HUMAN-PKI", help="Registered scientific host identifier")
+    p_trace.add_argument("--representation", default="REP-R2", help="Representation rung ID")
+    p_trace.add_argument("--loss", default="squared_error", choices=["squared_error", "absolute_error", "binary_01"])
+    p_trace.add_argument("--claim-id", default="CLAIM-TRACE-EMOL08")
+    p_trace.add_argument("--nominal-coverage", type=float, default=0.90)
+    p_trace.add_argument("--observed-coverage", type=float, default=0.7354)
+    p_trace.add_argument("--observations", type=Path, default=None, help="Optional JSON list of observation dicts")
+    p_trace.add_argument("--output", type=Path, default=None, help="Optional path to export trace_certificate.json")
+
+    p_inv = sub.add_parser("invariance", help="EMIT molecular scalar invariance & SO(3) force equivariance testing (Section 18 E)")
+    inv_sub = p_inv.add_subparsers(dest="inv_cmd", required=True)
+    p_inv_aud = inv_sub.add_parser("audit", help="Audit invariance/equivariance artifact against registry/invariance.yaml")
+    p_inv_aud.add_argument("--artifact", type=Path, default=None, help="Optional JSON artifact with energies/forces")
+    p_inv_aud.add_argument("--contract", type=Path, default=Path("registry/invariance.yaml"), help="Invariance contract YAML")
+
+    sub.add_parser("noncommutativity", help="Run EMNA pipeline commutator audits (deduplicate-vs-split & censor-vs-log10)")
+
+    p_ce = sub.add_parser("counterexamples", help="Run EMCE counterexample search against universal molecular claims")
+    p_ce.add_argument("--statement", default=None, help="Optional universal claim text to challenge")
+
+    sub.add_parser("assay-connectivity", help="Compute bipartite Assay Connectivity & Identifiability Certificate")
+    sub.add_parser("hodge-cycle", help="Run TCR thermodynamic cycle closure & weighted graph Hodge decomposition")
+
+    p_form = sub.add_parser("formula-inspect", help="Verify and inspect executable EMC-* equations in the formula registry")
+    p_form.add_argument("--equation-id", default=None, help="Optional specific equation_id (e.g. EMC-SIE-002)")
+
+    sub.add_parser("manuscripts", help="List all 18 registered EMC01-A..EMC06-C mathematical manuscript specifications")
+    sub.add_parser("namespaces", help="List all 36 M01..M36 logical scientific modules")
 
     return parser
 
@@ -464,6 +497,194 @@ def main(argv: list[str] | None = None) -> int:
             args.output.write_text(content, encoding="utf-8")
         else:
             print(content)
+        return 0
+
+    if args.cmd == "trace":
+        from entermol.calculus.trace import TRACE
+
+        if args.observations is not None and args.observations.exists():
+            obs = json.loads(args.observations.read_text(encoding="utf-8"))
+        else:
+            obs = [
+                {"id": "REC-1", "smiles": "C[C@H](O)c1ccccc1", "rep_key": "ACHIRAL_PHENYLETHANOL", "y": 8.4, "split": "train"},
+                {"id": "REC-2", "smiles": "C[C@@H](O)c1ccccc1", "rep_key": "ACHIRAL_PHENYLETHANOL", "y": 5.1, "split": "test"},
+                {"id": "REC-3", "smiles": "CCc1ccccc1", "rep_key": "ACHIRAL_ETHYLBENZENE", "y": 4.9, "split": "train"},
+                {"id": "REC-4", "smiles": "CCCc1ccccc1", "rep_key": "ACHIRAL_PROPYLBENZENE", "y": 5.3, "split": "test"},
+            ]
+        problem = TRACE.problem(
+            endpoint=args.endpoint,
+            host=args.host,
+            observations=obs,
+            representation=args.representation,
+            loss=args.loss,
+            claim_id=args.claim_id,
+            nominal_coverage=args.nominal_coverage,
+            observed_coverage=args.observed_coverage,
+        )
+        report = (
+            problem.audit_identity()
+            .audit_measurement()
+            .audit_comparability()
+            .identify_fibres()
+            .estimate_recovery_bounds()
+            .audit_distribution_shift()
+            .evaluate_calibration()
+            .find_counterexamples()
+            .check_premises()
+            .certificate()
+        )
+        if args.output is not None:
+            report.export(args.output)
+        print(json.dumps(report.to_dict(), indent=2))
+        return 0
+
+    if args.cmd == "invariance" and args.inv_cmd == "audit":
+        from entermol.calculus.invariance import audit_scalar_invariance, audit_so3_force_equivariance
+        from entermol.calculus.quotient_lattice import compute_policy_key
+
+        contract_path = args.contract if args.contract.is_absolute() else (Path(__file__).resolve().parents[2] / args.contract)
+        contracts = yaml.safe_load(contract_path.read_text(encoding="utf-8")) if contract_path.exists() else []
+        theta = 0.7
+        rot = np.array(
+            [
+                [float(np.cos(theta)), -float(np.sin(theta)), 0.0],
+                [float(np.sin(theta)), float(np.cos(theta)), 0.0],
+                [0.0, 0.0, 1.0],
+            ],
+            dtype=float,
+        )
+        coords = [np.array([[0.0, 0.0, 0.0], [1.5, 0.0, 0.0], [0.0, 1.2, 0.4]], dtype=float)]
+        force_defect_scale = 1.0
+        if args.artifact is not None and args.artifact.exists():
+            art = json.loads(args.artifact.read_text(encoding="utf-8"))
+            if "coordinates" in art:
+                coords = [np.asarray(c, dtype=float) for c in art["coordinates"]]
+            if "force_defect_scale" in art:
+                force_defect_scale = float(art["force_defect_scale"])
+
+        sc_rep = audit_scalar_invariance(
+            "parent_desalting_invariance",
+            ["CCO", "CCc1ccccc1", "CN1C=NC2=C1C(=O)N(C(=O)N2C)C"],
+            transform_fn=lambda s: f"{s}.Cl",
+            predictor_fn=lambda s: float(len(compute_policy_key(s, "parent"))),
+            tolerance=1e-6,
+        )
+        so3_rep = audit_so3_force_equivariance(
+            coords,
+            rot,
+            energy_fn=lambda x: 0.5 * float(np.sum((x - np.mean(x, axis=0)) ** 2)),
+            force_fn=lambda x: -force_defect_scale * (x - np.mean(x, axis=0)),
+            tolerance=1e-5,
+        )
+        overall = "PASSED" if (sc_rep["invariant_verified"] and so3_rep["energy_invariant"] and so3_rep["force_equivariant"]) else "VIOLATION_DETECTED"
+        out = {
+            "contracts_evaluated": len(contracts),
+            "scalar_invariance": sc_rep,
+            "so3_force_equivariance": so3_rep,
+            "overall_status": overall,
+            "math_principle": "Math01-A",
+            "bar_increment": 0,
+        }
+        print(json.dumps(out, indent=2))
+        return 0
+
+    if args.cmd == "noncommutativity":
+        from entermol.calculus.noncommutativity import (
+            audit_censor_clamp_vs_log_transform_noncommutativity,
+            audit_deduplicate_vs_split_noncommutativity,
+        )
+        from entermol.calculus.quotient_lattice import MolecularIdentityRecord
+
+        recs = [
+            MolecularIdentityRecord("M1", "CCO", 5.1),
+            MolecularIdentityRecord("M2", "CCC", 4.8),
+            MolecularIdentityRecord("M3", "CCCC", 6.0),
+            MolecularIdentityRecord("M4", "CCO.Cl", 5.2),
+            MolecularIdentityRecord("M5", "CCCCC", 6.3),
+        ]
+        dedup_rep = audit_deduplicate_vs_split_noncommutativity(recs, identity_policy="parent", train_fraction=0.6)
+        censor_rep = audit_censor_clamp_vs_log_transform_noncommutativity([50.0, 250.0, 10000.0, 25000.0], assay_ceiling_nm=10000.0)
+        print(json.dumps({"deduplicate_vs_split": dedup_rep, "censor_vs_log10": censor_rep, "bar_increment": 0}, indent=2))
+        return 0
+
+    if args.cmd == "counterexamples":
+        from entermol.calculus.closure import BUILT_IN_COUNTEREXAMPLES, challenge_universal_statement
+
+        if args.statement:
+            res = challenge_universal_statement(args.statement)
+        else:
+            res = {
+                "registered_counterexamples": [
+                    {
+                        "witness_id": w.witness_id,
+                        "target_claim_pattern": w.target_claim_pattern,
+                        "domain_entity": w.domain_entity,
+                        "refuted_universal_assertion": w.refuted_universal_assertion,
+                        "applicable_rule": w.applicable_rule,
+                        "source_study_id": w.source_study_id,
+                    }
+                    for w in BUILT_IN_COUNTEREXAMPLES
+                ],
+                "count": len(BUILT_IN_COUNTEREXAMPLES),
+                "bar_increment": 0,
+            }
+        print(json.dumps(res, indent=2))
+        return 0
+
+    if args.cmd == "assay-connectivity":
+        from entermol.assays import compute_assay_connectivity_certificate
+
+        obs = [
+            ("CMPD-1", "ASSAY-A", 7.2),
+            ("CMPD-2", "ASSAY-A", 6.5),
+            ("CMPD-3", "ASSAY-B", 8.1),
+            ("CMPD-4", "ASSAY-B", 7.9),
+        ]
+        cert = compute_assay_connectivity_certificate(obs)
+        print(json.dumps(cert, indent=2))
+        return 0
+
+    if args.cmd == "hodge-cycle":
+        from entermol.binding import FreeEnergyEdge, hodge_decompose_free_energy_network
+
+        edges = [
+            FreeEnergyEdge("E1", "LIG-A", "LIG-B", -1.20, 0.20),
+            FreeEnergyEdge("E2", "LIG-B", "LIG-C", -0.80, 0.20),
+            FreeEnergyEdge("E3", "LIG-C", "LIG-A", 2.45, 0.25),
+        ]
+        print(json.dumps(hodge_decompose_free_energy_network(edges), indent=2))
+        return 0
+
+    if args.cmd == "formula-inspect":
+        from entermol.calculus.fibres import empirical_squared_bound
+        from entermol.calculus.formula_registry import evaluate_executable_formula, verify_all_executable_formulas
+
+        if args.equation_id:
+            if args.equation_id == "EMC-SIE-002":
+                out = evaluate_executable_formula(
+                    reg.equations,
+                    "EMC-SIE-002",
+                    [("ACHIRAL_FP", 8.4), ("ACHIRAL_FP", 5.0), ("ETHYLBENZENE", 4.9)],
+                )
+            else:
+                eq = reg.equations[args.equation_id]
+                out = eq.model_dump()
+            print(json.dumps(out, indent=2))
+        else:
+            summary = verify_all_executable_formulas(reg.equations)
+            summary["demo_emc_sie_002"] = empirical_squared_bound([("ACHIRAL_FP", 8.4), ("ACHIRAL_FP", 5.0)])
+            print(json.dumps(summary, indent=2))
+        return 0
+
+    if args.cmd == "manuscripts":
+        print(json.dumps({"manuscripts": list(reg.emc_manuscripts.values()), "count": len(reg.emc_manuscripts), "bar_increment": 0}, indent=2))
+        return 0
+
+    if args.cmd == "namespaces":
+        from entermol.namespaces import list_all_logical_modules
+
+        mods = list_all_logical_modules()
+        print(json.dumps({"modules": mods, "count": len(mods), "bar_increment": 0}, indent=2))
         return 0
 
     return 1

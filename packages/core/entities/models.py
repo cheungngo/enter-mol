@@ -287,18 +287,43 @@ class EquationRecord(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     id: str
+    equation_id: str | None = None
     name: str
-    domain: str
+    version: str = "1.0.0"
+    domain: str = "enter_molecular_calculus"
     latex: str
     classification: str = "MATHEMATICAL_RESULT"
     variables: dict[str, str] = Field(default_factory=dict)
     scope_and_assumptions: list[str] = Field(default_factory=list)
+    requirements: list[str] = Field(default_factory=list)
+    does_not_establish: list[str] = Field(default_factory=list)
+    implementation: dict[str, str] | None = None
     implementation_package: str | None = None
     implementation_function: str | None = None
     scientific_applicability_status: str = "CONTEXT_DEPENDENT"
     interactive_pilot_enabled: bool = False
     changes_scientific_status: Literal[False] = False
     paper_ids: list[str] = Field(default_factory=list)
+
+    @model_validator(mode="before")
+    @classmethod
+    def _normalize_emc_equation_fields(cls, data: object) -> object:
+        if isinstance(data, dict):
+            d = dict(data)
+            if "id" not in d and "equation_id" in d:
+                d["id"] = d["equation_id"]
+            if "equation_id" not in d and "id" in d:
+                d["equation_id"] = d["id"]
+            impl = d.get("implementation")
+            if isinstance(impl, dict):
+                if not d.get("implementation_package") and impl.get("module"):
+                    d["implementation_package"] = impl["module"]
+                if not d.get("implementation_function") and impl.get("function"):
+                    d["implementation_function"] = impl["function"]
+            if d.get("requirements") and not d.get("scope_and_assumptions"):
+                d["scope_and_assumptions"] = list(d["requirements"])
+            return d
+        return data
 
 
 class MoleculeRecord(BaseModel):

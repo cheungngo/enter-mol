@@ -408,7 +408,7 @@
   prohibited_target: DEMONSTRATED_MODEL_MEMORIZATION
   permitted_target:
   - HIGH_EXPOSURE_PROXIMITY
-  allocated_in: v0.4.0_lambda4
+  allocated_in: v0.4.0_lambda4 (EC-2026 EMOL04 SEP-041..068)
 - id: RULE-SEP-042
   rule_id: SEP-042
   axiom: No observed training overlap != zero exposure
@@ -418,7 +418,7 @@
   prohibited_target: GUARANTEED_ZERO_EXPOSURE
   permitted_target:
   - NO_OBSERVED_OVERLAP_IN_MANIFEST
-  allocated_in: v0.4.0_lambda4
+  allocated_in: v0.4.0_lambda4 (EC-2026 EMOL04 SEP-041..068)
 - id: RULE-SEP-043
   rule_id: SEP-043
   axiom: Dataset existence != dataset execution
@@ -428,7 +428,7 @@
   prohibited_target: H3_EMPIRICAL_EXECUTION
   permitted_target:
   - H0_METADATA_VERIFIED
-  allocated_in: v0.4.0_lambda4
+  allocated_in: v0.4.0_lambda4 (EC-2026 EMOL04 SEP-041..068)
 - id: RULE-SEP-044
   rule_id: SEP-044
   axiom: Adapter registration != model inference
@@ -438,7 +438,7 @@
   prohibited_target: LIVE_CHECKPOINT_INFERENCE
   permitted_target:
   - H1_OR_H2_ARTIFACT_AUDIT
-  allocated_in: v0.4.0_lambda4
+  allocated_in: v0.4.0_lambda4 (EC-2026 EMOL04 SEP-041..068)
 - id: RULE-SEP-045
   rule_id: SEP-045
   axiom: Successful execution != supported scientific hypothesis
@@ -448,7 +448,7 @@
   prohibited_target: SUPPORTED_SCIENTIFIC_HYPOTHESIS
   permitted_target:
   - EXECUTION_VERIFIED_ONLY
-  allocated_in: v0.4.0_lambda4
+  allocated_in: v0.4.0_lambda4 (EC-2026 EMOL04 SEP-041..068)
 - id: RULE-SEP-046
   rule_id: SEP-046
   axiom: Exact fibre bound != approximate-neighborhood diagnostic
@@ -458,7 +458,7 @@
   prohibited_target: EXACT_IMPOSSIBILITY_CERTIFICATE
   permitted_target:
   - EMPIRICAL_SENSITIVITY_DIAGNOSTIC
-  allocated_in: v0.4.0_lambda4
+  allocated_in: v0.4.0_lambda4 (EC-2026 EMOL04 SEP-041..068)
 - id: RULE-SEP-047
   rule_id: SEP-047
   axiom: Worst-case loss != average loss
@@ -468,7 +468,7 @@
   prohibited_target: AVERAGE_RMSE_BOUND
   permitted_target:
   - LOSS_MATCHED_CERTIFICATE
-  allocated_in: v0.4.0_lambda4
+  allocated_in: v0.4.0_lambda4 (EC-2026 EMOL04 SEP-041..068)
 - id: RULE-SEP-048
   rule_id: SEP-048
   axiom: Empirical lower bound != population lower bound
@@ -478,7 +478,7 @@
   prohibited_target: POPULATION_RISK_LOWER_BOUND
   permitted_target:
   - OBSERVED_SAMPLE_CERTIFICATE
-  allocated_in: v0.4.0_lambda4
+  allocated_in: v0.4.0_lambda4 (EC-2026 EMOL04 SEP-041..068)
 - id: RULE-SEP-049
   rule_id: SEP-049
   axiom: Reduced collisions != improved generalization
@@ -488,7 +488,7 @@
   prohibited_target: IMPROVED_TEST_GENERALIZATION
   permitted_target:
   - REPRESENTATION_REFINEMENT_ONLY
-  allocated_in: v0.4.0_lambda4
+  allocated_in: v0.4.0_lambda4 (EC-2026 EMOL04 SEP-041..068)
 - id: RULE-SEP-050
   rule_id: SEP-050
   axiom: Nominal coverage != empirical coverage
@@ -498,7 +498,7 @@
   prohibited_target: ACHIEVED_EMPIRICAL_COVERAGE
   permitted_target:
   - EMPIRICALLY_AUDITED_COVERAGE
-  allocated_in: v0.4.0_lambda4
+  allocated_in: v0.4.0_lambda4 (EC-2026 EMOL04 SEP-041..068)
 - id: RULE-SEP-051
   rule_id: SEP-051
   axiom: Marginal coverage != subgroup coverage
@@ -508,7 +508,7 @@
   prohibited_target: WORST_GROUP_CONDITIONAL_COVERAGE
   permitted_target:
   - GROUP_STRATIFIED_COVERAGE
-  allocated_in: v0.4.0_lambda4
+  allocated_in: v0.4.0_lambda4 (EC-2026 EMOL04 SEP-041..068)
 - id: RULE-SEP-052
   rule_id: SEP-052
   axiom: AUROC != probability calibration
@@ -518,7 +518,7 @@
   prohibited_target: CALIBRATED_UNCERTAINTY
   permitted_target:
   - DISCRIMINATION_ONLY
-  allocated_in: v0.4.0_lambda4
+  allocated_in: v0.4.0_lambda4 (EC-2026 EMOL04 SEP-041..068)
 - id: RULE-SEP-053
   rule_id: SEP-053
   axiom: Derived thermodynamic correlation != independent mechanism
@@ -529,7 +529,7 @@
   prohibited_target: INDEPENDENT_COMPENSATION_MECHANISM
   permitted_target:
   - ALGEBRAIC_COUPLING_AUDITED
-  allocated_in: v0.4.0_lambda4
+  allocated_in: v0.4.0_lambda4 (EC-2026 EMOL04 SEP-041..068)
 - id: RULE-SEP-054
   rule_id: SEP-054
   axiom: Structural deviation != experimentally demonstrated dynamics
@@ -540,7 +540,7 @@
   prohibited_target: DEMONSTRATED_CONFORMATIONAL_DYNAMICS
   permitted_target:
   - ALIGNMENT_WITNESSED_DISCREPANCY
-  allocated_in: v0.4.0_lambda4
+  allocated_in: v0.4.0_lambda4 (EC-2026 EMOL04 SEP-041..068)
 - id: RULE-SEP-055
   rule_id: SEP-055
   axiom: Structural alert != demonstrated toxicity
@@ -550,7 +550,7 @@
   prohibited_target: DEMONSTRATED_IN_VIVO_TOXICITY
   permitted_target:
   - STRUCTURAL_HAZARD_HYPOTHESIS
-  allocated_in: v0.4.0_lambda4
+  allocated_in: v0.4.0_lambda4 (EC-2026 EMOL04 SEP-041..068)
 - id: RULE-SEP-056
   rule_id: SEP-056
   axiom: Suspect report != primary-suspect attribution
@@ -560,7 +560,7 @@
   prohibited_target: VERIFIED_PRIMARY_SUSPECT_ATTRIBUTION
   permitted_target:
   - ROLE_COD_AUDITED_REPORT
-  allocated_in: v0.4.0_lambda4
+  allocated_in: v0.4.0_lambda4 (EC-2026 EMOL04 SEP-041..068)
 - id: RULE-SEP-057
   rule_id: SEP-057
   axiom: Drug-event co-occurrence != causal attribution
@@ -570,7 +570,7 @@
   prohibited_target: CAUSAL_ADVERSE_EVENT_INCIDENCE
   permitted_target:
   - PHARMACOVIGILANCE_SIGNAL_HYPOTHESIS
-  allocated_in: v0.4.0_lambda4
+  allocated_in: v0.4.0_lambda4 (EC-2026 EMOL04 SEP-041..068)
 - id: RULE-SEP-058
   rule_id: SEP-058
   axiom: Trial count != clinical efficacy
@@ -580,7 +580,7 @@
   prohibited_target: DEMONSTRATED_CLINICAL_EFFICACY
   permitted_target:
   - TRANSLATIONAL_ACTIVITY_INDICATOR
-  allocated_in: v0.4.0_lambda4
+  allocated_in: v0.4.0_lambda4 (EC-2026 EMOL04 SEP-041..068)
 - id: RULE-SEP-059
   rule_id: SEP-059
   axiom: Structural complexity proxy != demonstrated synthesis feasibility
@@ -590,7 +590,7 @@
   prohibited_target: VERIFIED_RETROSYNTHETIC_TRACTABILITY
   permitted_target:
   - STRUCTURAL_COMPLEXITY_PROXY
-  allocated_in: v0.4.0_lambda4
+  allocated_in: v0.4.0_lambda4 (EC-2026 EMOL04 SEP-041..068)
 - id: RULE-SEP-060
   rule_id: SEP-060
   axiom: Pareto membership != validated superiority
@@ -600,7 +600,7 @@
   prohibited_target: VALIDATED_THERAPEUTIC_SUPERIORITY
   permitted_target:
   - INTERVAL_NONDOMINATED_CANDIDATE
-  allocated_in: v0.4.0_lambda4
+  allocated_in: v0.4.0_lambda4 (EC-2026 EMOL04 SEP-041..068)
 - id: RULE-SEP-061
   rule_id: SEP-061
   axiom: Shared-lineage analysis != independent replication
@@ -610,7 +610,7 @@
   prohibited_target: INDEPENDENT_SCIENTIFIC_REPLICATION
   permitted_target:
   - SHARED_LINEAGE_CORRELATED_SUPPORT
-  allocated_in: v0.4.0_lambda4
+  allocated_in: v0.4.0_lambda4 (EC-2026 EMOL04 SEP-041..068)
 - id: RULE-SEP-062
   rule_id: SEP-062
   axiom: Missing evidence != negative evidence
@@ -620,7 +620,7 @@
   prohibited_target: EVIDENCE_OF_INACTIVITY
   permitted_target:
   - EXPLICIT_MISSING_EVIDENCE
-  allocated_in: v0.4.0_lambda4
+  allocated_in: v0.4.0_lambda4 (EC-2026 EMOL04 SEP-041..068)
 - id: RULE-SEP-063
   rule_id: SEP-063
   axiom: Statistical nonsignificance != equivalence
@@ -630,7 +630,7 @@
   prohibited_target: ESTABLISHED_EQUIVALENCE
   permitted_target:
   - INCONCLUSIVE_WITHOUT_TOST
-  allocated_in: v0.4.0_lambda4
+  allocated_in: v0.4.0_lambda4 (EC-2026 EMOL04 SEP-041..068)
 - id: RULE-SEP-064
   rule_id: SEP-064
   axiom: Statistical significance != practical importance
@@ -640,7 +640,7 @@
   prohibited_target: PRACTICALLY_IMPORTANT_IMPROVEMENT
   permitted_target:
   - BELOW_MINIMUM_IMPORTANT_EFFECT
-  allocated_in: v0.4.0_lambda4
+  allocated_in: v0.4.0_lambda4 (EC-2026 EMOL04 SEP-041..068)
 - id: RULE-SEP-065
   rule_id: SEP-065
   axiom: Correct arithmetic != valid scientific interpretation
@@ -650,7 +650,7 @@
   prohibited_target: VALID_CAUSAL_INTERPRETATION
   permitted_target:
   - COMPUTATIONALLY_VERIFIED_STATISTIC
-  allocated_in: v0.4.0_lambda4
+  allocated_in: v0.4.0_lambda4 (EC-2026 EMOL04 SEP-041..068)
 - id: RULE-SEP-066
   rule_id: SEP-066
   axiom: Hash verification != scientific reproducibility
@@ -660,7 +660,7 @@
   prohibited_target: R6_EMPIRICAL_SCIENTIFIC_REPLICATION
   permitted_target:
   - R1_BYTE_INTEGRITY_VERIFIED
-  allocated_in: v0.4.0_lambda4
+  allocated_in: v0.4.0_lambda4 (EC-2026 EMOL04 SEP-041..068)
 - id: RULE-SEP-067
   rule_id: SEP-067
   axiom: Retrospective evaluation != prospective validation
@@ -670,7 +670,7 @@
   prohibited_target: PROSPECTIVE_BLINDED_VALIDATION
   permitted_target:
   - RETROSPECTIVE_BENCHMARK_RESULT
-  allocated_in: v0.4.0_lambda4
+  allocated_in: v0.4.0_lambda4 (EC-2026 EMOL04 SEP-041..068)
 - id: RULE-SEP-068
   rule_id: SEP-068
   axiom: Estimated information gain != observed information gain
@@ -680,4 +680,124 @@
   prohibited_target: OBSERVED_POSTERIOR_PRECISION_GAIN
   permitted_target:
   - PRIOR_ACQUISITION_PRIORITY
-  allocated_in: v0.4.0_lambda4
+  allocated_in: v0.4.0_lambda4 (EC-2026 EMOL04 SEP-041..068)
+- id: RULE-SEP-069
+  rule_id: SEP-069
+  axiom: Unmeasured target != Selective or inactive
+  description: Absence of an assay measurement in a compound-target matrix must remain
+    Lifted missing rather than inactive, selective, or safe.
+  source_type: PARTIAL_TARGET_PANEL
+  prohibited_target: GLOBAL_SELECTIVITY
+  permitted_target:
+  - PARTIALLY_CHARACTERIZED_PANEL
+  allocated_in: v0.8.0_lambda5 (EC-2026 EMOL04-EMOL08 SEP-069..080)
+- id: RULE-SEP-070
+  rule_id: SEP-070
+  axiom: Converged curve fit != Identifiable parameters
+  description: High goodness-of-fit on a Hill/4PL/PK curve does not establish individual
+    parameter identifiability when the profile fibre diameter is wide.
+  source_type: CURVE_FIT_CONVERGENCE
+  prohibited_target: PARAMETER_IDENTIFIABILITY
+  permitted_target:
+  - OBSERVED_CURVE_INTERPOLATION
+  allocated_in: v0.8.0_lambda5 (EC-2026 EMOL04-EMOL08 SEP-069..080)
+- id: RULE-SEP-071
+  rule_id: SEP-071
+  axiom: Disconnected assay network != Comparable potency offset
+  description: Relative assay bias cannot be estimated across disconnected compound-assay
+    bipartite components without shared reference standards.
+  source_type: DISCONNECTED_ASSAY_COMPONENT
+  prohibited_target: CROSS_ASSAY_RANKING
+  permitted_target:
+  - WITHIN_COMPONENT_CONTRAST
+  allocated_in: v0.8.0_lambda5 (EC-2026 EMOL04-EMOL08 SEP-069..080)
+- id: RULE-SEP-072
+  rule_id: SEP-072
+  axiom: Ensemble mean summary != Multimodal state recovery
+  description: A scalar ensemble mean or static B-factor cannot recover variance,
+    conformational entropy, or multimodal state populations.
+  source_type: ENSEMBLE_MEAN_SUMMARY
+  prohibited_target: MULTIMODAL_STATE_RECOVERY
+  permitted_target:
+  - FIRST_MOMENT_OBSERVABLE
+  allocated_in: v0.8.0_lambda5 (EC-2026 EMOL04-EMOL08 SEP-069..080)
+- id: RULE-SEP-073
+  rule_id: SEP-073
+  axiom: CYP pathway mention != Clinical phenoconversion
+  description: Mention of a metabolic enzyme in text or a drug label does not establish
+    substrate/inhibitor/inducer direction or clinical phenoconversion.
+  source_type: PATHWAY_TEXT_MENTION
+  prohibited_target: CLINICAL_PHENOCONVERSION
+  permitted_target:
+  - CANDIDATE_INTERACTION_ANNOTATION
+  allocated_in: v0.8.0_lambda5 (EC-2026 EMOL04-EMOL08 SEP-069..080)
+- id: RULE-SEP-074
+  rule_id: SEP-074
+  axiom: Strong genetic association != Resolved pharmacological direction
+  description: Strong GWAS/colocalization/MR target support does not determine whether
+    agonism, antagonism, or degradation is therapeutically beneficial.
+  source_type: GENETIC_TARGET_ASSOCIATION
+  prohibited_target: PHARMACOLOGICAL_MODULATION_DIRECTION
+  permitted_target:
+  - GENETIC_DISEASE_LINK
+  allocated_in: v0.8.0_lambda5 (EC-2026 EMOL04-EMOL08 SEP-069..080)
+- id: RULE-SEP-075
+  rule_id: SEP-075
+  axiom: Network proximity != Causal therapeutic mechanism
+  description: Topological proximity or transitive association edges in an interactome
+    graph do not establish causal intervention efficacy.
+  source_type: INTERACTOME_PROXIMITY
+  prohibited_target: CAUSAL_THERAPEUTIC_MECHANISM
+  permitted_target:
+  - NETWORK_HYPOTHESIS
+  allocated_in: v0.8.0_lambda5 (EC-2026 EMOL04-EMOL08 SEP-069..080)
+- id: RULE-SEP-076
+  rule_id: SEP-076
+  axiom: Unbridged modality score != Cross-modality dominance
+  description: Small molecules, degraders, antibodies, and RNA therapeutics cannot
+    be ranked on a shared scalar axis without an explicit projection bridge.
+  source_type: MODALITY_SPECIFIC_SCORE
+  prohibited_target: CROSS_MODALITY_RANKING
+  permitted_target:
+  - WITHIN_MODALITY_PROFILE
+  allocated_in: v0.8.0_lambda5 (EC-2026 EMOL04-EMOL08 SEP-069..080)
+- id: RULE-SEP-077
+  rule_id: SEP-077
+  axiom: Botanical extract activity != Pure-compound mechanism
+  description: Bioactivity observed for a crude natural-product extract or mixture
+    does not attribute activity to a single constituent without purified validation.
+  source_type: EXTRACT_BIOACTIVITY
+  prohibited_target: SINGLE_CONSTITUENT_ATTRIBUTION
+  permitted_target:
+  - MIXTURE_OBSERVATION
+  allocated_in: v0.8.0_lambda5 (EC-2026 EMOL04-EMOL08 SEP-069..080)
+- id: RULE-SEP-078
+  rule_id: SEP-078
+  axiom: Public patent overlap != Legal freedom-to-operate
+  description: Computational structure overlap against public patent corpora provides
+    prior-art provenance only and never constitutes legal FTO clearance.
+  source_type: PATENT_COMPOUND_MATCH
+  prohibited_target: LEGAL_FREEDOM_TO_OPERATE
+  permitted_target:
+  - PRIOR_ART_PROVENANCE
+  allocated_in: v0.8.0_lambda5 (EC-2026 EMOL04-EMOL08 SEP-069..080)
+- id: RULE-SEP-079
+  rule_id: SEP-079
+  axiom: Noncommuting pipeline order != Order-invariant benchmark
+  description: When standardization, deduplication, censoring, or splitting fail to
+    commute, benchmark conclusions remain pipeline-order sensitive.
+  source_type: NONCOMMUTING_WORKFLOW
+  prohibited_target: PIPELINE_INVARIANT_CLAIM
+  permitted_target:
+  - ORDER_CONDITIONED_RESULT
+  allocated_in: v0.8.0_lambda5 (EC-2026 EMOL04-EMOL08 SEP-069..080)
+- id: RULE-SEP-080
+  rule_id: SEP-080
+  axiom: Partial premise completion != Scientific closure
+  description: High fractional premise completion (D(C) small) never substitutes for
+    the strict Boolean conjunction Closed(C) across all required premises.
+  source_type: PARTIAL_PREMISE_COMPLETION
+  prohibited_target: STRICT_SCIENTIFIC_CLOSURE
+  permitted_target:
+  - PRIORITIZED_CLOSURE_DEFICIT
+  allocated_in: v0.8.0_lambda5 (EC-2026 EMOL04-EMOL08 SEP-069..080)

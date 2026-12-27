@@ -87,7 +87,7 @@ def test_fastapi_v2_lambda4_algorithmic_endpoints() -> None:
     r_prog = client.get("/api/v2/programme/emol04")
     assert r_prog.status_code == 200
     assert len(r_prog.json()["result"]["studies"]) == 27
-    assert len(r_prog.json()["result"]["algorithms"]) == 12
+    assert len(r_prog.json()["result"]["algorithms"]) == 27
 
     r_sie = client.post("/api/v2/sie2/loss-bounds", json={"observations": [["K1", 8.5], ["K1", 5.0], ["K2", 4.8]]})
     assert r_sie.status_code == 200
@@ -166,8 +166,8 @@ def test_all_json_schemas_parse_and_declare_draft_schema(schema_file: str) -> No
 def test_registry_v04_collections_loaded() -> None:
     reg = ScientificRegistry.load()
     info = reg.verify_integrity(strict=True)
-    assert info["release_codename"] == "ENTER-MOL-Λ4"
-    assert info["separation_rules_enforced"] == 68
-    assert info["counts"]["algorithms"] == 12
-    assert info["counts"]["representations"] == 7
+    assert info["release_codename"] == "ENTER-MOL-Λ5"
+    assert info["separation_rules_enforced"] == 80
+    assert info["counts"]["algorithms"] == 27
+    assert info["counts"]["representations"] == 9
     assert info["counts"]["emol04_studies"] == 27

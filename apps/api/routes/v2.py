@@ -757,3 +757,304 @@ def v2_companion_reproduce(req: CompanionV2Request) -> dict[str, object]:
 @router.post("/companion/prioritize_evidence")
 def v2_companion_prioritize_evidence(req: CompanionV2Request) -> dict[str, object]:
     return _run_companion_mode(req, ReasoningMode.PRIORITIZE_EVIDENCE)
+
+
+# ===========================================================================
+# ENTER-MOL-Λ5 (v0.8.0) Flagship TRACE, Enter Molecular Calculus & 21 Workspaces
+# ===========================================================================
+
+COMPANION_21_WORKSPACES: list[dict[str, str]] = [
+    {"id": "WS-01", "name": "Ask", "route": "/ask", "enter_calculus_counterpart": "Ask", "focus": "Grounded 12-mode molecular evidence Q&A"},
+    {"id": "WS-02", "name": "Molecule Browser", "route": "/molecules", "enter_calculus_counterpart": "Browse", "focus": "MQL standardization, tautomers, stereochemistry & duplicates"},
+    {"id": "WS-03", "name": "Target Browser", "route": "/targets", "enter_calculus_counterpart": "Browse", "focus": "UniProt/OpenTargets & 11-package enter-genomics target profiles"},
+    {"id": "WS-04", "name": "Assay Explorer", "route": "/assays", "enter_calculus_counterpart": "Browse", "focus": "12 bioassay endpoints, AHA alignment & bipartite connectivity"},
+    {"id": "WS-05", "name": "Chemical Space", "route": "/chemspace", "enter_calculus_counterpart": "Emergence", "focus": "Asymmetric multiscale coverage MMC, TwoNN ID & scaffold diversity"},
+    {"id": "WS-06", "name": "SAR Explorer", "route": "/sar", "enter_calculus_counterpart": "Develop", "focus": "Molecular difference calculus MDC, nonadditivity & ACDE cliffs"},
+    {"id": "WS-07", "name": "Structure Explorer", "route": "/structures", "enter_calculus_counterpart": "Browse", "focus": "Correspondence-verified Kabsch/lDDT & PoseBusters geometry"},
+    {"id": "WS-08", "name": "Ensemble Explorer", "route": "/ensembles", "enter_calculus_counterpart": "Emergence", "focus": "Boltzmann conformers, cryptic pockets & MSQ Bhatia-Davis bounds"},
+    {"id": "WS-09", "name": "Pharmacology", "route": "/pharmacology", "enter_calculus_counterpart": "Formulas", "focus": "4PL Hill response fibres PRF, POSC selectivity & TCR Hodge cycles"},
+    {"id": "WS-10", "name": "ADME & Exposure", "route": "/exposure", "enter_calculus_counterpart": "Plain", "focus": "pH LogD, f_u magnification, NCA, hysteresis & flip-flop EER"},
+    {"id": "WS-11", "name": "Safety Evidence", "route": "/safety", "enter_calculus_counterpart": "Plain", "focus": "10x6 SETT tensor, CYP phenoconversion, CPIC PGx & FAERS PS-only PV"},
+    {"id": "WS-12", "name": "Genomic Evidence", "route": "/genomics", "enter_calculus_counterpart": "Emergence", "focus": "GPBC genetic-to-pharmacological bridges & cell-specific expression"},
+    {"id": "WS-13", "name": "Clinical Evidence", "route": "/clinical", "enter_calculus_counterpart": "Browse", "focus": "Surrogate vs hard clinical endpoints, trials, patents & study design"},
+    {"id": "WS-14", "name": "Formula Registry", "route": "/formulas", "enter_calculus_counterpart": "Formulas", "focus": "Executable EMC-* mathematical equations & does_not_establish bounds"},
+    {"id": "WS-15", "name": "Identifiability", "route": "/identifiability", "enter_calculus_counterpart": "Formulas", "focus": "Loss-specific SIE 2.0 fibre bounds, MRD, EMRL & EMAB TV bounds"},
+    {"id": "WS-16", "name": "Counterexamples", "route": "/counterexamples", "enter_calculus_counterpart": "Problems", "focus": "EMCE universal-claim falsification & delta-debugging minimization"},
+    {"id": "WS-17", "name": "Connections", "route": "/connections", "enter_calculus_counterpart": "Connections", "focus": "Typed MCG mechanistic edges & lineage-aware MEC 2.0 dependency graph"},
+    {"id": "WS-18", "name": "Benchmark Arena", "route": "/benchmarks", "enter_calculus_counterpart": "Browse", "focus": "Exposure-graph leakage 3.0, EMNA commutators & shift calibration"},
+    {"id": "WS-19", "name": "Research Notebook", "route": "/notebook", "enter_calculus_counterpart": "Develop", "focus": "Flagship TRACE 10-step interactive scientific certificate studio"},
+    {"id": "WS-20", "name": "Problems", "route": "/problems", "enter_calculus_counterpart": "Problems", "focus": "Terminal-bar-locked open scientific challenges (BAR_INCREMENT = 0)"},
+    {"id": "WS-21", "name": "Conjectures", "route": "/conjectures", "enter_calculus_counterpart": "Conjectures", "focus": "Non-promotional molecular & genomic hypotheses (premise_eligible = False)"},
+]
+
+
+class TraceCertificateRequest(BaseModel):
+    endpoint: str = "pKi_human_target"
+    host: str = "HOST-BIOCHEM-HUMAN-PKI"
+    representation: str = "REP-R2"
+    loss: str = "squared_error"
+    claim_id: str = "CLAIM-TRACE-API"
+    nominal_coverage: float = Field(default=0.90, gt=0.0, lt=1.0)
+    observed_coverage: float | None = 0.7354
+    has_random_split: bool = True
+    has_scaffold_split: bool = True
+    has_temporal_split: bool = False
+    independently_replicated: bool = False
+    observations: list[dict[str, object]] = Field(
+        default_factory=lambda: [
+            {"id": "REC-1", "smiles": "C[C@H](O)c1ccccc1", "rep_key": "ACHIRAL_PHENYLETHANOL", "y": 8.4, "split": "train"},
+            {"id": "REC-2", "smiles": "C[C@@H](O)c1ccccc1", "rep_key": "ACHIRAL_PHENYLETHANOL", "y": 5.1, "split": "test"},
+            {"id": "REC-3", "smiles": "CCc1ccccc1", "rep_key": "ACHIRAL_ETHYLBENZENE", "y": 4.9, "split": "train"},
+        ]
+    )
+
+
+class InvarianceAuditRequest(BaseModel):
+    transformation_name: str = "smiles_enumeration"
+    original_values: list[float] = Field(default_factory=lambda: [7.1, 6.4, 8.2])
+    transformed_values: list[float] = Field(default_factory=lambda: [7.1, 6.4, 8.2])
+    energy_original: float = -120.5
+    energy_rotated: float = -120.5
+    forces_original: list[list[float]] = Field(default_factory=lambda: [[1.0, 0.0, 0.0], [-1.0, 0.0, 0.0]])
+    forces_rotated: list[list[float]] = Field(default_factory=lambda: [[0.0, 1.0, 0.0], [0.0, -1.0, 0.0]])
+    rotation_matrix: list[list[float]] = Field(default_factory=lambda: [[0.0, -1.0, 0.0], [1.0, 0.0, 0.0], [0.0, 0.0, 1.0]])
+    tolerance: float = 1e-5
+
+
+class NoncommutativityRequest(BaseModel):
+    records: list[dict[str, object]] = Field(
+        default_factory=lambda: [
+            {"id": "R1", "smiles": "CCO", "y": 5.1},
+            {"id": "R2", "smiles": "CCC", "y": 4.8},
+            {"id": "R3", "smiles": "CCCC", "y": 6.1},
+            {"id": "R4", "smiles": "CCO.Cl", "y": 5.2},
+        ]
+    )
+    raw_concentrations: list[float] = Field(default_factory=lambda: [0.25, 1.0, 10.0, 50.0])
+    clamp_floor: float = 1.0
+
+
+class CounterexampleChallengeRequest(BaseModel):
+    universal_statement: str
+
+
+class AssayConnectivityRequest(BaseModel):
+    observations: list[dict[str, object]]
+    requested_contrasts: list[list[str]] | None = None
+
+
+class HodgeCycleRequest(BaseModel):
+    edges: list[dict[str, object]]
+    anchor_node: str | None = None
+
+
+@router.get("/programme/lambda5")
+def v2_programme_lambda5() -> dict[str, object]:
+    reg = get_registry()
+    return build_api_v2_envelope(
+        result={
+            "programme_id": "EC-2026 · EMOL04–EMOL08",
+            "release_codename": "ENTER-MOL-Λ5",
+            "version": "0.8.0",
+            "suites": list(reg.emol_suites.values()),
+            "algorithms": list(reg.algorithms.values()),
+            "manuscripts_count": len(reg.emc_manuscripts),
+            "workspaces_count": len(COMPANION_21_WORKSPACES),
+        },
+        status="REGISTERED_PROGRAMME",
+        applicable_rules=["SEP-040", "SEP-069", "SEP-079", "SEP-080"],
+    )
+
+
+@router.post("/trace/certificate")
+def v2_trace_certificate(req: TraceCertificateRequest) -> dict[str, object]:
+    from entermol.calculus.trace import TRACE
+
+    problem = TRACE.problem(
+        endpoint=req.endpoint,
+        host=req.host,
+        observations=req.observations,
+        representation=req.representation,
+        loss=req.loss,
+        claim_id=req.claim_id,
+        nominal_coverage=req.nominal_coverage,
+        observed_coverage=req.observed_coverage,
+        has_random_split=req.has_random_split,
+        has_scaffold_split=req.has_scaffold_split,
+        has_temporal_split=req.has_temporal_split,
+        independently_replicated=req.independently_replicated,
+    )
+    cert = (
+        problem.audit_identity()
+        .audit_measurement()
+        .audit_comparability()
+        .identify_fibres()
+        .estimate_recovery_bounds()
+        .audit_distribution_shift()
+        .evaluate_calibration()
+        .find_counterexamples()
+        .check_premises()
+        .certificate()
+        .to_dict()
+    )
+    return build_api_v2_envelope(
+        result=cert,
+        status="TRACE_CERTIFICATE_ISSUED",
+        applicable_rules=["SEP-046", "SEP-050", "SEP-079", "SEP-080"],
+    )
+
+
+@router.post("/calculus/invariance")
+def v2_calculus_invariance(req: InvarianceAuditRequest) -> dict[str, object]:
+    from entermol.calculus.invariance import audit_scalar_invariance, audit_so3_force_equivariance
+
+    indices = list(range(min(len(req.original_values), len(req.transformed_values))))
+    sc = audit_scalar_invariance(
+        req.transformation_name,
+        [(i, False) for i in indices],
+        transform_fn=lambda pair: (pair[0], True),
+        predictor_fn=lambda pair: float(req.transformed_values[pair[0]] if pair[1] else req.original_values[pair[0]]),
+        tolerance=req.tolerance,
+    )
+    rot = np.asarray(req.rotation_matrix, dtype=float)
+    coords0 = np.asarray(req.forces_original, dtype=float)
+    so3 = audit_so3_force_equivariance(
+        [coords0],
+        rot,
+        energy_fn=lambda x: float(req.energy_original if np.allclose(x, coords0) else req.energy_rotated),
+        force_fn=lambda x: np.asarray(req.forces_original if np.allclose(x, coords0) else req.forces_rotated, dtype=float),
+        tolerance=req.tolerance,
+    )
+    return build_api_v2_envelope(
+        result={"scalar_invariance": sc, "so3_force_equivariance": so3, "math_principle": "Math01-A"},
+        status="INVARIANCE_AUDITED",
+        applicable_rules=["SEP-018", "SEP-053"],
+    )
+
+
+@router.post("/calculus/noncommutativity")
+def v2_calculus_noncommutativity(req: NoncommutativityRequest) -> dict[str, object]:
+    from entermol.calculus.noncommutativity import (
+        audit_censor_clamp_vs_log_transform_noncommutativity,
+        audit_deduplicate_vs_split_noncommutativity,
+    )
+    from entermol.calculus.quotient_lattice import MolecularIdentityRecord
+
+    mol_recs = [
+        MolecularIdentityRecord(
+            record_id=str(r.get("id", f"R{idx}")),
+            raw_smiles=str(r.get("smiles", r.get("canonical_key", "CCO"))),
+            endpoint_value=float(r["y"]) if "y" in r and r["y"] is not None else None,
+        )
+        for idx, r in enumerate(req.records)
+    ]
+    dedup = audit_deduplicate_vs_split_noncommutativity(mol_recs, identity_policy="parent", train_fraction=0.75)
+    cens = audit_censor_clamp_vs_log_transform_noncommutativity(req.raw_concentrations, assay_ceiling_nm=max(req.clamp_floor, 1e-6))
+    return build_api_v2_envelope(
+        result={"deduplicate_vs_split": dedup, "censor_vs_log10": cens},
+        status="NONCOMMUTATIVITY_AUDITED",
+        applicable_rules=["SEP-041", "SEP-079"],
+    )
+
+
+@router.get("/calculus/counterexamples")
+def v2_list_counterexamples() -> dict[str, object]:
+    reg = get_registry()
+    return build_api_v2_envelope(
+        result={"counterexamples": list(reg.counterexamples.values()), "count": len(reg.counterexamples)},
+        status="REGISTERED_COUNTEREXAMPLES",
+        applicable_rules=["SEP-004", "SEP-050", "SEP-060"],
+    )
+
+
+@router.post("/calculus/counterexamples/challenge")
+def v2_challenge_counterexamples(req: CounterexampleChallengeRequest) -> dict[str, object]:
+    from entermol.calculus.closure import challenge_universal_statement
+
+    res = challenge_universal_statement(req.universal_statement)
+    return build_api_v2_envelope(
+        result=res,
+        status="UNIVERSAL_CLAIM_CHALLENGED",
+        applicable_rules=["SEP-080"],
+    )
+
+
+@router.post("/calculus/assay-connectivity")
+def v2_assay_connectivity(req: AssayConnectivityRequest) -> dict[str, object]:
+    from entermol.assays import compute_assay_connectivity_certificate
+
+    obs = [
+        (str(o["compound_id"]), str(o["assay_id"]), float(o["value"]))
+        for o in req.observations
+    ]
+    cert = compute_assay_connectivity_certificate(obs)
+    return build_api_v2_envelope(
+        result=cert,
+        status="ASSAY_CONNECTIVITY_CERTIFIED",
+        applicable_rules=["SEP-071"],
+    )
+
+
+@router.post("/calculus/hodge")
+def v2_calculus_hodge(req: HodgeCycleRequest) -> dict[str, object]:
+    from entermol.binding import FreeEnergyEdge, hodge_decompose_free_energy_network
+
+    edges = [
+        FreeEnergyEdge(
+            edge_id=str(e.get("edge_id", f"EDGE-{idx+1}")),
+            source_state=str(e.get("source_state", e.get("source_id", "A"))),
+            target_state=str(e.get("target_state", e.get("target_id", "B"))),
+            delta_g_kcal_mol=float(e.get("delta_g_kcal_mol", e.get("delta_delta_g", 0.0))),
+            sigma_kcal_mol=float(e.get("sigma_kcal_mol", e.get("stderr", 0.25))),
+        )
+        for idx, e in enumerate(req.edges)
+    ]
+    res = hodge_decompose_free_energy_network(edges)
+    return build_api_v2_envelope(
+        result=res,
+        status="HODGE_DECOMPOSED",
+        applicable_rules=["SEP-054"],
+    )
+
+
+@router.get("/formulas/executable")
+def v2_executable_formulas() -> dict[str, object]:
+    from entermol.calculus.formula_registry import verify_all_executable_formulas
+
+    reg = get_registry()
+    return build_api_v2_envelope(
+        result=verify_all_executable_formulas(reg.equations),
+        status="EXECUTABLE_FORMULAS_VERIFIED",
+        applicable_rules=["SEP-046", "SEP-047", "SEP-080"],
+    )
+
+
+@router.get("/manuscripts/emc")
+def v2_emc_manuscripts() -> dict[str, object]:
+    reg = get_registry()
+    return build_api_v2_envelope(
+        result={"manuscripts": list(reg.emc_manuscripts.values()), "count": len(reg.emc_manuscripts)},
+        status="REGISTERED_MANUSCRIPT_SERIES",
+        applicable_rules=["SEP-040"],
+    )
+
+
+@router.get("/namespaces")
+def v2_logical_namespaces() -> dict[str, object]:
+    from entermol.namespaces import list_all_logical_modules
+
+    mods = list_all_logical_modules()
+    return build_api_v2_envelope(
+        result={"modules": mods, "count": len(mods)},
+        status="REGISTERED_LOGICAL_MODULES",
+        applicable_rules=["SEP-040"],
+    )
+
+
+@router.get("/workspaces")
+def v2_companion_workspaces() -> dict[str, object]:
+    return build_api_v2_envelope(
+        result={"workspaces": COMPANION_21_WORKSPACES, "count": len(COMPANION_21_WORKSPACES)},
+        status="COMPANION_WORKSPACES_READY",
+        applicable_rules=["SEP-040"],
+    )

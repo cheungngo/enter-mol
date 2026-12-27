@@ -1,0 +1,202 @@
+- id: EMC01-A
+  series: EMC01
+  title: Molecular Observational Quotients and Representation Equivalence
+  implementation_module: entermol.calculus.quotient_lattice
+  key_proposition: Quotient policies form a non-total partial order Pi_i <= Pi_j where
+    incomparable policies admit bidirectional collision witnesses.
+  counterexample_id: CE-SIM-ACTIVITY-001
+  complexity: O(N * |P| + |P|^2 * N)
+  unresolved_question: Tight sample-complexity bounds for tautomer-quotient misspecification
+    across pH-dependent assay panels.
+  bar_increment: 0
+- id: EMC01-B
+  series: EMC01
+  title: Loss-Specific Recovery Bounds for Molecular Prediction
+  implementation_module: entermol.calculus.fibres
+  key_proposition: Empirical fibre dispersion decomposes cleanly into L_inf minimax
+    half-diameter, L2 variance, L1 median deviation, and binary entropy lower bounds.
+  counterexample_id: CE-SIM-ACTIVITY-001
+  complexity: O(N log N)
+  unresolved_question: High-probability finite-sample lower confidence bounds on population
+    fibre risk under covariate shift.
+  bar_increment: 0
+- id: EMC01-C
+  series: EMC01
+  title: Multiresolution Molecular Representation Sufficiency
+  implementation_module: entermol.calculus.recovery
+  key_proposition: Across nested rungs R0..R8, unrestricted Bayes risk is non-increasing
+    while empirical fitted-model risk can degrade via estimation variance.
+  counterexample_id: CE-3D-ACCURACY-003
+  complexity: O(|R| * N)
+  unresolved_question: Adaptive rung-stopping criteria under correlated conformer-generation
+    errors.
+  bar_increment: 0
+- id: EMC02-A
+  series: EMC02
+  title: Identifiability of Heterogeneous Bioassay Networks
+  implementation_module: entermol.assays
+  key_proposition: Pairwise potency contrast mu_i - mu_j under additive assay offsets
+    is identifiable iff compounds i and j lie in the same connected component of the
+    compound-assay bipartite graph.
+  counterexample_id: CE-DUP-EVIDENCE-006
+  complexity: O((N_c + N_a) * min(N_c, N_a)^2)
+  unresolved_question: Identifiability conditions under simultaneous multiplicative
+    scale and Hill-slope heterogeneity.
+  bar_increment: 0
+- id: EMC02-B
+  series: EMC02
+  title: Interval-Valued Molecular Observations and Partial Identification
+  implementation_module: entermol.therapeutics.selectivity
+  key_proposition: Right/left censoring induces exact partial-identification selectivity
+    intervals [L_a - U_b, U_a - L_b] whose sign is certified iff 0 is excluded.
+  counterexample_id: CE-ALERT-TOX-005
+  complexity: O(N)
+  unresolved_question: Minimax optimal ranking under joint multivariate assay censoring.
+  bar_increment: 0
+- id: EMC02-C
+  series: EMC02
+  title: Molecular Activity Discontinuity and Measurement Ambiguity
+  implementation_module: entermol.medchem
+  key_proposition: Observed activity-cliff error decomposes into replicate measurement
+    noise, representation fibre collision, and residual smooth-model curvature.
+  counterexample_id: CE-SIM-ACTIVITY-001
+  complexity: O(N^2) pairwise or O(N) indexed MMP
+  unresolved_question: Separating true cooperative binding cliffs from unrecorded
+    assay-host protocol drift.
+  bar_increment: 0
+- id: EMC03-A
+  series: EMC03
+  title: A Finite Difference Calculus for Experimental Molecular Series
+  implementation_module: entermol.medchem
+  key_proposition: First- and second-order discrete substituent operators D_a f and
+    D_{ab} f characterize additivity vs epistatic R-group coupling on matched molecular
+    squares.
+  counterexample_id: CE-SIM-ACTIVITY-001
+  complexity: O(|Squares|)
+  unresolved_question: Higher-order simplicial Hodge Laplacians on incomplete multi-site
+    SAR cubes.
+  bar_increment: 0
+- id: EMC03-B
+  series: EMC03
+  title: Nonadditivity, Interaction and Measurement Covariance
+  implementation_module: entermol.medchem
+  key_proposition: Shared control/corner replicate covariance alters the denominator
+    sqrt(c^T Sigma c) of Z_nonadd relative to naive independent-error propagation.
+  counterexample_id: CE-DUP-EVIDENCE-006
+  complexity: O(1) per 4x4 covariance square
+  unresolved_question: Hierarchical empirical-Bayes shrinkage of Sigma across sparse
+    medicinal chemistry series.
+  bar_increment: 0
+- id: EMC03-C
+  series: EMC03
+  title: Noncommuting Transformations in Molecular Data Pipelines
+  implementation_module: entermol.calculus.noncommutativity
+  key_proposition: Non-zero commutator [T_a, T_b]_d > 0 detects order-dependent benchmark
+    leakage (deduplicate vs split) and censored-scale distortion (clamp vs log10).
+  counterexample_id: CE-DUP-EVIDENCE-006
+  complexity: O(N log N)
+  unresolved_question: Canonical normal-form rewriting rules for multi-stage chemogenomic
+    ETL graphs.
+  bar_increment: 0
+- id: EMC04-A
+  series: EMC04
+  title: Structural Observation Channels and Ensemble Recovery
+  implementation_module: entermol.ensembles.state_quotient
+  key_proposition: By Bhatia-Davis, scalar ensemble observation o in [a, b] leaves
+    microstate variance unidentifiable up to diameter (b - o)(o - a).
+  counterexample_id: CE-3D-ACCURACY-003
+  complexity: O(|States|)
+  unresolved_question: Minimum number of orthogonal spectroscopic/cryo-EM observables
+    required to collapse conformational variance below k_B T.
+  bar_increment: 0
+- id: EMC04-B
+  series: EMC04
+  title: Thermodynamic Cycle Consistency and Graph Decomposition
+  implementation_module: entermol.binding
+  key_proposition: Weighted graph Hodge projection g = B phi_hat + r uniquely separates
+    path-independent node free energies from W-orthogonal cycle inconsistencies.
+  counterexample_id: CE-3D-ACCURACY-003
+  complexity: O(|V|^3 + |E|)
+  unresolved_question: Robust L1 / Huber Hodge projection under heavy-tailed outlier
+    perturbation edges.
+  bar_increment: 0
+- id: EMC04-C
+  series: EMC04
+  title: Uncertainty Propagation Across Molecular Evidence Layers
+  implementation_module: entermol.exposure.pkpd
+  key_proposition: Flip-flop oral Bateman exchange (k_a <-> k_el) preserves C(t) up
+    to scalar amplitude scaling, creating exact unidentifiable PK fibres without IV
+    anchor.
+  counterexample_id: CE-CONF-SHIFT-002
+  complexity: O(|T|)
+  unresolved_question: Joint identifiability of unbound intracellular brain exposure
+    under active transporter asymmetry.
+  bar_increment: 0
+- id: EMC05-A
+  series: EMC05
+  title: Cross-Domain Transportability of Molecular Observations
+  implementation_module: entermol.transport.transport_penalty
+  key_proposition: Scaffold-shift conformal coverage deficit (0.1646 on EMOL03vQ despite
+    0.9019 AUROC) invalidates exchangeability-based prediction intervals without shift
+    recalibration.
+  counterexample_id: CE-CONF-SHIFT-002
+  complexity: O(N log N)
+  unresolved_question: Minimax likelihood-ratio weighting when target chemical space
+    has Asymmetric Coverage C_{train->test}(eps) << 1.
+  bar_increment: 0
+- id: EMC05-B
+  series: EMC05
+  title: Dependency-Aware Molecular Evidence Composition
+  implementation_module: entermol.evidence.dependency_audit
+  key_proposition: Lineage-shared database mirrors yield N_eff < N_raw and zero independent-replication
+    promotion under MEC 2.0.
+  counterexample_id: CE-DUP-EVIDENCE-006
+  complexity: O(|Sources|^2)
+  unresolved_question: Automated bibliographic and assay-ID provenance deconvolution
+    across secondary literature reviews.
+  bar_increment: 0
+- id: EMC05-C
+  series: EMC05
+  title: Modality-Conditioned Comparison and Partial Orders
+  implementation_module: entermol.modalities
+  key_proposition: Cross-modality comparisons (e.g. PROTAC DC50 vs reversible small-molecule
+    Ki) are undefined without a registered physiological projection bridge.
+  counterexample_id: CE-PARETO-SUP-007
+  complexity: O(|Candidates|^2 * |Axes|)
+  unresolved_question: Interval dominance transitivity under correlated multi-endpoint
+    clinical surrogate bridges.
+  bar_increment: 0
+- id: EMC06-A
+  series: EMC06
+  title: Resource-Constrained Scientific Information Acquisition
+  implementation_module: entermol.calculus.information
+  key_proposition: Redundancy-discounted submodular objective V(S) under CPU/assay
+    budget B avoids duplicate-mirror over-allocation.
+  counterexample_id: CE-DUP-EVIDENCE-006
+  complexity: O(2^n) exact (n <= 18) / O(n^2) greedy submodular
+  unresolved_question: Sequential adaptive allocation when variance reduction updates
+    host compatibility.
+  bar_increment: 0
+- id: EMC06-B
+  series: EMC06
+  title: Computational Counterexamples and Scientific Closure
+  implementation_module: entermol.calculus.closure
+  key_proposition: Strict Boolean premise closure Closed(C) cannot be overridden by
+    high weighted completion fraction 1 - D(C); single domain counterexamples refute
+    universal claims.
+  counterexample_id: CE-BULK-CELL-004
+  complexity: O(N * |Predicates|)
+  unresolved_question: Sequential multiple-testing error control for statistical counterexample
+    mining across evolving registries.
+  bar_increment: 0
+- id: EMC06-C
+  series: EMC06
+  title: 'TRACE: A Unified Typed Recovery and Ambiguity Calculus'
+  implementation_module: entermol.calculus.trace
+  key_proposition: Composes P = (X, O, Y, Phi, H, L, D) into C = (Y_hat, B, U, G,
+    S, P, V) preserving BAR_INCREMENT = 0 and explicit non-identifiability certificates.
+  counterexample_id: CE-CONF-SHIFT-002
+  complexity: O(N log N + |Premises|)
+  unresolved_question: End-to-end formal verification of TRACE certificates in Lean
+    4 / Enter Calculus proof assistants.
+  bar_increment: 0

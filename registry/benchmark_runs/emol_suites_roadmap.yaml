@@ -1,0 +1,102 @@
+- id: SUITE-EMOL04
+  suite_code: EMOL04
+  target_release: v0.4.0
+  codename: Λ4-A — Molecular Information Calculus
+  theme: Molecular information and medicinal chemistry
+  principal_deliverables:
+  - Identity & MQL
+  - Chemical space MMC
+  - Assay connectivity
+  - MDC & ACDE
+  - Selectivity POSC
+  - EMC-I..EMC-IV
+  modules:
+  - M01
+  - M02
+  - M03
+  - M04
+  - M05
+  - M06
+  - M07
+  bar_increment: 0
+- id: SUITE-EMOL05
+  suite_code: EMOL05
+  target_release: v0.5.0
+  codename: Λ4-B — Structural and Pharmacological Inference
+  theme: Molecular physics and quantitative pharmacology
+  principal_deliverables:
+  - 4PL PRF fibres
+  - TCR & Graph Hodge decomposition
+  - Conformational MSQ
+  - SO(3) EMIT
+  - EMC-V..EMC-VII
+  modules:
+  - M08
+  - M09
+  - M10
+  - M11
+  - M12
+  - M13
+  bar_increment: 0
+- id: SUITE-EMOL06
+  suite_code: EMOL06
+  target_release: v0.6.0
+  codename: Λ4-C — Exposure and Safety Intelligence
+  theme: Exposure and safety
+  principal_deliverables:
+  - LogP/LogD & solubility
+  - f_u error magnification
+  - NCA & EER flip-flop PK
+  - CYP phenoconversion & CPIC PGx
+  - 10x6 SETT & FAERS PS-only PV
+  modules:
+  - M14
+  - M15
+  - M16
+  - M17
+  - M18
+  - M19
+  - M20
+  - M21
+  - M22
+  bar_increment: 0
+- id: SUITE-EMOL07
+  suite_code: EMOL07
+  target_release: v0.7.0
+  codename: Λ4-D — Molecular–Genomic Translation
+  theme: Molecular–genomic integration
+  principal_deliverables:
+  - 11-package enter-genomics bridge & GPBC
+  - Typed MCG edge composition
+  - Repurposing exposure ratio
+  - Bliss/HSA/Loewe disagreement
+  - 11-modality MCES
+  modules:
+  - M23
+  - M24
+  - M25
+  - M26
+  - M27
+  - M28
+  - M29
+  - M30
+  - M31
+  - M32
+  bar_increment: 0
+- id: SUITE-EMOL08
+  suite_code: EMOL08
+  target_release: v0.8.0
+  codename: Λ5 — TRACE and Research Companion
+  theme: Unified scientific research intelligence
+  principal_deliverables:
+  - Flagship TRACE certificate
+  - EMNA noncommutativity
+  - EMIBA & EMRA allocation
+  - EMCD closure & EMCE counterexamples
+  - 21-workspace Companion & EMC01-A..EMC06-C
+  modules:
+  - M33
+  - M34
+  - M35
+  - M36
+  bar_increment: 0

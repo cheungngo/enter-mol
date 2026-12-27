@@ -1,17 +1,18 @@
 cff-version: 1.2.0
-title: "EnterMol (ENTER-MOL-Λ4): Identifiability-Aware, Uncertainty-Calibrated Molecular Scientific Inference Engine"
-message: "If you use EnterMol in your scientific workflows, please cite it using these metadata."
+title: "EnterMol (ENTER-MOL-Λ5): Next-Generation Molecular Calculus, TRACE Inference & Drug Discovery Intelligence"
+message: "If you use EnterMol in scientific research, please cite this software and verify primary sources independently."
 type: software
-version: 0.4.0
-date-released: "2026-12-27"
-license: MIT
 authors:
   - name: "EnterMol Contributors"
+version: "0.8.0"
+date-released: "2026-12-27"
+license: "MIT"
+repository-code: "https://github.com/cheungngo/enter-mol"
 keywords:
-  - molecular-intelligence
-  - observational-identifiability
+  - enter-molecular-calculus
+  - trace-scientific-inference
+  - identifiability
   - conformal-calibration
-  - activity-cliffs
-  - censored-inference
-  - scientific-evidence-calculus
-  - cross-modal-transportability
+  - medicinal-chemistry
+  - quantitative-pharmacology
+  - evidence-calculus

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://entermol.org/schemas/invariance-audit-v1.json",
+  "title": "EnterMol EMIT Invariance & Equivariance Audit Report (v1.0)",
+  "type": "object",
+  "required": [
+    "contracts_evaluated",
+    "scalar_invariance",
+    "so3_force_equivariance",
+    "bar_increment"
+  ],
+  "properties": {
+    "contracts_evaluated": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "scalar_invariance": {
+      "type": "object"
+    },
+    "so3_force_equivariance": {
+      "type": "object"
+    },
+    "overall_status": {
+      "type": "string",
+      "enum": [
+        "PASSED",
+        "VIOLATION_DETECTED"
+      ]
+    },
+    "bar_increment": {
+      "type": "integer",
+      "const": 0
+    }
+  }
+}

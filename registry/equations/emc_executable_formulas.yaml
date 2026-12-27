@@ -1,0 +1,205 @@
+- equation_id: EMC-SIE-002
+  name: Empirical squared-loss fibre bound
+  version: 1.0.0
+  domain: enter_molecular_calculus
+  latex: B_2^2 = n^{-1}\sum_z\sum_{i\in F(z)} (y_i - \bar{y}_z)^2
+  implementation:
+    module: entermol.calculus.fibres
+    function: empirical_squared_bound
+  requirements:
+  - comparable observations
+  - fixed representation
+  - deterministic prediction
+  - finite measurements
+  does_not_establish:
+  - population_error_lower_bound
+  - mechanistic_explanation
+  - external_validation
+- equation_id: EMC-SIE-003
+  name: Empirical absolute-loss (MAE) fibre bound
+  version: 1.0.0
+  domain: enter_molecular_calculus
+  latex: B_1 = n^{-1}\sum_z\sum_{i\in F(z)} |y_i - \operatorname{med}(F(z))|
+  implementation:
+    module: entermol.calculus.fibres
+    function: empirical_l1_bound
+  requirements:
+  - comparable observations
+  - fixed representation
+  - deterministic prediction
+  does_not_establish:
+  - population_error_lower_bound
+  - out_of_domain_generalization
+- equation_id: EMC-SIE-004
+  name: Empirical binary 0-1 and Bayes log-loss fibre bound
+  version: 1.0.0
+  domain: enter_molecular_calculus
+  latex: B_{01} = n^{-1}\sum_z |F(z)|\min(\hat{p}_z, 1-\hat{p}_z)
+  implementation:
+    module: entermol.calculus.fibres
+    function: empirical_binary_01_bound
+  requirements:
+  - binary endpoint labels
+  - fixed discrete representation
+  does_not_establish:
+  - population_bayes_error
+  - assay_noise_ceiling_without_replicates
+- equation_id: EMC-EMOC-001
+  name: Observation-channel compression risk monotonicity
+  version: 1.0.0
+  domain: enter_molecular_calculus
+  latex: O' = g(O) \implies R^*(Y \mid O') \ge R^*(Y \mid O)
+  implementation:
+    module: entermol.calculus.observations
+    function: audit_observation_channel
+  requirements:
+  - deterministic compression map g
+  - identical evaluation sample and loss L
+  does_not_establish:
+  - finite_sample_regularized_model_monotonicity
+  - causal_sufficiency
+- equation_id: EMC-MRD-001
+  name: Pythagorean squared-loss recoverability deficit
+  version: 1.0.0
+  domain: enter_molecular_calculus
+  latex: \Delta_{\mathrm{rec}} = \mathbb{E}\big[(\mathbb{E}[Y\mid X] - \mathbb{E}[Y\mid
+    O])^2\big]
+  implementation:
+    module: entermol.calculus.recovery
+    function: compute_recoverability_deficit
+  requirements:
+  - nested sigma-algebras sigma(O) subseteq sigma(X)
+  - squared-error loss
+  does_not_establish:
+  - fitted_neural_network_generalization_gap
+  - mechanistic_completeness
+- equation_id: EMC-EMRL-001
+  name: Resolution-ladder marginal information efficiency
+  version: 1.0.0
+  domain: enter_molecular_calculus
+  latex: \eta_k = \frac{\widehat{G}_k}{C_k - C_{k-1}}, \quad \widehat{G}_k = \widehat{R}^*_{k-1}
+    - \widehat{R}^*_k
+  implementation:
+    module: entermol.calculus.recovery
+    function: evaluate_resolution_ladder
+  requirements:
+  - ordered resolution rungs R0..R8
+  - strictly positive incremental acquisition cost
+  does_not_establish:
+  - universal_3d_over_2d_superiority
+  - prospective_wet_lab_roi
+- equation_id: EMC-EMAB-001
+  name: Total-variation minimax hypothesis discrimination error
+  version: 1.0.0
+  domain: enter_molecular_calculus
+  latex: e^*(P_0, P_1) = \frac{1 - \operatorname{TV}(P_0, P_1)}{2}
+  implementation:
+    module: entermol.calculus.ambiguity
+    function: discrete_tv_ambiguity_bound
+  requirements:
+  - equal prior probabilities pi_0 = pi_1 = 1/2
+  - normalized distributions P_0, P_1
+  does_not_establish:
+  - unequal_prior_decision_optimality
+  - misspecified_likelihood_identifiability
+- equation_id: EMC-EMIT-001
+  name: SO(3) scalar energy invariance vs force equivariance defect
+  version: 1.0.0
+  domain: enter_molecular_calculus
+  latex: D_E(R) = |E(Rx) - E(x)|, \quad D_F(R) = \|F(Rx) - R F(x)\|_2
+  implementation:
+    module: entermol.calculus.invariance
+    function: audit_so3_force_equivariance
+  requirements:
+  - proper rotation R in SO(3)
+  - paired energy and atomic force evaluations
+  does_not_establish:
+  - thermodynamic_accuracy
+  - quantum_chemical_reference_agreement
+- equation_id: EMC-EMNA-001
+  name: Pipeline transformation commutator discrepancy
+  version: 1.0.0
+  domain: enter_molecular_calculus
+  latex: '[T_a, T_b]_d(x) = d\big(T_a(T_b(x)), T_b(T_a(x))\big)'
+  implementation:
+    module: entermol.calculus.noncommutativity
+    function: evaluate_operator_commutator
+  requirements:
+  - well-defined endomorphisms T_a, T_b on pipeline state space
+  - metric or discrepancy d
+  does_not_establish:
+  - which_ordering_is_scientifically_valid_without_contract
+- equation_id: EMC-EMCD-001
+  name: Strict Boolean premise closure vs weighted descriptive deficit
+  version: 1.0.0
+  domain: enter_molecular_calculus
+  latex: \operatorname{Closed}(C) = \bigwedge_{p_i \in \mathcal{P}(C)} [v(p_i)=\mathrm{verified}],
+    \quad D(C) = \sum_i w_i \mathbf{1}[v(p_i)\ne \mathrm{verified}]
+  implementation:
+    module: entermol.calculus.closure
+    function: evaluate_closure_deficit
+  requirements:
+  - explicit registered premise set P(C)
+  - non-negative priority weights w_i
+  does_not_establish:
+  - truth_of_unlisted_premises
+  - partial_closure_override_of_strict_gate
+- equation_id: EMC-MDC-001
+  name: Covariance-aware double-mutant / substituent nonadditivity Z-statistic
+  version: 1.0.0
+  domain: enter_molecular_calculus
+  latex: D_{ab}f = f_{11} - f_{10} - f_{01} + f_{00}, \quad Z_{\mathrm{nonadd}} =
+    \frac{|D_{ab}f|}{\sqrt{\mathbf{c}^\top \Sigma \mathbf{c}}}
+  implementation:
+    module: entermol.medchem
+    function: evaluate_double_transformation_nonadditivity
+  requirements:
+  - 4-corner matched molecular square on identical assay host
+  - 4x4 measurement covariance Sigma
+  does_not_establish:
+  - direct_steric_contact_without_structure
+  - transferability_to_other_scaffolds
+- equation_id: EMC-ASSAY-001
+  name: Bipartite assay-network contrast identifiability & nullity
+  version: 1.0.0
+  domain: enter_molecular_calculus
+  latex: y_{ia} = \mu_i + \delta_a + \varepsilon_{ia}, \quad \operatorname{nullity}(X_{\mathrm{design}})
+    = (N_c + N_a) - \operatorname{rank}(X_{\mathrm{design}})
+  implementation:
+    module: entermol.assays
+    function: compute_assay_connectivity_certificate
+  requirements:
+  - additive assay-offset model within compatible readout family
+  - bipartite compound-assay incidence
+  does_not_establish:
+  - cross_component_potency_ranking_when_disconnected
+  - nonlinear_hill_slope_equivalence
+- equation_id: EMC-TCR-001
+  name: Thermodynamic cycle closure & weighted graph Hodge decomposition
+  version: 1.0.0
+  domain: enter_molecular_calculus
+  latex: g = B\hat{\phi} + r, \quad B^\top W r = \mathbf{0}, \quad Z_C = \frac{|\sum_{e\in
+    C} s_e \Delta G_e|}{\sqrt{\sum_{e\in C}\sigma_e^2}}
+  implementation:
+    module: entermol.binding
+    function: hodge_decompose_free_energy_network
+  requirements:
+  - connected directed perturbation graph
+  - positive edge variances sigma_e^2
+  does_not_establish:
+  - absolute_binding_free_energy_without_anchor
+  - forcefield_accuracy_when_cycle_cancels_bias
+- equation_id: EMC-MSQ-001
+  name: Bhatia-Davis state-quotient conformational variance ambiguity bound
+  version: 1.0.0
+  domain: enter_molecular_calculus
+  latex: 0 \le \operatorname{Var}_p(g) \le (b - o)(o - a), \quad o = \sum_s p_s g(s)
+    \in [a, b]
+  implementation:
+    module: entermol.ensembles.state_quotient
+    function: audit_molecular_state_quotient
+  requirements:
+  - bounded state observable g(s) in [a, b]
+  - observed ensemble average o
+  does_not_establish:
+  - unique_conformational_population_vector_p_from_scalar_average

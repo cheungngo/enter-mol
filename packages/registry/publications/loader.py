@@ -1,10 +1,11 @@
-"""Central `ScientificRegistry` v0.4.0 (`ENTER-MOL-Λ4`) loading and cross-validating all YAML records in `registry/`."""
+"""Central `ScientificRegistry` v0.8.0 (`ENTER-MOL-Λ5` · `EC-2026 · EMOL04–EMOL08`) loading and cross-validating all YAML records in `registry/`."""
 from __future__ import annotations
 
 import os
 from pathlib import Path
 import yaml
 
+from entermol.calculus.formula_registry import verify_all_executable_formulas
 from entermol.core.entities.models import (
     ConditionalBridgeContract,
     ConnectionEdge,
@@ -23,6 +24,7 @@ from entermol.core.scientific_host import ScientificHost
 from entermol.credibility.context_of_use import ContextOfUseRecord, RegulatoryPolicyRecord
 from entermol.ensembles.records import EnsembleRecord
 from entermol.evidence.claims.separation import SEPARATION_RULES, SeparationRuleEngine
+from entermol.namespaces import LOGICAL_MODULE_REGISTRY
 from entermol.registry.datasets.loader import load_datasets
 from entermol.registry.models.loader import load_models
 
@@ -35,7 +37,7 @@ def _default_registry_dir() -> Path:
 
 
 class ScientificRegistry:
-    """Versioned Scientific Evidence Registry at the center of EnterMol v0.4.0 (`ENTER-MOL-Λ4`)."""
+    """Versioned Scientific Evidence Registry at the center of EnterMol v0.8.0 (`ENTER-MOL-Λ5`)."""
 
     def __init__(
         self,
@@ -62,6 +64,11 @@ class ScientificRegistry:
         evaluation_views: dict[str, dict[str, object]] | None = None,
         separation_rules_catalog: dict[str, dict[str, object]] | None = None,
         emol04_studies: dict[str, dict[str, object]] | None = None,
+        observation_contracts: dict[str, dict[str, object]] | None = None,
+        counterexamples: dict[str, dict[str, object]] | None = None,
+        invariance_contracts: dict[str, dict[str, object]] | None = None,
+        emc_manuscripts: dict[str, dict[str, object]] | None = None,
+        emol_suites: dict[str, dict[str, object]] | None = None,
     ) -> None:
         self.models = models
         self.papers = papers
@@ -86,6 +93,11 @@ class ScientificRegistry:
         self.evaluation_views = evaluation_views or {}
         self.separation_rules_catalog = separation_rules_catalog or {}
         self.emol04_studies = emol04_studies or {}
+        self.observation_contracts = observation_contracts or {}
+        self.counterexamples = counterexamples or {}
+        self.invariance_contracts = invariance_contracts or {}
+        self.emc_manuscripts = emc_manuscripts or {}
+        self.emol_suites = emol_suites or {}
 
     @classmethod
     def load(cls, registry_dir: Path | None = None) -> ScientificRegistry:
@@ -156,6 +168,7 @@ class ScientificRegistry:
 
         benchmark_runs = _load_dict_collection("benchmark_runs/runs_catalog.yaml")
         emol04_studies = _load_dict_collection("benchmark_runs/emol04_programme.yaml")
+        emol_suites = _load_dict_collection("benchmark_runs/emol_suites_roadmap.yaml")
 
         contexts_of_use: dict[str, ContextOfUseRecord] = {}
         cou_file = root / "credibility" / "contexts_of_use.yaml"
@@ -177,6 +190,10 @@ class ScientificRegistry:
         uncertainty_contracts = _load_dict_collection("uncertainty_contracts/uncertainty_contracts.yaml")
         evaluation_views = _load_dict_collection("evaluation_views/evaluation_views.yaml")
         separation_rules_catalog = _load_dict_collection("separation_rules/separation_rules_v04.yaml")
+        observation_contracts = _load_dict_collection("observation_contracts/observation_contracts.yaml")
+        counterexamples = _load_dict_collection("counterexamples/counterexamples_catalog.yaml")
+        invariance_contracts = _load_dict_collection("invariance.yaml")
+        emc_manuscripts = _load_dict_collection("manuscripts/emc_manuscripts_series.yaml")
 
         reg = cls(
             models=models,
@@ -202,6 +219,11 @@ class ScientificRegistry:
             evaluation_views=evaluation_views,
             separation_rules_catalog=separation_rules_catalog,
             emol04_studies=emol04_studies,
+            observation_contracts=observation_contracts,
+            counterexamples=counterexamples,
+            invariance_contracts=invariance_contracts,
+            emc_manuscripts=emc_manuscripts,
+            emol_suites=emol_suites,
         )
         reg.verify_integrity()
         return reg
@@ -219,7 +241,7 @@ class ScientificRegistry:
         raise EpistemicInvariantError(f"Unregistered model identifier or slug: {id_or_slug!r}")
 
     def verify_integrity(self, strict: bool = False) -> dict[str, object]:
-        """Cross-check foreign keys, global ID uniqueness, 68 separation rules, and standing ledger locks."""
+        """Cross-check foreign keys, global ID uniqueness, 80 separation rules, executable EMC formulas, and standing ledger locks."""
         global_ids: set[str] = set()
         for bucket_name, bucket in (
             ("models", self.models),
@@ -244,11 +266,16 @@ class ScientificRegistry:
             ("evaluation_views", self.evaluation_views),
             ("separation_rules_catalog", self.separation_rules_catalog),
             ("emol04_studies", self.emol04_studies),
+            ("observation_contracts", self.observation_contracts),
+            ("counterexamples", self.counterexamples),
+            ("invariance_contracts", self.invariance_contracts),
+            ("emc_manuscripts", self.emc_manuscripts),
+            ("emol_suites", self.emol_suites),
         ):
-            for oid in bucket:
-                if oid in global_ids:
-                    raise EpistemicInvariantError(f"Cross-collection ID collision on {oid!r} ({bucket_name})")
-                global_ids.add(oid)
+            for k in bucket:
+                if k in global_ids:
+                    raise EpistemicInvariantError(f"Global registry ID collision on {k!r} in {bucket_name}")
+                global_ids.add(k)
 
         sep_engine = SeparationRuleEngine()
         for cid, claim in self.claims.items():
@@ -285,6 +312,16 @@ class ScientificRegistry:
             if study.get("bar_increment") != 0:
                 raise EpistemicInvariantError(f"EMOL04 study {sid} violated BAR_INCREMENT = 0.")
 
+        for ms_id, ms in self.emc_manuscripts.items():
+            if ms.get("bar_increment") != 0:
+                raise EpistemicInvariantError(f"EMC manuscript {ms_id} violated BAR_INCREMENT = 0.")
+
+        for suite_id, suite in self.emol_suites.items():
+            if suite.get("bar_increment") != 0:
+                raise EpistemicInvariantError(f"EMOL suite {suite_id} violated BAR_INCREMENT = 0.")
+
+        exec_formulas_check = verify_all_executable_formulas(self.equations)
+
         if strict:
             for e in self.connections:
                 if e.source_id not in global_ids:
@@ -294,10 +331,12 @@ class ScientificRegistry:
 
         return {
             "verified": True,
-            "version": "0.4.0",
-            "release_codename": "ENTER-MOL-Λ4",
-            "programme_id": "EC-2026 · EMOL04",
+            "version": "0.8.0",
+            "release_codename": "ENTER-MOL-Λ5",
+            "programme_id": "EC-2026 · EMOL04–EMOL08",
             "separation_rules_enforced": len(SEPARATION_RULES),
+            "logical_modules_registered": len(LOGICAL_MODULE_REGISTRY),
+            "executable_formulas_verified": exec_formulas_check["executable_count"],
             "counts": {
                 "models": len(self.models),
                 "papers": len(self.papers),
@@ -322,6 +361,11 @@ class ScientificRegistry:
                 "evaluation_views": len(self.evaluation_views),
                 "separation_rules_catalog": len(self.separation_rules_catalog),
                 "emol04_studies": len(self.emol04_studies),
+                "observation_contracts": len(self.observation_contracts),
+                "counterexamples": len(self.counterexamples),
+                "invariance_contracts": len(self.invariance_contracts),
+                "emc_manuscripts": len(self.emc_manuscripts),
+                "emol_suites": len(self.emol_suites),
             },
             "automatic_contradiction_resolution": False,
             "bar_increment_lock": 0,

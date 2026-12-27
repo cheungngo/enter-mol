@@ -1,52 +1,49 @@
-# λ EnterMol v0.4.0 (`ENTER-MOL-Λ4`)
+# λ EnterMol `v0.8.0` (`ENTER-MOL-Λ5` · `EC-2026 · EMOL04–EMOL08`)
 
-> **A CPU-first scientific molecular inference platform that predicts, quantifies what is observationally identifiable, recognizes when uncertainty calibration fails under domain shift, and demonstrates precisely what its evidence does and does not establish.**
+**Typed Recovery, Ambiguity & Evidence Intelligence Platform for Molecular Science and Drug Discovery**
 
-[![Version](https://img.shields.io/badge/version-0.4.0-7c2d12)](pyproject.toml)
-[![Codename](https://img.shields.io/badge/codename-ENTER--MOL--%CE%9B4-1c1917)](docs/architecture-lambda4.md)
-[![Programme](https://img.shields.io/badge/programme-EC--2026%20%C2%B7%20EMOL04-3f6212)](registry/benchmark_runs/emol04_programme.yaml)
-[![Separation Rules](https://img.shields.io/badge/separation_rules-SEP--001..068-7c2d12)](docs/scientific-methods/separation-rules.md)
-[![BAR_INCREMENT](https://img.shields.io/badge/BAR__INCREMENT-0-1c1917)](packages/evidence/verification/problem_ledger.py)
+EnterMol (`v0.8.0`, release codename **`ENTER-MOL-Λ5`**) is an identifiability-aware, uncertainty-calibrated computational molecular science and translational drug-discovery platform inspired by **[Enter Calculus Companion (`enter.grok.me`)](https://enter.grok.me/)**. Rather than asking only *what a model predicts*, EnterMol determines **which scientific quantities are recoverable from the observations, what information was discarded by standardization or representation compression, whether heterogeneous assay networks are connected, where conformal coverage degrades under chemical-space shift, and which counterexamples or unresolved premises block over-interpretation**.
 
-Inspired by **Enter Calculus Companion (`https://enter.grok.me/`)** and bridging `enter-mol` × `enter-genomics` × `enter-conjectures`, **EnterMol v0.4.0 (`ENTER-MOL-Λ4`)** upgrades `v0.2.0` (`ENTER-MOL-Λ2`) and reconciles all 18 empirical audit findings from the 27-study `EMOL03` suite (`EMOL03_R2`) into executable mathematical types, loss-matched identifiability certificates, shift-aware conformal calibration, dependency-aware evidence graphs, and a **550+ dual-mode verification suite**.
+## Tri-Repository Architecture
 
-## What Is New in v0.4.0 (`ENTER-MOL-Λ4`)
+| Repository | Scientific Role |
+|---|---|
+| **`enter-genomics`** (11 packages) | What human genetic, single-cell, spatial, colocalization, MR, and TWAS evidence suggests |
+| **`enter-mol`** (`v0.8.0` · `ENTER-MOL-Λ5`) | What molecular identities, assays, structures, ensembles, PK/PD exposure, safety tensors, and computational models establish |
+| **`enter-conjectures`** | Which scientific hypotheses and open problems remain supported, contradicted, or unresolved (`BAR_INCREMENT = 0`) |
 
-1. **Typed 12-State `LiftedV2[T]`, `Observation` & `ScientificEstimate` (`packages/core/`)**:
-   - Distinguishes `OBSERVED`, `ESTIMATED`, `DERIVED`, `INTERVAL`, `CENSORED`, `DISTRIBUTION`, `MISSING`, `NOT_APPLICABLE`, `INCOMPATIBLE`, `RESTRICTED`, `CONTRADICTED`, and `ABSTAINED`.
-   - Reverses inequality directions and preserves open/closed endpoint inclusivity under strictly decreasing transforms (`Kd > 10,000 nM` $\mapsto$ `pKd < 5.0`).
-   - Orthogonal **Hardware-Honest Execution Levels (`H0..H5`)** and **Reproducibility Levels (`R0..R6`)**.
-2. **Structural Identifiability Engine 2.0 (`packages/identifiability/`)**:
-   - Linear-time $O(n)$ streaming Welford empirical fibre bounds matched to the active loss functional: minimax $B_\infty(\phi)$, squared-error RMSE $\sqrt{B_2^2(\phi)}$, absolute-error MAE $B_1(\phi)$, $0\text{--}1$ classification error $B_{01}(\phi)$, exact interval/censored piecewise-quadratic bounds, and multiscale $R_0 \dots R_6$ singleton-inflation detection (`population_guarantee = False`).
-3. **Shift-Aware Calibration 2.0 & Censored Statistical Inference (`packages/calibration/`, `packages/statistics/`)**:
-   - Split, Mondrian class-conditional, group-conditional worst-stratum deficit $D_{\max}$ (registering the `EMOL03vQ` `90.00% -> 73.54%` scaffold-shift deficit of `16.46 pp` as a blocking gate), Tibshirani covariate-shift weighted conformal with Kish $n_{\mathrm{eff}}$, risk–coverage curves, and typed selective abstention.
-   - Interval/censored Gaussian L-BFGS-B MLE, exact $2^n$ sign-flip permutation enumeration ($2^8 = 256$, $p = 1/256 = 0.00390625$ on MoleculeACE 8 targets), BH-FDR / Holm-FWER, TOST equivalence, and cluster bootstrap.
-4. **Generalization Auditor 3.0, Structural Witnesses & Thermodynamic Coupling (`packages/benchmarks/`, `packages/structure/`, `packages/physics/`)**:
-   - 8-axis `NoveltyProfile` (`similarity != memorization`), bipartite exposure graphs, 2D cold-ligand × cold-target matrix, 100% denominator accounting (`EMOL03vA` `2,815 + 211 = 3,026`), alignment witness $D_{\mathrm{align}}$, and Chodera enthalpy–entropy algebraic coupling null-model audit (`EMOL03vI` row-1 residual `-0.100143`).
-5. **Dependency-Aware MEC 2.0, Verdict Engine (`E0..E7`), Transportability & Robust Pareto 3.0 (`packages/evidence/`, `packages/transport/`, `packages/credibility/`)**:
-   - 15 typed lineage relations (`SUPERSEDES != REQUIRES`), effective independent evidence $n_{\mathrm{eff}} = (\sum w)^2 / (\mathbf{w}^\top R \mathbf{w})$, minimal-premise extraction $P_{\min}(C)$, zero-variance Pareto axis quarantine (`tractability = 1.0`, $\operatorname{Var}=0$), hard 5-gate pre-filtering, interval dominance, $B$-resample stability $P_{\mathrm{frontier}}(x)$, 9 genomic/OpenFDA FAERS (`role_cod == 'PS'`) boundaries, and lineage-discounted $\operatorname{VOI}_c(e)$.
-6. **68 Executable Separation Rules (`SEP-001`..`SEP-068`) & 12-Mode Companion 4.0**:
-   - Reconciles `SEP-001`..`SEP-040` with `SEP-041`..`SEP-068`.
-   - Expands Companion modes to `Grounded`, `Develop`, `Plain`, `Compare`, `Review`, `Audit`, `Identify`, `Challenge`, `Calibrate`, `Transport`, `Reproduce`, and `Prioritize Evidence`, plus the 8-facet **Claim Challenge** inspector (`/api/v2/claims/{id}/challenge` & `entermol claim-challenge`).
+## Core Λ4 / Λ5 Capabilities
 
-## Quickstart & Dual-Mode Verification
+1. **Flagship `TRACE` Unified Inference Engine (`entermol.calculus.trace`, schema `enter-mol-trace/1.0`)**:
+   Evaluates $\mathfrak{P} = (X, O, Y, \Phi, H, L, \mathcal{D}) \mapsto \mathfrak{C} = (\hat{Y}, B, U, G, S, P, V)$ across 10 chained steps (`audit_identity` $\to$ `audit_measurement` $\to$ `audit_comparability` $\to$ `identify_fibres` $\to$ `estimate_recovery_bounds` $\to$ `audit_distribution_shift` $\to$ `evaluate_calibration` $\to$ `find_counterexamples` $\to$ `check_premises` $\to$ `certificate`).
+2. **Enter Molecular Calculus (`packages/calculus/`, `EMC-I`..`EMC-XII`)**:
+   - **`EMOC` & `MQL`**: Observation channels & partial-order Molecular Quotient Lattice (`exact`, `stereochemical`, `tautomer`, `parent`, `connectivity`, `representation`).
+   - **`MRD` & `EMRL`**: Pythagorean recoverability deficit $\Delta_{\mathrm{rec}}$ separated from finite-sample fitted-model error across the 9-rung Resolution Ladder (`R0..R8`).
+   - **`EMAB`, `EMIT` & `EMNA`**: Total-variation / Hellinger minimax hypothesis bounds (`Math02-B`/`Math02-C`), scalar invariance vs $SO(3)$ force equivariance (`Math01-A`), and workflow operator commutators $[T_a, T_b]_d(x)$ (`SEP-079`).
+   - **`EMIBA`, `EMRA`, `EMCD` & `EMCE`**: Multi-estimator information bottleneck disagreement audit, redundancy-discounted CPU resource allocation (`Math03-A`), strict Boolean premise closure vs weighted deficit (`SEP-080`), and delta-debugging scientific counterexample minimization.
+3. **36 Logical Scientific Modules (`M01`..`M36`, `entermol.namespaces`)**:
+   Spanning standardization (`M01`), asymmetric multiscale chemical-space coverage & TwoNN dimension (`M02`), molecular difference calculus `MDC`, activity-cliff cause decomposition `ACDE` & LE/LipE size-bias auditing (`M03`–`M05`), interval selectivity `POSC` (`M06`), 12-endpoint `AHA` & bipartite Assay Connectivity Certificates (`M07`), 4PL profile-likelihood response fibres `PRF` (`M08`), `TCR` weighted graph Hodge cycle decomposition & Bhatia–Davis state-quotient `MSQ` (`M09`–`M13`), pH $\log D$ / $f_u$ error magnification / NCA / hysteresis / flip-flop oral Bateman `EER` (`M14`–`M18`), CYP phenoconversion / CPIC PGx / $10\times 6$ `SETT` safety tensor / PS-only FAERS disproportionality (`M19`–`M22`), 11-package `enter-genomics` `GPBC` target bridges & typed `MCG` network composition (`M23`–`M26`), 11-modality `MCES` contracts (`M27`), and natural products, synthesis, formulation, translation, clinical, FTO-guarded patent landscape, VOI economics, study power, and the 21-workspace Companion (`M28`–`M36`).
+4. **Executable Formula Registry & 18 Registered Manuscripts (`EMC01-A`..`EMC06-C`)**:
+   Every `EMC-*` equation in `registry/equations/emc_executable_formulas.yaml` resolves to a live tested Python callable with explicit `requirements` and `does_not_establish` boundaries.
+5. **Standing Epistemic Guardrails**:
+   80 executable separation rules (`SEP-001`..`SEP-080`), `BAR_INCREMENT = 0`, `automatic_resolution = False`, zero runtime `assert` statements in production packages (`python3 -O` safe), and zero silent zero-imputation traps.
+
+## Quickstart & Verification
 
 ```bash
+# Editable install
 python3 -m pip install -e ".[api,dev]"
 
-# Strict registry, 68 separation rules, EMOL03_R2 reconciliation & 0 AST traps
-entermol verify-ledger --strict
-entermol reconcile-emol03
-entermol claim-challenge CLAIM-0101
-entermol ask "Does EMOL03 establish that EnterMol can reliably predict toxicity on unseen molecular scaffolds?" --mode calibrate
+# Verify registry integrity, 80 separation rules, executable EMC-* formulas & zero AST traps
+python3 -m entermol.cli.main verify-ledger --strict
 
-# Dual-mode 550+ scientific test suite (standard & optimized bytecode)
+# Emit a flagship TRACE scientific certificate (enter-mol-trace/1.0)
+python3 -m entermol.cli.main trace
+
+# Audit scalar invariance & SO(3) force equivariance against registry/invariance.yaml
+python3 -m entermol.cli.main invariance audit --contract registry/invariance.yaml
+
+# Run full test suite in both standard and optimized (-O) Python modes
 python3 -m pytest
 python3 -O -m pytest
 ```
-
-## Standing Epistemic Locks
-
-- **`BAR_INCREMENT = 0`**: Proposals, pilot formulas, bridge evaluations, and retrospective benchmark separability never increment standing open-problem bars.
-- **`automatic_resolution = False`**: Conflicting measurements and cross-paper disagreements remain explicitly visible until a registered experimental or methodological resolution witness is supplied.
-- **Zero Silent Coercion**: AST-enforced across `packages/`, `adapters/`, and `apps/` (zero runtime `assert` gates, zero `nan_to_num`, zero missing-to-zero defaults).

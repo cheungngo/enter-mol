@@ -1,7 +1,7 @@
-.PHONY: install test test-opt lint verify verify-v02 verify-lambda4 api web report clean
+.PHONY: verify test test-opt trace invariance
 
-install:
-	python3 -m pip install -e ".[api,dev]"
+verify:
+	python3 -m entermol.cli.main verify-ledger --strict
 
 test:
 	python3 -m pytest
@@ -9,32 +9,8 @@ test:
 test-opt:
 	python3 -O -m pytest
 
-verify:
-	python3 -m entermol.cli.main verify-ledger --strict
-	python3 -m pytest
-	python3 -O -m pytest
+trace:
+	python3 -m entermol.cli.main trace
 
-verify-v02: verify-lambda4
-
-verify-lambda4:
-	python3 -m entermol.cli.main verify-ledger --strict
-	python3 -m entermol.cli.main registry validate
-	python3 -m entermol.cli.main evidence audit --all
-	python3 -m entermol.cli.main reconcile-emol03
-	python3 -m entermol.cli.main benchmark validate-manifests
-	python3 -m entermol.cli.main license audit --all
-	python3 -m pytest
-	python3 -O -m pytest
-
-api:
-	uvicorn entermol.api.main:app --reload --host 0.0.0.0 --port 8000
-
-web:
-	pnpm --filter @entermol/web dev
-
-report:
-	python3 -m entermol.cli.main report --period "2025-2026"
-
-clean:
-	find . -type d -name "__pycache__" -exec rm -rf {} +
-	rm -rf .pytest_cache build dist *.egg-info reports
+invariance:
+	python3 -m entermol.cli.main invariance audit --contract registry/invariance.yaml

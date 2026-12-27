@@ -40,3 +40,24 @@
   captures_chirality: true
   captures_3d: true
   refines: REP-R5
+- id: REP-R7
+  rung: R7
+  name: Cellular perturbation & transcriptomic/phenotypic context
+  retains:
+  - perturbation_dose
+  - cell_line_lineage
+  - pathway_response_signature
+  discards:
+  - multi_organ_pk_distribution
+  - clinical_endpoint_survival
+  emrl_order: 7
+- id: REP-R8
+  rung: R8
+  name: Organism-level & clinical exposure/safety context
+  retains:
+  - unbound_tissue_exposure
+  - pgx_metabolizer_stratum
+  - clinical_trial_or_faers_ps_stratum
+  discards:
+  - unmeasured_long_term_counterfactuals
+  emrl_order: 8
