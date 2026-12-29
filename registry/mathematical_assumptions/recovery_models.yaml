@@ -1,0 +1,13 @@
+- id: ASSUMP-REC-LINEAR-FINITE
+  name: Unrestricted Finite-Dimensional Linear Observation Model
+  formula: y = O x + e, q = Q x
+  exact_identifiability_condition: ker(O) subseteq ker(Q)
+  minimax_radius: delta * ||Q O^+||_op
+  source_sheet: Em07-B
+  bar_increment: 0
+- id: ASSUMP-REC-FINITE-HYPOTHESIS
+  name: Declared Finite Hypothesis Family Deterministic Recovery
+  formula: R*(delta) = 0.5 * sup_{|O(x)-O(x')|<=2*delta} |Q(x)-Q(x')|
+  scope: DECLARED_FINITE_SET_ONLY
+  source_sheet: Em07-B
+  bar_increment: 0

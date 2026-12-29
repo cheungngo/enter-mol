@@ -1,16 +1,17 @@
 cff-version: 1.2.0
-title: "EnterMol (ENTER-MOL-Λ6): Next-Generation Molecular Calculus, TRACE Inference & Drug Discovery Intelligence"
+title: "EnterMol (ENTER-MOL-Λ7): Contract-Checked Molecular Identifiability, Minimax Recovery, Evidence Sufficiency & TRACE 3.0 Inference"
 message: "If you use EnterMol in scientific research, please cite this software and verify primary sources independently."
 type: software
 authors:
   - name: "EnterMol Contributors"
-version: "0.9.0"
-date-released: "2026-12-27"
+version: "1.0.0"
+date-released: "2026-12-29"
 license: "MIT"
 repository-code: "https://github.com/cheungngo/enter-mol"
 keywords:
   - enter-molecular-calculus
   - trace-scientific-inference
+  - minimax-recovery
   - identifiability
   - conformal-calibration
   - medicinal-chemistry

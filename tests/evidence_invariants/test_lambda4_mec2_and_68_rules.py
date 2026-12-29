@@ -30,7 +30,7 @@ from entermol.evidence.verdict_engine import (
 def test_every_one_of_68_separation_rules_has_valid_contract(rule: SeparationRule) -> None:
     assert rule.rule_id.startswith("SEP-")
     num = int(rule.rule_id.split("-")[1])
-    assert 1 <= num <= 100
+    assert 1 <= num <= 136
     assert "!=" in rule.axiom or "≠" in rule.axiom or "not" in rule.description.lower()
     assert len(rule.description) >= 15
     d = rule.to_dict()

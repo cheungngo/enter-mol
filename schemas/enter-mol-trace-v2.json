@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://entermol.org/schemas/enter-mol-trace-v2.json",
-  "title": "EnterMol \u039b6 Contract-Checked TRACE 2.0 Scientific Certificate",
+  "title": "EnterMol Λ6 Contract-Checked TRACE 2.0 Scientific Certificate",
   "type": "object",
   "required": [
     "schema",
@@ -203,7 +203,10 @@
     },
     "contract_version": {
       "type": "string",
-      "const": "enter-mol-trace/2.0-lambda6"
+      "enum": [
+        "enter-mol-trace/2.0-lambda6",
+        "enter-mol-trace/3.0-lambda7"
+      ]
     },
     "contract_id": {
       "type": "string"

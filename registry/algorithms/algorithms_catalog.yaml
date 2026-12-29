@@ -285,3 +285,387 @@
   suite: EMOL06
   execution_level: H3
   bar_increment: 0
+- id: ALG-EPROC-1
+  name: Ville-Freedman Anytime-Valid Sequential Martingale E-Process
+  priority: P0
+  module: entermol.statistics.eprocess
+  source_sheets:
+  - Math07-A
+  - Dual-Ledger-DM-Mind-A
+  - Dual-Ledger-Analogue-Metro-A
+  separation_rules:
+  - SEP-112
+  - SEP-135
+  source_verification_level: INDEPENDENTLY_DERIVED
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  execution_level: H3
+  allocated_in: v1.0.0_lambda7
+  bar_increment: 0
+- id: ALG-FHJF-1
+  name: Frechet-Hoeffding & Kantorovich Coupling Joint Selectivity Envelope
+  priority: P0
+  module: entermol.identifiability.frechet_joint_fibre
+  source_sheets:
+  - Big-Obs-Fibre-A
+  - Fibre-Res-A
+  separation_rules:
+  - SEP-113
+  source_verification_level: INDEPENDENTLY_DERIVED
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  execution_level: H3
+  allocated_in: v1.0.0_lambda7
+  bar_increment: 0
+- id: ALG-GRAM-1
+  name: Schoenberg Euclidean Gram Embeddability & Frame Gauge Auditor
+  priority: P1
+  module: entermol.chemspace.embeddability
+  source_sheets:
+  - Math06-B
+  - Em08-C
+  - Math06-A
+  separation_rules:
+  - SEP-114
+  source_verification_level: INDEPENDENTLY_DERIVED
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  execution_level: H3
+  allocated_in: v1.0.0_lambda7
+  bar_increment: 0
+- id: ALG-HANKEL-PK-1
+  name: Multi-Mode Hankel Matrix-Pencil PK/SPR Kinetics & Perturbation Auditor
+  priority: P1
+  module: entermol.exposure.hankel_kinetics
+  source_sheets:
+  - Em08-A
+  separation_rules:
+  - SEP-115
+  source_verification_level: CATALOGUE_METADATA_INSPECTED
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  execution_level: H3
+  allocated_in: v1.0.0_lambda7
+  bar_increment: 0
+- id: ALG-ABBA-1
+  name: ABBA Quartet & Thue-Morse Octet Plate Drift Cancellation Metrology
+  priority: P1
+  module: entermol.assays.drift_cancellation
+  source_sheets:
+  - Dual-Ledger-DM-Mind-Obs-A
+  - Dual-Ledger-DM-Mind-Obs-B
+  - En01-C
+  separation_rules:
+  - SEP-116
+  source_verification_level: INDEPENDENTLY_DERIVED
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  execution_level: H3
+  allocated_in: v1.0.0_lambda7
+  bar_increment: 0
+- id: ALG-HOLONOMY-1
+  name: Closed-Loop Orthogonal Procrustes Holonomy & Dihedral Jump Auditor
+  priority: P1
+  module: entermol.structure.procrustes_holonomy
+  source_sheets:
+  - P2-Holonomy-ST-v2
+  - Em10-B
+  - Chrono-NoClock-A
+  separation_rules:
+  - SEP-117
+  - SEP-134
+  source_verification_level: INDEPENDENTLY_DERIVED
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  execution_level: H3
+  allocated_in: v1.0.0_lambda7
+  bar_increment: 0
+- id: ALG-POOL-LP-1
+  name: Fractional-Cover LP & MILP Multiplexed Assay Pooling Designer
+  priority: P2
+  module: entermol.assays.compressed_pooling
+  source_sheets:
+  - Math01-C
+  - Math01-B
+  - Oai380-A
+  separation_rules:
+  - SEP-108
+  source_verification_level: INDEPENDENTLY_DERIVED
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  execution_level: H3
+  allocated_in: v1.0.0_lambda7
+  bar_increment: 0
+- id: ALG-GNN-CONE-1
+  name: MPNN Receptive-Field Light-Cone & Boolean Walsh Stability Auditor
+  priority: P2
+  module: entermol.identifiability.lightcone_depth
+  source_sheets:
+  - Math04-B
+  - Oai274-A
+  - Oai119-A
+  separation_rules:
+  - SEP-118
+  source_verification_level: CATALOGUE_METADATA_INSPECTED
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  execution_level: H3
+  allocated_in: v1.0.0_lambda7
+  bar_increment: 0
+- id: ALG-DYADIC-SAR-1
+  name: Dyadic Multiscale Chemical-Space Smoothing Residue Auditor
+  priority: P2
+  module: entermol.chemspace.dyadic_smoothing
+  source_sheets:
+  - Em09-A
+  - Em09-C
+  - Dual-Ledger-Smoothing-Residue-A
+  - Math05-A
+  separation_rules:
+  - SEP-046
+  source_verification_level: CATALOGUE_METADATA_INSPECTED
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  execution_level: H3
+  allocated_in: v1.0.0_lambda7
+  bar_increment: 0
+- id: ALG-POLYPHARM-1
+  name: Pathway Knockdown Fragility, SVD Rescue & Survival Grid Auditor
+  priority: P2
+  module: entermol.network.pruning_fragility
+  source_sheets:
+  - Psy01-A
+  - Psy03-A
+  - Psy03-B
+  - Psy03-D
+  separation_rules:
+  - SEP-031
+  - SEP-119
+  source_verification_level: CATALOGUE_METADATA_INSPECTED
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  execution_level: H3
+  allocated_in: v1.0.0_lambda7
+  bar_increment: 0
+- id: ALG-CP-TENSOR-1
+  name: Completely-Positive Tensor Rank & Negative Inner-Product Cancellation Auditor
+  priority: P2
+  module: entermol.safety.cp_tensor_rank
+  source_sheets:
+  - Math04-A
+  - Oai379-A
+  - Oai379-E
+  separation_rules:
+  - SEP-062
+  source_verification_level: INDEPENDENTLY_DERIVED
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  execution_level: H3
+  allocated_in: v1.0.0_lambda7
+  bar_increment: 0
+- id: ALG-TRACE-SYNTH-1
+  name: Compositional Holder Synthesis, Three-Ledger Accounting & 8-Check Offline
+    Replay
+  priority: P0
+  module: entermol.calculus.four_diagnostic_synthesis
+  source_sheets:
+  - Em07-Em13-Unified-Synthesis
+  - Math00-B
+  - I-C
+  - Enter-Lean-Export-Verifier-0
+  separation_rules:
+  - SEP-100
+  - SEP-120
+  - SEP-136
+  source_verification_level: INDEPENDENTLY_DERIVED
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  execution_level: H3
+  allocated_in: v1.0.0_lambda7
+  bar_increment: 0
+- id: ALG-NRR-1
+  name: Exact Deterministic Minimax Noisy Scalar Recovery Radius
+  priority: P0
+  module: entermol.identifiability.noisy_recovery
+  source_sheets:
+  - Em07-B
+  separation_rules:
+  - SEP-046
+  - SEP-121
+  source_verification_level: THEOREM_TEXT_INSPECTED
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  execution_level: H3
+  allocated_in: v1.0.0_lambda7
+  bar_increment: 0
+- id: ALG-NPTO-1
+  name: Nuisance-Projected Target Observability
+  priority: P0
+  module: entermol.identifiability.nuisance_projection
+  source_sheets:
+  - Em13-A
+  separation_rules:
+  - SEP-107
+  - SEP-121
+  - SEP-123
+  source_verification_level: THEOREM_TEXT_INSPECTED
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  execution_level: H3
+  allocated_in: v1.0.0_lambda7
+  bar_increment: 0
+- id: ALG-NIW-1
+  name: Constructive Non-Identifiability Witness Generator
+  priority: P0
+  module: entermol.identifiability.witness_generator
+  source_sheets:
+  - Em07-A
+  - Math05-C
+  separation_rules:
+  - SEP-121
+  - SEP-122
+  source_verification_level: INDEPENDENTLY_DERIVED
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  execution_level: H3
+  allocated_in: v1.0.0_lambda7
+  bar_increment: 0
+- id: ALG-MSEC-1
+  name: Minimum Missing-Evidence Supply Certificate
+  priority: P0
+  module: entermol.evidence.minimum_supply
+  source_sheets:
+  - Res-Supply-A
+  - Coeff-Supply-A
+  - Gate0-Supply-A
+  separation_rules:
+  - SEP-124
+  source_verification_level: INDEPENDENTLY_DERIVED
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  execution_level: H3
+  allocated_in: v1.0.0_lambda7
+  bar_increment: 0
+- id: ALG-BNF-1
+  name: Approximate Linear Recovery Bias-Noise Frontier
+  priority: P0
+  module: entermol.identifiability.bias_noise_frontier
+  source_sheets:
+  - Em07-B
+  separation_rules:
+  - SEP-121
+  source_verification_level: THEOREM_TEXT_INSPECTED
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  execution_level: H3
+  allocated_in: v1.0.0_lambda7
+  bar_increment: 0
+- id: ALG-EMI-1
+  name: Ensemble Moment LP Identification Engine
+  priority: P0
+  module: entermol.ensembles.moment_identification
+  source_sheets:
+  - Em09-B
+  - Math05-B
+  separation_rules:
+  - SEP-072
+  - SEP-127
+  source_verification_level: INDEPENDENTLY_DERIVED
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  execution_level: H3
+  allocated_in: v1.0.0_lambda7
+  bar_increment: 0
+- id: ALG-JEND-1
+  name: Joint Evidence Nullspace and Duplication Auditor
+  priority: P1
+  module: entermol.evidence.joint_nullspace
+  source_sheets:
+  - Fibre-Res-A
+  - Math05-B
+  - ST4b-Supply-A
+  separation_rules:
+  - SEP-061
+  - SEP-125
+  source_verification_level: INDEPENDENTLY_DERIVED
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  execution_level: H3
+  allocated_in: v1.0.0_lambda7
+  bar_increment: 0
+- id: ALG-RDSS-1
+  name: Resolution-Dependent Value and Derivative Stability Auditor
+  priority: P1
+  module: entermol.calculus.resolution_stability
+  source_sheets:
+  - Em08-B
+  - Em11-B
+  separation_rules:
+  - SEP-128
+  - SEP-129
+  source_verification_level: CATALOGUE_METADATA_INSPECTED
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  execution_level: H3
+  allocated_in: v1.0.0_lambda7
+  bar_increment: 0
+- id: ALG-OPSR-1
+  name: Observation-Preserving Minimum-Norm Scientific Repair
+  priority: P1
+  module: entermol.calculus.observation_preserving_repair
+  source_sheets:
+  - XXIII-E
+  - Em09-A
+  separation_rules:
+  - SEP-126
+  source_verification_level: INDEPENDENTLY_DERIVED
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  execution_level: H3
+  allocated_in: v1.0.0_lambda7
+  bar_increment: 0
+- id: ALG-WCA-1
+  name: Multi-Stage Workflow Topological Confluence Auditor
+  priority: P1
+  module: entermol.calculus.workflow_confluence
+  source_sheets:
+  - X-Residual-B
+  separation_rules:
+  - SEP-079
+  - SEP-133
+  source_verification_level: INDEPENDENTLY_DERIVED
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  execution_level: H3
+  allocated_in: v1.0.0_lambda7
+  bar_increment: 0
+- id: ALG-TAWA-1
+  name: Temporal Aliasing and Winding Ambiguity Auditor
+  priority: P2
+  module: entermol.statistics.temporal_aliasing
+  source_sheets:
+  - Em10-A
+  - Em10-B
+  separation_rules:
+  - SEP-134
+  source_verification_level: CATALOGUE_METADATA_INSPECTED
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  execution_level: H3
+  allocated_in: v1.0.0_lambda7
+  bar_increment: 0
+- id: ALG-SCRF-1
+  name: Scientific Claim Dual-Norm and Lipschitz Robustness Frontier
+  priority: P2
+  module: entermol.evidence.claim_robustness
+  source_sheets:
+  - Math08-A
+  - Em07-B
+  separation_rules:
+  - SEP-128
+  source_verification_level: INDEPENDENTLY_DERIVED
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  execution_level: H3
+  allocated_in: v1.0.0_lambda7
+  bar_increment: 0

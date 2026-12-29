@@ -1,4 +1,4 @@
-"""EnterMol v0.9.0 (`ENTER-MOL-Λ6` · `EC-2026 · EMOL04–EMOL09`) command-line research interface (`entermol`)."""
+"""EnterMol v1.0.0 (`ENTER-MOL-Λ7` · `EC-2026 · EMOL04–EMOL09`) command-line research interface (`entermol`)."""
 from __future__ import annotations
 
 import argparse
@@ -56,11 +56,11 @@ ALL_12_MODES = [m.value for m in ReasoningMode]
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="entermol",
-        description="λ EnterMol v0.9.0 (ENTER-MOL-Λ6 · EC-2026 · EMOL04–EMOL09) — TRACE & Enter Molecular Calculus CLI",
+        description="λ EnterMol v1.0.0 (ENTER-MOL-Λ7 · EC-2026 · EMOL04–EMOL09) — TRACE & Enter Molecular Calculus CLI",
     )
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    p_ver = sub.add_parser("verify-ledger", help="Verify registry integrity, SEP-001..100, executable EMC formulas, and AST epistemic guards")
+    p_ver = sub.add_parser("verify-ledger", help="Verify registry integrity, SEP-001..136, executable EMC formulas, and AST epistemic guards")
     p_ver.add_argument("--strict", action="store_true", help="Verify strict edge endpoint closure across all 23 collections")
 
     p_reg = sub.add_parser("registry", help="Registry inspection and validation")
@@ -191,6 +191,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("noncommutativity", help="Run EMNA pipeline commutator audits (deduplicate-vs-split & censor-vs-log10)")
 
+    sub.add_parser("grok-crosswalk", help="Inspect ENTER-MOL-GROK-CROSSWALK/1.0 Companion bridges and governance locks")
+    sub.add_parser("noisy-recovery", help="Run ALG-NRR-1 exact deterministic minimax noisy scalar recovery audit")
+    sub.add_parser("nuisance-observability", help="Run ALG-NPTO-1 nuisance-projected target observability audit")
+    p_rc = sub.add_parser("replay-certificate", help="Run ALG-TRACE-SYNTH-1 8-check air-gapped TRACE certificate replay")
+    p_rc.add_argument("--certificate", type=Path, default=None, help="Optional path to trace_certificate.json")
     p_ce = sub.add_parser("counterexamples", help="Run EMCE counterexample search against universal molecular claims")
     p_ce.add_argument("--statement", default=None, help="Optional universal claim text to challenge")
 
@@ -709,6 +714,50 @@ def main(argv: list[str] | None = None) -> int:
                 indent=2,
             )
         )
+        return 0
+
+    if args.cmd == "grok-crosswalk":
+        print(
+            json.dumps(
+                {
+                    "schema": "ENTER-MOL-GROK-CROSSWALK/1.0",
+                    "standing_ledger_locks": reg.grok_crosswalk_locks,
+                    "count": len(reg.grok_crosswalk),
+                    "entries": list(reg.grok_crosswalk.values()),
+                    "bar_increment": 0,
+                },
+                indent=2,
+            )
+        )
+        return 0
+
+    if args.cmd == "noisy-recovery":
+        from entermol.identifiability.noisy_recovery import audit_noisy_scalar_recovery
+
+        res_nrr = audit_noisy_scalar_recovery([[0.0], [0.1], [1.0]], [2.0, 5.0, 8.0], noise_radius=0.05)
+        print(json.dumps(res_nrr, indent=2))
+        return 0
+
+    if args.cmd == "nuisance-observability":
+        from entermol.identifiability.nuisance_projection import audit_nuisance_observability
+
+        res_npto = audit_nuisance_observability(
+            target_operator=[[1.0, 0.0], [0.0, 1.0], [1.0, 1.0]],
+            nuisance_operator=[[0.0], [1.0], [1.0]],
+            noise_radius=0.05,
+        )
+        print(json.dumps(res_npto, indent=2))
+        return 0
+
+    if args.cmd == "replay-certificate":
+        from entermol.calculus.trace import TRACE
+        from entermol.verification.certificate_replay import verify_trace_certificate_offline
+
+        if args.certificate is not None:
+            cert_obj = json.loads(args.certificate.read_text(encoding="utf-8"))
+        else:
+            cert_obj = TRACE.demo().certificate().to_dict()
+        print(json.dumps(verify_trace_certificate_offline(cert_obj), indent=2))
         return 0
 
     return 1

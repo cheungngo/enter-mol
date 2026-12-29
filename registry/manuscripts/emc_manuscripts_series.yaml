@@ -9,6 +9,15 @@
   unresolved_question: Tight sample-complexity bounds for tautomer-quotient misspecification
     across pH-dependent assay panels.
   bar_increment: 0
+  lambda7_reassessed_status: PARTIAL
+  lambda7_algorithms:
+  - ALG-MQL-2
+  - ALG-NRR-1
+  - ALG-NIW-1
+  grok_crosswalk_sheets:
+  - X-Enter
+  - Em07-A
+  - Em07-B
 - id: EMC01-B
   series: EMC01
   title: Loss-Specific Recovery Bounds for Molecular Prediction
@@ -20,6 +29,13 @@
   unresolved_question: High-probability finite-sample lower confidence bounds on population
     fibre risk under covariate shift.
   bar_increment: 0
+  lambda7_reassessed_status: OPEN
+  lambda7_algorithms:
+  - ALG-CAL-3
+  grok_crosswalk_sheets:
+  - Math07-A
+  - Oai265-B
+  - Oai277-A
 - id: EMC01-C
   series: EMC01
   title: Multiresolution Molecular Representation Sufficiency
@@ -31,6 +47,14 @@
   unresolved_question: Adaptive rung-stopping criteria under correlated conformer-generation
     errors.
   bar_increment: 0
+  lambda7_reassessed_status: PARTIAL
+  lambda7_algorithms:
+  - ALG-EPROC-1
+  - MRD
+  grok_crosswalk_sheets:
+  - Em07-A
+  - Math07-A
+  - Dual-Ledger-DM-Mind-A
 - id: EMC02-A
   series: EMC02
   title: Identifiability of Heterogeneous Bioassay Networks
@@ -43,6 +67,14 @@
   unresolved_question: Identifiability conditions under simultaneous multiplicative
     scale and Hill-slope heterogeneity.
   bar_increment: 0
+  lambda7_reassessed_status: PARTIAL
+  lambda7_algorithms:
+  - ALG-NPTO-1
+  - ALG-ASSAY-CONN-2
+  grok_crosswalk_sheets:
+  - Em13-A
+  - Coeff-Supply-A
+  - Math05-B
 - id: EMC02-B
   series: EMC02
   title: Interval-Valued Molecular Observations and Partial Identification
@@ -53,6 +85,13 @@
   complexity: O(N)
   unresolved_question: Minimax optimal ranking under joint multivariate assay censoring.
   bar_increment: 0
+  lambda7_reassessed_status: PARTIAL
+  lambda7_algorithms:
+  - ALG-CENS-2
+  - ALG-FHJF-1
+  grok_crosswalk_sheets:
+  - Big01-A
+  - Big-Obs-Fibre-A
 - id: EMC02-C
   series: EMC02
   title: Molecular Activity Discontinuity and Measurement Ambiguity
@@ -64,6 +103,13 @@
   unresolved_question: Separating true cooperative binding cliffs from unrecorded
     assay-host protocol drift.
   bar_increment: 0
+  lambda7_reassessed_status: PARTIAL
+  lambda7_algorithms:
+  - ALG-ABBA-1
+  grok_crosswalk_sheets:
+  - Dual-Ledger-DM-Mind-Obs-A
+  - Dual-Ledger-DM-Mind-Obs-B
+  - En01-C
 - id: EMC03-A
   series: EMC03
   title: A Finite Difference Calculus for Experimental Molecular Series
@@ -76,6 +122,12 @@
   unresolved_question: Higher-order simplicial Hodge Laplacians on incomplete multi-site
     SAR cubes.
   bar_increment: 0
+  lambda7_reassessed_status: PARTIAL
+  lambda7_algorithms:
+  - ALG-MDC-2
+  grok_crosswalk_sheets:
+  - X-Chain-A
+  - XVI-O-C
 - id: EMC03-B
   series: EMC03
   title: Nonadditivity, Interaction and Measurement Covariance
@@ -87,6 +139,12 @@
   unresolved_question: Hierarchical empirical-Bayes shrinkage of Sigma across sparse
     medicinal chemistry series.
   bar_increment: 0
+  lambda7_reassessed_status: OPEN
+  lambda7_algorithms:
+  - ALG-MDC-2
+  grok_crosswalk_sheets:
+  - Em13-A
+  - Math05-B
 - id: EMC03-C
   series: EMC03
   title: Noncommuting Transformations in Molecular Data Pipelines
@@ -98,6 +156,13 @@
   unresolved_question: Canonical normal-form rewriting rules for multi-stage chemogenomic
     ETL graphs.
   bar_increment: 0
+  lambda7_reassessed_status: PARTIAL
+  lambda7_algorithms:
+  - ALG-WCA-1
+  - EMRA
+  grok_crosswalk_sheets:
+  - X-Residual-B
+  - Math04-C
 - id: EMC04-A
   series: EMC04
   title: Structural Observation Channels and Ensemble Recovery
@@ -109,6 +174,17 @@
   unresolved_question: Minimum number of orthogonal spectroscopic/cryo-EM observables
     required to collapse conformational variance below k_B T.
   bar_increment: 0
+  lambda7_reassessed_status: PARTIAL
+  lambda7_algorithms:
+  - ALG-EMI-1
+  - ALG-POOL-LP-1
+  grok_crosswalk_sheets:
+  - Em09-B
+  - Math01-C
+  - Em08-C
+  dimensional_consistency_note: 'Dimensional correction (Lambda7 Section 7): energy
+    variance has units (kcal/mol)^2, so compare sqrt(Var(E)) < k_B T (or 0.5 * k_eff
+    * Var(x) < k_B T for coordinates) via entermol.verification.dimensional_consistency.'
 - id: EMC04-B
   series: EMC04
   title: Thermodynamic Cycle Consistency and Graph Decomposition
@@ -120,6 +196,12 @@
   unresolved_question: Robust L1 / Huber Hodge projection under heavy-tailed outlier
     perturbation edges.
   bar_increment: 0
+  lambda7_reassessed_status: IMPLEMENTATION_CANDIDATE
+  lambda7_algorithms:
+  - ALG-TCR-HODGE-2
+  grok_crosswalk_sheets:
+  - Math05-C
+  - Prob02-A
 - id: EMC04-C
   series: EMC04
   title: Uncertainty Propagation Across Molecular Evidence Layers
@@ -132,6 +214,15 @@
   unresolved_question: Joint identifiability of unbound intracellular brain exposure
     under active transporter asymmetry.
   bar_increment: 0
+  lambda7_reassessed_status: OPEN
+  lambda7_algorithms:
+  - ALG-PRF-2
+  - ALG-HANKEL-PK-1
+  - ALG-NPTO-1
+  grok_crosswalk_sheets:
+  - Oai381-C
+  - Em08-A
+  - Em13-A
 - id: EMC05-A
   series: EMC05
   title: Cross-Domain Transportability of Molecular Observations
@@ -144,6 +235,12 @@
   unresolved_question: Minimax likelihood-ratio weighting when target chemical space
     has Asymmetric Coverage C_{train->test}(eps) << 1.
   bar_increment: 0
+  lambda7_reassessed_status: OPEN
+  lambda7_algorithms:
+  - ALG-TRANS-2
+  grok_crosswalk_sheets:
+  - Dual-Ledger-Host-Transfer-A
+  - Em12-B
 - id: EMC05-B
   series: EMC05
   title: Dependency-Aware Molecular Evidence Composition
@@ -155,6 +252,14 @@
   unresolved_question: Automated bibliographic and assay-ID provenance deconvolution
     across secondary literature reviews.
   bar_increment: 0
+  lambda7_reassessed_status: PARTIAL
+  lambda7_algorithms:
+  - ALG-JEND-1
+  - ALG-PARETO-4
+  grok_crosswalk_sheets:
+  - Fibre-Res-A
+  - Math08-A
+  - Oai229-B
 - id: EMC05-C
   series: EMC05
   title: Modality-Conditioned Comparison and Partial Orders
@@ -166,6 +271,13 @@
   unresolved_question: Interval dominance transitivity under correlated multi-endpoint
     clinical surrogate bridges.
   bar_increment: 0
+  lambda7_reassessed_status: PARTIAL
+  lambda7_algorithms:
+  - ALG-PARETO-4
+  - ALG-FHJF-1
+  grok_crosswalk_sheets:
+  - Math08-A
+  - Big-Obs-Fibre-A
 - id: EMC06-A
   series: EMC06
   title: Resource-Constrained Scientific Information Acquisition
@@ -177,6 +289,14 @@
   unresolved_question: Sequential adaptive allocation when variance reduction updates
     host compatibility.
   bar_increment: 0
+  lambda7_reassessed_status: OPEN
+  lambda7_algorithms:
+  - ALG-VOI-2
+  - ALG-MSEC-1
+  grok_crosswalk_sheets:
+  - Em13-A
+  - En10-QFI-A
+  - Res-Supply-A
 - id: EMC06-B
   series: EMC06
   title: Computational Counterexamples and Scientific Closure
@@ -189,6 +309,12 @@
   unresolved_question: Sequential multiple-testing error control for statistical counterexample
     mining across evolving registries.
   bar_increment: 0
+  lambda7_reassessed_status: PARTIAL
+  lambda7_algorithms:
+  - ALG-EPROC-1
+  grok_crosswalk_sheets:
+  - Math07-A
+  - Dual-Ledger-DM-Mind-A
 - id: EMC06-C
   series: EMC06
   title: 'TRACE: A Unified Typed Recovery and Ambiguity Calculus'
@@ -200,3 +326,9 @@
   unresolved_question: End-to-end formal verification of TRACE certificates in Lean
     4 / Enter Calculus proof assistants.
   bar_increment: 0
+  lambda7_reassessed_status: OPEN
+  lambda7_algorithms:
+  - ALG-TRACE-SYNTH-1
+  grok_crosswalk_sheets:
+  - Enter-Lean-Export-Verifier-0
+  - Lean-Export-Comparator-Protocol-A

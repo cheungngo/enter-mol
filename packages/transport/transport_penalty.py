@@ -1,7 +1,9 @@
-"""Direct Transport Penalty Delta R_transport = R_{A -> B} - R_{B -> B} and 9 Genomic/FAERS Boundaries
-(Sections 15.2 & 15.3, SEP-056..SEP-058)."""
+"""Direct Transport Penalty, Disformal Gram-Cone Host Inclusion (`ALG-TRANS-2`, `UPG-13`),
+and 9 Genomic/FAERS Boundaries (Sections 15.2 & 15.3, `SEP-056`..`SEP-058`, `SEP-119`).
+"""
 from __future__ import annotations
 
+import math
 import numpy as np
 
 from entermol.core.schemas.lifted import EpistemicInvariantError
@@ -23,20 +25,79 @@ def compute_transport_penalty(
     cross_domain_losses_a_to_b: list[float],
     in_domain_losses_b_to_b: list[float],
 ) -> dict[str, object]:
-    """Compute Section 15.2 Delta R_transport = R_{A -> B} - R_{B -> B}."""
-    ab = np.asarray(cross_domain_losses_a_to_b, dtype=float)
-    bb = np.asarray(in_domain_losses_b_to_b, dtype=float)
+    """Compute Section 15.2 Delta R_transport = R_{A -> B} - R_{B -> B} at full float64 precision."""
+    ab = np.asarray(cross_domain_losses_a_to_b, dtype=np.float64)
+    bb = np.asarray(in_domain_losses_b_to_b, dtype=np.float64)
     if ab.size < 2 or bb.size < 2 or not (np.isfinite(ab).all() and np.isfinite(bb).all()):
         raise EpistemicInvariantError("compute_transport_penalty requires >= 2 finite losses in each regime.")
     r_ab = float(np.mean(ab))
     r_bb = float(np.mean(bb))
     pen = r_ab - r_bb
     return {
-        "risk_a_to_b": round(r_ab, 6),
-        "risk_b_to_b": round(r_bb, 6),
-        "transport_penalty": round(pen, 6),
-        "relative_transport_inflation": round(pen / max(r_bb, 1e-9), 6),
+        "risk_a_to_b": r_ab,
+        "risk_b_to_b": r_bb,
+        "transport_penalty": pen,
+        "relative_transport_inflation": pen / max(r_bb, 1e-9),
         "degrades_under_transport": pen > 0.0,
+    }
+
+
+def audit_disformal_host_transfer(
+    features_host_b: list[list[float]] | np.ndarray,
+    features_host_a: list[list[float]] | np.ndarray,
+    coverage_train_to_test: float | None = None,
+    bounded_loss_ceiling: float | None = None,
+    cone_tolerance: float = 1e-8,
+) -> dict[str, object]:
+    """`Dual-Ledger-Host-Transfer-A` (`ALG-TRANS-2`, `UPG-13`, `SEP-119`): Test one-way centered Gram-cone
+    dominance Host B -> Host A on shared anchor molecules WITHOUT creating a synthetic pooled `Host C`!
+    """
+    xb = np.asarray(features_host_b, dtype=np.float64)
+    xa = np.asarray(features_host_a, dtype=np.float64)
+    if xb.ndim != 2 or xa.ndim != 2 or xb.shape[0] < 3 or xb.shape[0] != xa.shape[0]:
+        raise EpistemicInvariantError("features_host_b and features_host_a must be 2D arrays sharing >= 3 anchor rows.")
+    if not (np.isfinite(xb).all() and np.isfinite(xa).all()):
+        raise EpistemicInvariantError("Host feature matrices must be finite.")
+
+    xb_c = xb - np.mean(xb, axis=0, keepdims=True)
+    xa_c = xa - np.mean(xa, axis=0, keepdims=True)
+    kb = xb_c @ xb_c.T
+    ka = xa_c @ xa_c.T
+    nb = float(np.linalg.norm(kb, ord="fro"))
+    na = float(np.linalg.norm(ka, ord="fro"))
+    if nb > 0.0:
+        kb = kb / nb
+    if na > 0.0:
+        ka = ka / na
+
+    denom = float(np.sum(ka * ka))
+    c_star = (float(np.sum(kb * ka)) / denom) if denom > 0.0 else 0.0
+    diff_mat = 0.5 * ((kb - c_star * ka) + (kb - c_star * ka).T)
+    min_eig = float(np.min(np.linalg.eigvalsh(diff_mat)))
+    cone_included = min_eig >= -abs(cone_tolerance)
+
+    unexplained_risk_envelope = None
+    if coverage_train_to_test is not None and bounded_loss_ceiling is not None:
+        cov = float(coverage_train_to_test)
+        lmax = float(bounded_loss_ceiling)
+        if not (0.0 <= cov <= 1.0) or lmax < 0.0 or not (math.isfinite(cov) and math.isfinite(lmax)):
+            raise EpistemicInvariantError("coverage_train_to_test in [0, 1] and bounded_loss_ceiling >= 0 required.")
+        unexplained_risk_envelope = (1.0 - cov) * lmax
+
+    return {
+        "algorithm_id": "ALG-TRANS-2",
+        "n_shared_anchors": int(xb.shape[0]),
+        "optimal_gram_scale_c_star": c_star,
+        "cone_difference_min_eigenvalue": min_eig,
+        "disformal_gram_cone_included": cone_included,
+        "unexplained_uncovered_risk_upper_bound": unexplained_risk_envelope,
+        "host_c_created": False,
+        "independent_target_domain_validation_required": True,
+        "scientific_status": "CONDITIONAL" if cone_included else "PARTIAL",
+        "source_sheets": ["Dual-Ledger-Host-Transfer-A", "Dual-Ledger-Identifiability-A"],
+        "transfer_status": "ANALOGY_DECLARED",
+        "applicable_rules": ["SEP-119"],
+        "bar_increment": 0,
     }
 
 

@@ -32,11 +32,11 @@ from entermol.evidence import (
 
 
 def test_all_40_separation_rules_registered() -> None:
-    assert len(SEPARATION_RULES) == 100
+    assert len(SEPARATION_RULES) == 136
     ids = [r.rule_id for r in SEPARATION_RULES]
     assert ids[0] == "SEP-001"
-    assert ids[-1] == "SEP-100"
-    assert len(set(ids)) == 100
+    assert ids[-1] == "SEP-136"
+    assert len(set(ids)) == 136
 
 
 def test_prediction_is_not_measurement() -> None:

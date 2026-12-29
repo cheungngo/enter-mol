@@ -1002,3 +1002,425 @@
   permitted_target:
   - TYPED_TRACE_CERTIFICATE_WITH_OBSTRUCTIONS
   allocated_in: v0.9.0_lambda6 (EC-2026 EMOL09 Scientific Correctness Audit SEP-081..100)
+- id: RULE-SEP-101
+  rule_id: SEP-101
+  axiom: Parametric censored MLE != Distribution-free unbounded-ray potency bound
+  description: Finite parametric Gaussian censored MLE moments do not establish distribution-free
+    potency bounds when one-sided censored rays lack registered host bounds [a, b].
+  source_type: PARAMETRIC_CENSORED_MLE
+  prohibited_target: DISTRIBUTION_FREE_POTENCY_BOUND
+  permitted_target:
+  - LOWER_FIBRE_BOUND_OR_HOST_BOUNDED_MANSKI_INTERVAL
+  allocated_in: v1.0.0_lambda7 (Enter Calculus Companion Extended Algorithmic Audit
+    SEP-101..136)
+- id: RULE-SEP-102
+  rule_id: SEP-102
+  axiom: Non-nested risk difference != One-way Pythagorean recoverability deficit
+  description: Raw risk differences R*(Y|O) - R*(Y|X) across non-nested representations
+    must be decomposed via the join lattice X vee O rather than treated as one-way
+    deficits.
+  source_type: NON_NESTED_REPRESENTATION_PAIR
+  prohibited_target: ONE_WAY_PYTHAGOREAN_DEFICIT
+  permitted_target:
+  - JOIN_LATTICE_BIDIRECTIONAL_DEFICIT_PAIR
+  allocated_in: v1.0.0_lambda7 (Enter Calculus Companion Extended Algorithmic Audit
+    SEP-101..136)
+- id: RULE-SEP-103
+  rule_id: SEP-103
+  axiom: Noisy channel law identifiability != Polynomial finite-sample trace recovery
+  description: Algebraic law identifiability of a deletion or noisy channel does not
+    guarantee practical finite-sample sequence or trace recovery when conditioning
+    explodes.
+  source_type: CHANNEL_LAW_IDENTIFIABILITY
+  prohibited_target: POLYNOMIAL_FINITE_SAMPLE_RECOVERY
+  permitted_target:
+  - CONDITIONING_GATED_STOCHASTIC_CHANNEL_BOUND
+  allocated_in: v1.0.0_lambda7 (Enter Calculus Companion Extended Algorithmic Audit
+    SEP-101..136)
+- id: RULE-SEP-104
+  rule_id: SEP-104
+  axiom: Equal-prior IID replicate decay != Imbalanced-prior or common-mode lineage
+    error
+  description: Equal-prior (1 - TV)/2 and IID replicate decay cannot replace prior-weighted
+    Helstrom error on low-hit-rate screens or eliminate common-mode ancestor assay
+    noise.
+  source_type: EQUAL_PRIOR_IID_BOUND
+  prohibited_target: IMBALANCED_OR_LINEAGE_ERROR_CERTIFICATE
+  permitted_target:
+  - PRIOR_WEIGHTED_HELSTROM_AND_TREE_LINEAGE_FLOOR
+  allocated_in: v1.0.0_lambda7 (Enter Calculus Companion Extended Algorithmic Audit
+    SEP-101..136)
+- id: RULE-SEP-105
+  rule_id: SEP-105
+  axiom: Global conformal fallback != Valid underpowered Mondrian group coverage
+  description: When a calibration stratum has n_g < ceil((n_g + 1)(1 - alpha)) feasible
+    rank (n_g < ceil(1/alpha) - 1), silent global quantile substitution does not certify
+    group coverage.
+  source_type: UNDERPOWERED_STRATUM_GLOBAL_FALLBACK
+  prohibited_target: VALID_GROUP_CONDITIONAL_CONFORMAL_COVERAGE
+  permitted_target:
+  - INSUFFICIENT_MONDRIAN_SHOTS_OR_UNINFORMATIVE_SET
+  allocated_in: v1.0.0_lambda7 (Enter Calculus Companion Extended Algorithmic Audit
+    SEP-101..136)
+- id: RULE-SEP-106
+  rule_id: SEP-106
+  axiom: Local score or midpoint check != Ancestor-gated interval Pareto dominance
+  description: Downstream candidates cannot claim Pareto optimality from midpoint-only
+    axis checks or local scores when upstream DAG prerequisites fail a verification
+    tier.
+  source_type: MIDPOINT_ONLY_OR_UNGATED_PARETO
+  prohibited_target: VERIFIED_FRONTIER_DOMINANCE
+  permitted_target:
+  - ANCESTOR_PROPAGATED_ENDPOINT_AWARE_PARETO
+  allocated_in: v1.0.0_lambda7 (Enter Calculus Companion Extended Algorithmic Audit
+    SEP-101..136)
+- id: RULE-SEP-107
+  rule_id: SEP-107
+  axiom: Additive per-assay VOI sum != Nuisance-projected batch experimental information
+  description: Summing individual assay VOI scores without projecting out shared nuisance
+    parameters overstates batch experimental information gain.
+  source_type: ADDITIVE_MARGINAL_VOI_SUM
+  prohibited_target: NUISANCE_PROJECTED_BATCH_INFORMATION
+  permitted_target:
+  - SCHUR_COMPLEMENT_FISHER_DESIGN_SCORE
+  allocated_in: v1.0.0_lambda7 (Enter Calculus Companion Extended Algorithmic Audit
+    SEP-101..136)
+- id: RULE-SEP-108
+  rule_id: SEP-108
+  axiom: Topological graph connectedness != Well-conditioned assay contrast stability
+  description: Algebraic connectedness of a compound-assay bipartite graph does not
+    guarantee stable cross-assay contrast estimation when singular-value coercivity
+    is near zero.
+  source_type: TOPOLOGICAL_BIPARTITE_CONNECTIVITY
+  prohibited_target: WELL_CONDITIONED_CROSS_ASSAY_CONTRAST
+  permitted_target:
+  - COERCIVITY_AND_TARGET_CONDITIONED_CONTRAST
+  allocated_in: v1.0.0_lambda7 (Enter Calculus Companion Extended Algorithmic Audit
+    SEP-101..136)
+- id: RULE-SEP-109
+  rule_id: SEP-109
+  axiom: Coarse-grid Hill fit != Bounded nonlinear parameter fibre
+  description: Coarse grid scans on 4PL Hill or PKPD curves cannot certify bounded
+    parameter intervals when plateau or Jacobian rank deficiency leaves an open profile
+    ridge.
+  source_type: COARSE_GRID_CURVE_PROFILE
+  prohibited_target: BOUNDED_STRUCTURAL_PARAMETER_IDENTIFICATION
+  permitted_target:
+  - CONTINUATION_PROFILE_AND_LOCAL_JACOBIAN_DIAGNOSTIC
+  allocated_in: v1.0.0_lambda7 (Enter Calculus Companion Extended Algorithmic Audit
+    SEP-101..136)
+- id: RULE-SEP-110
+  rule_id: SEP-110
+  axiom: Single-node global gauge anchor != Disconnected-network potential comparability
+  description: Anchoring a single reference node across a disconnected perturbation
+    network does not make free-energy potentials comparable across separate connected
+    components.
+  source_type: DISCONNECTED_FEP_GLOBAL_ANCHOR
+  prohibited_target: CROSS_COMPONENT_FREE_ENERGY_DIFFERENCE
+  permitted_target:
+  - COMPONENT_SCOPED_ROBUST_HODGE_POTENTIAL
+  allocated_in: v1.0.0_lambda7 (Enter Calculus Companion Extended Algorithmic Audit
+    SEP-101..136)
+- id: RULE-SEP-111
+  rule_id: SEP-111
+  axiom: Zero-imputed hypercube vertex != Valid higher-order SAR interaction
+  description: Missing corners in multi-site combinatorial SAR hypercubes must never
+    be zero-imputed to fabricate higher-order epistatic difference terms.
+  source_type: INCOMPLETE_SAR_HYPERCUBE
+  prohibited_target: IMPUTED_HIGHER_ORDER_INTERACTION
+  permitted_target:
+  - OBSERVED_FACE_COCHAIN_OR_UNEVALUATED_VERTEX
+  allocated_in: v1.0.0_lambda7 (Enter Calculus Companion Extended Algorithmic Audit
+    SEP-101..136)
+- id: RULE-SEP-112
+  rule_id: SEP-112
+  axiom: Anytime e-process rejection != Established biological mechanism
+  description: Crossing a Ville supermartingale threshold under optional stopping
+    certifies sequential statistical rejection under the declared null, not mechanistic
+    proof.
+  source_type: SEQUENTIAL_EPROCESS_THRESHOLD_CROSSING
+  prohibited_target: ESTABLISHED_MECHANISTIC_DETECTION
+  permitted_target:
+  - ANYTIME_VALID_STATISTICAL_REJECTION_ONLY
+  allocated_in: v1.0.0_lambda7 (Enter Calculus Companion Extended Algorithmic Audit
+    SEP-101..136)
+- id: RULE-SEP-113
+  rule_id: SEP-113
+  axiom: Unpaired marginal potency and toxicity != Identified joint selectivity probability
+  description: Target and off-target marginal distributions measured in unpaired cohorts
+    identify only the Frechet-Hoeffding / Makarov-Ruschendorf coupling interval, not
+    a unique joint law.
+  source_type: UNPAIRED_MARGINAL_COHORTS
+  prohibited_target: POINT_IDENTIFIED_JOINT_SELECTIVITY
+  permitted_target:
+  - FRECHET_HOEFFDING_COUPLING_ENVELOPE
+  allocated_in: v1.0.0_lambda7 (Enter Calculus Companion Extended Algorithmic Audit
+    SEP-101..136)
+- id: RULE-SEP-114
+  rule_id: SEP-114
+  axiom: Symmetric hollow dissimilarity != Isometric Euclidean embeddability
+  description: Chemical dissimilarity matrices such as raw 1 - Tanimoto cannot be
+    assumed Euclidean-embeddable unless the double-centered Schoenberg Gram matrix
+    is PSD.
+  source_type: HOLLOW_DISSIMILARITY_MATRIX
+  prohibited_target: ISOMETRIC_EUCLIDEAN_METRIC_EMBEDDING
+  permitted_target:
+  - SCHOENBERG_GRAM_AUDITED_DISSIMILARITY
+  allocated_in: v1.0.0_lambda7 (Enter Calculus Companion Extended Algorithmic Audit
+    SEP-101..136)
+- id: RULE-SEP-115
+  rule_id: SEP-115
+  axiom: Multi-exponential curve decomposition != Resolved coalescent kinetic poles
+  description: Matrix-pencil or multi-compartment kinetic fits do not establish distinct
+    physiological rates when poles lie within the noise perturbation resolution radius.
+  source_type: NOISY_MULTI_EXPONENTIAL_TRACE
+  prohibited_target: RESOLVED_MULTI_COMPARTMENT_RATES
+  permitted_target:
+  - PERTURBATION_GATED_HANKEL_SPECTRUM
+  allocated_in: v1.0.0_lambda7 (Enter Calculus Companion Extended Algorithmic Audit
+    SEP-101..136)
+- id: RULE-SEP-116
+  rule_id: SEP-116
+  axiom: Sequential well difference != Drift-free SAR activity cliff
+  description: Unbalanced sequential plate or injection differences cannot be attributed
+    to true molecular cooperativity without cancelling linear and quadratic instrument
+    drift.
+  source_type: UNBALANCED_CHRONOLOGICAL_CONTRAST
+  prohibited_target: DRIFT_FREE_COOPERATIVE_CLIFF
+  permitted_target:
+  - ABBA_OR_THUE_MORSE_DRIFT_CANCELLED_CONTRAST
+  allocated_in: v1.0.0_lambda7 (Enter Calculus Companion Extended Algorithmic Audit
+    SEP-101..136)
+- id: RULE-SEP-117
+  rule_id: SEP-117
+  axiom: Low pairwise pose RMSD != Zero closed-loop alignment holonomy
+  description: Acceptable pairwise subdomain RMSDs across three or more poses do not
+    guarantee global geometric consistency when closed-loop Procrustes holonomy is
+    non-trivial.
+  source_type: PAIRWISE_SUBDOMAIN_ALIGNMENT
+  prohibited_target: GLOBALLY_CONSISTENT_MULTI_POSE_FRAME
+  permitted_target:
+  - HOLONOMY_AUDITED_POSE_CYCLE
+  allocated_in: v1.0.0_lambda7 (Enter Calculus Companion Extended Algorithmic Audit
+    SEP-101..136)
+- id: RULE-SEP-118
+  rule_id: SEP-118
+  axiom: Shallow local message passing != Long-range pharmacophore interaction sensitivity
+  description: An L-layer strictly local MPNN without global readout coupling cannot
+    distinguish structural features separated beyond its graph light-cone radius.
+  source_type: BOUNDED_DEPTH_LOCAL_MPNN
+  prohibited_target: LONG_RANGE_TOPOLOGICAL_SENSITIVITY
+  permitted_target:
+  - LIGHT_CONE_SCOPED_GRAPH_REPRESENTATION
+  allocated_in: v1.0.0_lambda7 (Enter Calculus Companion Extended Algorithmic Audit
+    SEP-101..136)
+- id: RULE-SEP-119
+  rule_id: SEP-119
+  axiom: Cross-host domain bridging != Invented synthetic pooled Host C
+  description: Transferring evidence between biophysical Host B and cellular Host
+    A must preserve host provenance (host_c_created=False) and discrete-vs-continuous
+    survival boundaries.
+  source_type: CROSS_HOST_DOMAIN_TRANSFER
+  prohibited_target: SYNTHETIC_MERGED_PSEUDO_HOST_C
+  permitted_target:
+  - ONE_WAY_CONE_AUDITED_HOST_TRANSFER
+  allocated_in: v1.0.0_lambda7 (Enter Calculus Companion Extended Algorithmic Audit
+    SEP-101..136)
+- id: RULE-SEP-120
+  rule_id: SEP-120
+  axiom: Offline JSON certificate replay != Formal Lean 4 proof kernel compilation
+  description: Passing deterministic 8-check Python certificate replay verifies numerical
+    and contract integrity only and never claims formal Lean kernel proof compilation.
+  source_type: OFFLINE_CERTIFICATE_REPLAY_PASS
+  prohibited_target: FORMAL_PROOF_ASSISTANT_COMPILATION
+  permitted_target:
+  - REPLAY_VERIFIED_TRACE_CERTIFICATE
+  allocated_in: v1.0.0_lambda7 (Enter Calculus Companion Extended Algorithmic Audit
+    SEP-101..136)
+- id: RULE-SEP-121
+  rule_id: SEP-121
+  axiom: Exact algebraic identifiability != Stable noisy recovery
+  description: Annihilating the observation nullspace (ker O subseteq ker Q) establishes
+    noise-free identifiability only; finite-noise recovery requires bounded minimax
+    radius delta ||Q O^+||.
+  source_type: EXACT_NOISE_FREE_IDENTIFIABILITY
+  prohibited_target: STABLE_FINITE_NOISE_RECOVERY
+  permitted_target:
+  - NOISE_CONDITIONED_MINIMAX_RECOVERY_CERTIFICATE
+  allocated_in: v1.0.0_lambda7 (Enter Calculus Companion Extended Algorithmic Audit
+    SEP-101..136)
+- id: RULE-SEP-122
+  rule_id: SEP-122
+  axiom: Pointwise numerical Jacobian rank deficiency != Proved structural non-identifiability
+  description: A rank-deficient Jacobian at a single parameter point (e.g. x^3 at
+    0) indicates local ill-conditioning and requires constant-rank neighborhood or
+    explicit witness pairs to prove non-identifiability.
+  source_type: SINGLE_POINT_JACOBIAN_RANK_DEFICIENCY
+  prohibited_target: PROVED_STRUCTURAL_NON_IDENTIFIABILITY
+  permitted_target:
+  - LOCAL_LINEARIZATION_DIAGNOSTIC_OR_CONSTRUCTIVE_WITNESS
+  allocated_in: v1.0.0_lambda7 (Enter Calculus Companion Extended Algorithmic Audit
+    SEP-101..136)
+- id: RULE-SEP-123
+  rule_id: SEP-123
+  axiom: Small global singular value != Unidentifiability of every target contrast
+  description: Global ill-conditioning of an observation operator O does not invalidate
+    a specific scientific target Q when delta ||Q O^+||_2 lies within the registered
+    target tolerance.
+  source_type: GLOBAL_OPERATOR_ILL_CONDITIONING
+  prohibited_target: UNIVERSAL_TARGET_REFUSAL
+  permitted_target:
+  - TARGET_SPECIFIC_CONDITIONING_DIAGNOSTIC
+  allocated_in: v1.0.0_lambda7 (Enter Calculus Companion Extended Algorithmic Audit
+    SEP-101..136)
+- id: RULE-SEP-124
+  rule_id: SEP-124
+  axiom: Adaptive reprocessing of existing records != Supply of missing separating
+    evidence
+  description: No downstream post-processing of existing observations can separate
+    target hypotheses that collide across all available observation operators.
+  source_type: ADAPTIVE_RECORD_REPROCESSING
+  prohibited_target: MISSING_EVIDENCE_RESOLUTION
+  permitted_target:
+  - MINIMUM_MISSING_EVIDENCE_SUPPLY_CERTIFICATE
+  allocated_in: v1.0.0_lambda7 (Enter Calculus Companion Extended Algorithmic Audit
+    SEP-101..136)
+- id: RULE-SEP-125
+  rule_id: SEP-125
+  axiom: Replicated measurements != New structural observation dimensions
+  description: Repeating an existing assay reduces stochastic variance without increasing
+    joint observation operator rank or removing structural nullspace defects.
+  source_type: REPLICATED_OBSERVATION_OPERATOR
+  prohibited_target: STRUCTURAL_NULLSPACE_DIMENSION_REDUCTION
+  permitted_target:
+  - SEPARATED_STRUCTURAL_NOVELTY_AND_PRECISION
+  allocated_in: v1.0.0_lambda7 (Enter Calculus Companion Extended Algorithmic Audit
+    SEP-101..136)
+- id: RULE-SEP-126
+  rule_id: SEP-126
+  axiom: Observation-preserving model repair != Identification of true underlying
+    model
+  description: Finding a nullspace perturbation v in ker O so x + v satisfies consistency
+    constraints proves repair feasibility only, not uniqueness or truth of the repaired
+    state.
+  source_type: FEASIBLE_OBSERVATION_PRESERVING_REPAIR
+  prohibited_target: UNIQUE_TRUE_MODEL_IDENTIFICATION
+  permitted_target:
+  - CONSTRAINED_FIBRE_COMPATIBLE_REPAIR
+  allocated_in: v1.0.0_lambda7 (Enter Calculus Companion Extended Algorithmic Audit
+    SEP-101..136)
+- id: RULE-SEP-127
+  rule_id: SEP-127
+  axiom: Scalar ensemble expectation != Identified state probability distribution
+  description: Finite aggregate moment constraints identify only the linear-programming
+    [L, U] target expectation envelope over declared state support.
+  source_type: AGGREGATE_ENSEMBLE_MOMENTS
+  prohibited_target: UNIQUE_STATE_POPULATION_VECTOR
+  permitted_target:
+  - SUPPORT_CONDITIONED_LP_MOMENT_INTERVAL
+  allocated_in: v1.0.0_lambda7 (Enter Calculus Companion Extended Algorithmic Audit
+    SEP-101..136)
+- id: RULE-SEP-128
+  rule_id: SEP-128
+  axiom: Finite-grid evaluation agreement != Continuum domain agreement
+  description: Agreement on a discrete evaluation grid extends to the continuum domain
+    only when an explicit Lipschitz or regularity constant and covering radius are
+    verified.
+  source_type: FINITE_GRID_AGREEMENT
+  prohibited_target: UNRESTRICTED_CONTINUUM_UNIFORM_BOUND
+  permitted_target:
+  - GRID_SCOPED_OR_REGULARITY_CERTIFIED_BOUND
+  allocated_in: v1.0.0_lambda7 (Enter Calculus Companion Extended Algorithmic Audit
+    SEP-101..136)
+- id: RULE-SEP-129
+  rule_id: SEP-129
+  axiom: Scalar function accuracy != Force or Hessian derivative accuracy
+  description: Small uniform error in energy or response values does not bound first-
+    or second-derivative error without independent higher-order regularity verification.
+  source_type: SCALAR_VALUE_CONVERGENCE
+  prohibited_target: GRADIENT_OR_HESSIAN_STABILITY
+  permitted_target:
+  - DERIVATIVE_ORDER_SEPARATED_STABILITY_CERTIFICATE
+  allocated_in: v1.0.0_lambda7 (Enter Calculus Companion Extended Algorithmic Audit
+    SEP-101..136)
+- id: RULE-SEP-130
+  rule_id: SEP-130
+  axiom: Arbitrary signed edge combination != Closed thermodynamic cycle residual
+  description: A signed edge combination c^T g represents a thermodynamic cycle residual
+    only after incidence balance B^T c = 0 and PSD covariance are verified.
+  source_type: UNVERIFIED_SIGNED_EDGE_SUM
+  prohibited_target: THERMODYNAMIC_CYCLE_CLOSURE_RESIDUAL
+  permitted_target:
+  - INCIDENCE_BALANCED_CYCLE_CERTIFICATE
+  allocated_in: v1.0.0_lambda7 (Enter Calculus Companion Extended Algorithmic Audit
+    SEP-101..136)
+- id: RULE-SEP-131
+  rule_id: SEP-131
+  axiom: Identical uncertain Pareto intervals != Decision-irrelevant removable axis
+  description: An objective axis carrying identical non-zero uncertainty intervals
+    [L, U] across candidates blocks false certain dominance and cannot be dropped
+    as constant.
+  source_type: EQUAL_NONZERO_WIDTH_INTERVAL_AXIS
+  prohibited_target: DECISION_IRRELEVANT_CONSTANT_AXIS
+  permitted_target:
+  - PAIRWISE_DOMINANCE_PRESERVING_AXIS_RETENTION
+  allocated_in: v1.0.0_lambda7 (Enter Calculus Companion Extended Algorithmic Audit
+    SEP-101..136)
+- id: RULE-SEP-132
+  rule_id: SEP-132
+  axiom: Nuisance-projected Fisher design != Universal submodular greedy guarantee
+  description: Schur-complement nuisance projection can induce complementary supermodular
+    synergy between probes; greedy selection must not claim universal (1 - 1/e) optimality.
+  source_type: PROJECTED_FISHER_GREEDY_SELECTION
+  prohibited_target: UNIVERSAL_SUBMODULAR_APPROXIMATION_GUARANTEE
+  permitted_target:
+  - EXACT_SMALL_SUBSET_OR_LABELED_HEURISTIC_DESIGN
+  allocated_in: v1.0.0_lambda7 (Enter Calculus Companion Extended Algorithmic Audit
+    SEP-101..136)
+- id: RULE-SEP-133
+  rule_id: SEP-133
+  axiom: Pairwise operator commutation != Complete multi-stage workflow confluence
+  description: Commutation of isolated operator pairs does not prove global confluence
+    across all admissible topological orderings of a multi-stage workflow DAG.
+  source_type: PAIRWISE_COMMUTATOR_CHECK
+  prohibited_target: GLOBAL_PIPELINE_CONFLUENCE_PROOF
+  permitted_target:
+  - TOPOLOGICAL_WORKFLOW_AMBIGUITY_DIAMETER
+  allocated_in: v1.0.0_lambda7 (Enter Calculus Companion Extended Algorithmic Audit
+    SEP-101..136)
+- id: RULE-SEP-134
+  rule_id: SEP-134
+  axiom: Small observed angular increments != Exclusion of temporal aliasing or winding
+  description: Absence of large step jumps in uniformly sampled periodic trajectories
+    does not exclude hidden full-period rotations without declared frequency support
+    bounds.
+  source_type: SMALL_SAMPLED_PHASE_INCREMENTS
+  prohibited_target: ALIAS_FREE_WINDING_IDENTIFICATION
+  permitted_target:
+  - BANDLIMITED_OR_ALIASED_EQUIVALENCE_CLASS_REPORT
+  allocated_in: v1.0.0_lambda7 (Enter Calculus Companion Extended Algorithmic Audit
+    SEP-101..136)
+- id: RULE-SEP-135
+  rule_id: SEP-135
+  axiom: One-sided supermartingale null != Unrestricted signed betting admissibility
+  description: Under a one-sided conditional null E[X_t | F_{t-1}] <= 0, predictable
+    betting fractions must remain nonnegative in [0, 1/(2B)] to preserve supermartingale
+    validity.
+  source_type: SIGNED_BETTING_FRACTION_UNDER_ONE_SIDED_NULL
+  prohibited_target: VALID_NONNEGATIVE_SUPERMARTINGALE
+  permitted_target:
+  - NULL_COMPATIBLE_PREDICTABLE_BETTING_PROCESS
+  allocated_in: v1.0.0_lambda7 (Enter Calculus Companion Extended Algorithmic Audit
+    SEP-101..136)
+- id: RULE-SEP-136
+  rule_id: SEP-136
+  axiom: Numerical test reproduction != Complete mathematical or formal theorem proof
+  description: Passing empirical regression fixtures tests implementation behavior
+    on finite cases and remains distinct from mathematical derivation and formal kernel
+    proof.
+  source_type: NUMERICAL_REGRESSION_REPRODUCTION
+  prohibited_target: FORMAL_THEOREM_VERIFICATION
+  permitted_target:
+  - MULTI_AXIS_VERIFICATION_PROVENANCE_RECORD
+  allocated_in: v1.0.0_lambda7 (Enter Calculus Companion Extended Algorithmic Audit
+    SEP-101..136)

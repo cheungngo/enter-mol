@@ -1,0 +1,694 @@
+schema: ENTER-MOL-GROK-CROSSWALK/1.0
+standing_ledger_locks:
+  bar_increment: 0
+  policy: DOCUMENTARY_INSPIRATION_ONLY_UNTIL_INDEPENDENT_TARGET_PROOF
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  wired: false
+  declared_path: null
+  host_c_created: false
+  o1_status: NOT_CLOSED
+  xv_b_opened: false
+  xvi_n_discharged: false
+  time_machine_bar: 0/3
+  cortical_register_bar: 0/3
+entries:
+- bridge_id: EMOL-GROK-01
+  algorithm_id: ALG-CENS-2
+  target_module: entermol.identifiability.interval_bounds
+  source_sheets:
+  - Big01-A
+  - Big03-A
+  - Math02-A
+  - Math07-A
+  source_urls:
+  - https://enter.grok.me/browse/Big01-A
+  - https://enter.grok.me/browse/Big03-A
+  - https://enter.grok.me/browse/Math02-A
+  - https://enter.grok.me/browse/Math07-A
+  source_verification_level: INDEPENDENTLY_DERIVED
+  separation_rules:
+  - SEP-084
+  - SEP-101
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-02
+  algorithm_id: ALG-MRD-2
+  target_module: entermol.calculus.recovery
+  source_sheets:
+  - Em07-A
+  - Em07-B
+  - Em12-B
+  source_urls:
+  - https://enter.grok.me/browse/Em07-A
+  - https://enter.grok.me/browse/Em07-B
+  - https://enter.grok.me/browse/Em12-B
+  source_verification_level: THEOREM_TEXT_INSPECTED
+  separation_rules:
+  - SEP-086
+  - SEP-102
+  - SEP-121
+  - SEP-123
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-03
+  algorithm_id: ALG-EMOC-2
+  target_module: entermol.calculus.observations
+  source_sheets:
+  - Math02-A
+  - Oai119-B
+  - Oai122-A
+  - Math00-A
+  source_urls:
+  - https://enter.grok.me/browse/Math02-A
+  - https://enter.grok.me/browse/Oai119-B
+  - https://enter.grok.me/browse/Oai122-A
+  - https://enter.grok.me/browse/Math00-A
+  source_verification_level: INDEPENDENTLY_DERIVED
+  separation_rules:
+  - SEP-103
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-04
+  algorithm_id: ALG-EMAB-2
+  target_module: entermol.calculus.ambiguity
+  source_sheets:
+  - Math02-B
+  - Math02-C
+  - Oai122-B
+  - Oai229-B
+  - Oai229-D
+  source_urls:
+  - https://enter.grok.me/browse/Math02-B
+  - https://enter.grok.me/browse/Math02-C
+  - https://enter.grok.me/browse/Oai122-B
+  - https://enter.grok.me/browse/Oai229-B
+  - https://enter.grok.me/browse/Oai229-D
+  source_verification_level: INDEPENDENTLY_DERIVED
+  separation_rules:
+  - SEP-089
+  - SEP-104
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-05
+  algorithm_id: ALG-CAL-3
+  target_module: entermol.calibration.split_conformal
+  source_sheets:
+  - Oai265-B
+  - Oai277-A
+  - Math07-A
+  source_urls:
+  - https://enter.grok.me/browse/Oai265-B
+  - https://enter.grok.me/browse/Oai277-A
+  - https://enter.grok.me/browse/Math07-A
+  source_verification_level: INDEPENDENTLY_DERIVED
+  separation_rules:
+  - SEP-050
+  - SEP-105
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-06
+  algorithm_id: ALG-PARETO-4
+  target_module: entermol.credibility.robust_pareto
+  source_sheets:
+  - Math08-A
+  source_urls:
+  - https://enter.grok.me/browse/Math08-A
+  source_verification_level: INDEPENDENTLY_DERIVED
+  separation_rules:
+  - SEP-060
+  - SEP-106
+  - SEP-131
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-07
+  algorithm_id: ALG-VOI-2
+  target_module: entermol.evidence.information_value
+  source_sheets:
+  - Em13-A
+  - En10-QFI-A
+  - Math07-B
+  source_urls:
+  - https://enter.grok.me/browse/Em13-A
+  - https://enter.grok.me/browse/En10-QFI-A
+  - https://enter.grok.me/browse/Math07-B
+  source_verification_level: THEOREM_TEXT_INSPECTED
+  separation_rules:
+  - SEP-068
+  - SEP-107
+  - SEP-132
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-08
+  algorithm_id: ALG-ASSAY-CONN-2
+  target_module: entermol.assays
+  source_sheets:
+  - Coeff-Supply-A
+  - Math05-B
+  - Oai282-C
+  source_urls:
+  - https://enter.grok.me/browse/Coeff-Supply-A
+  - https://enter.grok.me/browse/Math05-B
+  - https://enter.grok.me/browse/Oai282-C
+  source_verification_level: INDEPENDENTLY_DERIVED
+  separation_rules:
+  - SEP-071
+  - SEP-108
+  - SEP-123
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-09
+  algorithm_id: ALG-PRF-2
+  target_module: entermol.pharmacology
+  source_sheets:
+  - Oai381-C
+  - Em08-A
+  source_urls:
+  - https://enter.grok.me/browse/Oai381-C
+  - https://enter.grok.me/browse/Em08-A
+  source_verification_level: INDEPENDENTLY_DERIVED
+  separation_rules:
+  - SEP-070
+  - SEP-109
+  - SEP-122
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-10
+  algorithm_id: ALG-TCR-HODGE-2
+  target_module: entermol.binding
+  source_sheets:
+  - Math05-C
+  - Prob02-A
+  source_urls:
+  - https://enter.grok.me/browse/Math05-C
+  - https://enter.grok.me/browse/Prob02-A
+  source_verification_level: INDEPENDENTLY_DERIVED
+  separation_rules:
+  - SEP-110
+  - SEP-130
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-11
+  algorithm_id: ALG-MDC-2
+  target_module: entermol.medchem
+  source_sheets:
+  - X-Chain-A
+  - XVI-O-C
+  source_urls:
+  - https://enter.grok.me/browse/X-Chain-A
+  - https://enter.grok.me/browse/XVI-O-C
+  source_verification_level: INDEPENDENTLY_DERIVED
+  separation_rules:
+  - SEP-111
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-12
+  algorithm_id: ALG-EMIT-2
+  target_module: entermol.calculus.invariance
+  source_sheets:
+  - Math01-A
+  - Math03-C
+  - I-B-VP-0
+  - X-Enter
+  source_urls:
+  - https://enter.grok.me/browse/Math01-A
+  - https://enter.grok.me/browse/Math03-C
+  - https://enter.grok.me/browse/I-B-VP-0
+  - https://enter.grok.me/browse/X-Enter
+  source_verification_level: INDEPENDENTLY_DERIVED
+  separation_rules:
+  - SEP-088
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-13
+  algorithm_id: ALG-TRANS-2
+  target_module: entermol.transport.transport_penalty
+  source_sheets:
+  - Dual-Ledger-Host-Transfer-A
+  - Dual-Ledger-Identifiability-A
+  source_urls:
+  - https://enter.grok.me/browse/Dual-Ledger-Host-Transfer-A
+  - https://enter.grok.me/browse/Dual-Ledger-Identifiability-A
+  source_verification_level: CATALOGUE_METADATA_INSPECTED
+  separation_rules:
+  - SEP-119
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-14
+  algorithm_id: ALG-LEAK-4
+  target_module: entermol.benchmarks.exposure_graph
+  source_sheets:
+  - Oai277-C
+  source_urls:
+  - https://enter.grok.me/browse/Oai277-C
+  source_verification_level: CATALOGUE_METADATA_INSPECTED
+  separation_rules:
+  - SEP-033
+  - SEP-041
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-15
+  algorithm_id: ALG-EPROC-1
+  target_module: entermol.statistics.eprocess
+  source_sheets:
+  - Math07-A
+  - Dual-Ledger-DM-Mind-A
+  - Dual-Ledger-Analogue-Metro-A
+  source_urls:
+  - https://enter.grok.me/browse/Math07-A
+  - https://enter.grok.me/browse/Dual-Ledger-DM-Mind-A
+  - https://enter.grok.me/browse/Dual-Ledger-Analogue-Metro-A
+  source_verification_level: INDEPENDENTLY_DERIVED
+  separation_rules:
+  - SEP-112
+  - SEP-135
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-16
+  algorithm_id: ALG-FHJF-1
+  target_module: entermol.identifiability.frechet_joint_fibre
+  source_sheets:
+  - Big-Obs-Fibre-A
+  - Fibre-Res-A
+  source_urls:
+  - https://enter.grok.me/browse/Big-Obs-Fibre-A
+  - https://enter.grok.me/browse/Fibre-Res-A
+  source_verification_level: INDEPENDENTLY_DERIVED
+  separation_rules:
+  - SEP-113
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-17
+  algorithm_id: ALG-GRAM-1
+  target_module: entermol.chemspace.embeddability
+  source_sheets:
+  - Math06-B
+  - Em08-C
+  - Math06-A
+  source_urls:
+  - https://enter.grok.me/browse/Math06-B
+  - https://enter.grok.me/browse/Em08-C
+  - https://enter.grok.me/browse/Math06-A
+  source_verification_level: INDEPENDENTLY_DERIVED
+  separation_rules:
+  - SEP-114
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-18
+  algorithm_id: ALG-HANKEL-PK-1
+  target_module: entermol.exposure.hankel_kinetics
+  source_sheets:
+  - Em08-A
+  source_urls:
+  - https://enter.grok.me/browse/Em08-A
+  source_verification_level: CATALOGUE_METADATA_INSPECTED
+  separation_rules:
+  - SEP-115
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-19
+  algorithm_id: ALG-ABBA-1
+  target_module: entermol.assays.drift_cancellation
+  source_sheets:
+  - Dual-Ledger-DM-Mind-Obs-A
+  - Dual-Ledger-DM-Mind-Obs-B
+  - En01-C
+  source_urls:
+  - https://enter.grok.me/browse/Dual-Ledger-DM-Mind-Obs-A
+  - https://enter.grok.me/browse/Dual-Ledger-DM-Mind-Obs-B
+  - https://enter.grok.me/browse/En01-C
+  source_verification_level: INDEPENDENTLY_DERIVED
+  separation_rules:
+  - SEP-116
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-20
+  algorithm_id: ALG-HOLONOMY-1
+  target_module: entermol.structure.procrustes_holonomy
+  source_sheets:
+  - P2-Holonomy-ST-v2
+  - Em10-B
+  - Chrono-NoClock-A
+  source_urls:
+  - https://enter.grok.me/browse/P2-Holonomy-ST-v2
+  - https://enter.grok.me/browse/Em10-B
+  - https://enter.grok.me/browse/Chrono-NoClock-A
+  source_verification_level: INDEPENDENTLY_DERIVED
+  separation_rules:
+  - SEP-117
+  - SEP-134
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-21
+  algorithm_id: ALG-POOL-LP-1
+  target_module: entermol.assays.compressed_pooling
+  source_sheets:
+  - Math01-C
+  - Math01-B
+  - Oai380-A
+  source_urls:
+  - https://enter.grok.me/browse/Math01-C
+  - https://enter.grok.me/browse/Math01-B
+  - https://enter.grok.me/browse/Oai380-A
+  source_verification_level: INDEPENDENTLY_DERIVED
+  separation_rules:
+  - SEP-108
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-22
+  algorithm_id: ALG-GNN-CONE-1
+  target_module: entermol.identifiability.lightcone_depth
+  source_sheets:
+  - Math04-B
+  - Oai274-A
+  - Oai119-A
+  source_urls:
+  - https://enter.grok.me/browse/Math04-B
+  - https://enter.grok.me/browse/Oai274-A
+  - https://enter.grok.me/browse/Oai119-A
+  source_verification_level: CATALOGUE_METADATA_INSPECTED
+  separation_rules:
+  - SEP-118
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-23
+  algorithm_id: ALG-DYADIC-SAR-1
+  target_module: entermol.chemspace.dyadic_smoothing
+  source_sheets:
+  - Em09-A
+  - Em09-C
+  - Dual-Ledger-Smoothing-Residue-A
+  - Math05-A
+  source_urls:
+  - https://enter.grok.me/browse/Em09-A
+  - https://enter.grok.me/browse/Em09-C
+  - https://enter.grok.me/browse/Dual-Ledger-Smoothing-Residue-A
+  - https://enter.grok.me/browse/Math05-A
+  source_verification_level: CATALOGUE_METADATA_INSPECTED
+  separation_rules:
+  - SEP-046
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-24
+  algorithm_id: ALG-POLYPHARM-1
+  target_module: entermol.network.pruning_fragility
+  source_sheets:
+  - Psy01-A
+  - Psy03-A
+  - Psy03-B
+  - Psy03-D
+  source_urls:
+  - https://enter.grok.me/browse/Psy01-A
+  - https://enter.grok.me/browse/Psy03-A
+  - https://enter.grok.me/browse/Psy03-B
+  - https://enter.grok.me/browse/Psy03-D
+  source_verification_level: CATALOGUE_METADATA_INSPECTED
+  separation_rules:
+  - SEP-031
+  - SEP-119
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-25
+  algorithm_id: ALG-CP-TENSOR-1
+  target_module: entermol.safety.cp_tensor_rank
+  source_sheets:
+  - Math04-A
+  - Oai379-A
+  - Oai379-E
+  source_urls:
+  - https://enter.grok.me/browse/Math04-A
+  - https://enter.grok.me/browse/Oai379-A
+  - https://enter.grok.me/browse/Oai379-E
+  source_verification_level: INDEPENDENTLY_DERIVED
+  separation_rules:
+  - SEP-062
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-26
+  algorithm_id: ALG-TRACE-SYNTH-1
+  target_module: entermol.calculus.four_diagnostic_synthesis
+  source_sheets:
+  - Em07-Em13-Unified-Synthesis
+  - Math00-B
+  - I-C
+  - Enter-Lean-Export-Verifier-0
+  source_urls:
+  - https://enter.grok.me/browse/Em07-Em13-Unified-Synthesis
+  - https://enter.grok.me/browse/Math00-B
+  - https://enter.grok.me/browse/I-C
+  - https://enter.grok.me/browse/Enter-Lean-Export-Verifier-0
+  source_verification_level: INDEPENDENTLY_DERIVED
+  separation_rules:
+  - SEP-100
+  - SEP-120
+  - SEP-136
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-27
+  algorithm_id: ALG-NRR-1
+  target_module: entermol.identifiability.noisy_recovery
+  source_sheets:
+  - Em07-B
+  source_urls:
+  - https://enter.grok.me/browse/Em07-B
+  source_verification_level: THEOREM_TEXT_INSPECTED
+  separation_rules:
+  - SEP-046
+  - SEP-121
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-28
+  algorithm_id: ALG-NPTO-1
+  target_module: entermol.identifiability.nuisance_projection
+  source_sheets:
+  - Em13-A
+  source_urls:
+  - https://enter.grok.me/browse/Em13-A
+  source_verification_level: THEOREM_TEXT_INSPECTED
+  separation_rules:
+  - SEP-107
+  - SEP-121
+  - SEP-123
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-29
+  algorithm_id: ALG-NIW-1
+  target_module: entermol.identifiability.witness_generator
+  source_sheets:
+  - Em07-A
+  - Math05-C
+  source_urls:
+  - https://enter.grok.me/browse/Em07-A
+  - https://enter.grok.me/browse/Math05-C
+  source_verification_level: INDEPENDENTLY_DERIVED
+  separation_rules:
+  - SEP-121
+  - SEP-122
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-30
+  algorithm_id: ALG-MSEC-1
+  target_module: entermol.evidence.minimum_supply
+  source_sheets:
+  - Res-Supply-A
+  - Coeff-Supply-A
+  - Gate0-Supply-A
+  source_urls:
+  - https://enter.grok.me/browse/Res-Supply-A
+  - https://enter.grok.me/browse/Coeff-Supply-A
+  - https://enter.grok.me/browse/Gate0-Supply-A
+  source_verification_level: INDEPENDENTLY_DERIVED
+  separation_rules:
+  - SEP-124
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-31
+  algorithm_id: ALG-BNF-1
+  target_module: entermol.identifiability.bias_noise_frontier
+  source_sheets:
+  - Em07-B
+  source_urls:
+  - https://enter.grok.me/browse/Em07-B
+  source_verification_level: THEOREM_TEXT_INSPECTED
+  separation_rules:
+  - SEP-121
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-32
+  algorithm_id: ALG-EMI-1
+  target_module: entermol.ensembles.moment_identification
+  source_sheets:
+  - Em09-B
+  - Math05-B
+  source_urls:
+  - https://enter.grok.me/browse/Em09-B
+  - https://enter.grok.me/browse/Math05-B
+  source_verification_level: INDEPENDENTLY_DERIVED
+  separation_rules:
+  - SEP-072
+  - SEP-127
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-33
+  algorithm_id: ALG-JEND-1
+  target_module: entermol.evidence.joint_nullspace
+  source_sheets:
+  - Fibre-Res-A
+  - Math05-B
+  - ST4b-Supply-A
+  source_urls:
+  - https://enter.grok.me/browse/Fibre-Res-A
+  - https://enter.grok.me/browse/Math05-B
+  - https://enter.grok.me/browse/ST4b-Supply-A
+  source_verification_level: INDEPENDENTLY_DERIVED
+  separation_rules:
+  - SEP-061
+  - SEP-125
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-34
+  algorithm_id: ALG-RDSS-1
+  target_module: entermol.calculus.resolution_stability
+  source_sheets:
+  - Em08-B
+  - Em11-B
+  source_urls:
+  - https://enter.grok.me/browse/Em08-B
+  - https://enter.grok.me/browse/Em11-B
+  source_verification_level: CATALOGUE_METADATA_INSPECTED
+  separation_rules:
+  - SEP-128
+  - SEP-129
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-35
+  algorithm_id: ALG-OPSR-1
+  target_module: entermol.calculus.observation_preserving_repair
+  source_sheets:
+  - XXIII-E
+  - Em09-A
+  source_urls:
+  - https://enter.grok.me/browse/XXIII-E
+  - https://enter.grok.me/browse/Em09-A
+  source_verification_level: INDEPENDENTLY_DERIVED
+  separation_rules:
+  - SEP-126
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-36
+  algorithm_id: ALG-WCA-1
+  target_module: entermol.calculus.workflow_confluence
+  source_sheets:
+  - X-Residual-B
+  source_urls:
+  - https://enter.grok.me/browse/X-Residual-B
+  source_verification_level: INDEPENDENTLY_DERIVED
+  separation_rules:
+  - SEP-079
+  - SEP-133
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-37
+  algorithm_id: ALG-TAWA-1
+  target_module: entermol.statistics.temporal_aliasing
+  source_sheets:
+  - Em10-A
+  - Em10-B
+  source_urls:
+  - https://enter.grok.me/browse/Em10-A
+  - https://enter.grok.me/browse/Em10-B
+  source_verification_level: CATALOGUE_METADATA_INSPECTED
+  separation_rules:
+  - SEP-134
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0
+- bridge_id: EMOL-GROK-38
+  algorithm_id: ALG-SCRF-1
+  target_module: entermol.evidence.claim_robustness
+  source_sheets:
+  - Math08-A
+  - Em07-B
+  source_urls:
+  - https://enter.grok.me/browse/Math08-A
+  - https://enter.grok.me/browse/Em07-B
+  source_verification_level: INDEPENDENTLY_DERIVED
+  separation_rules:
+  - SEP-128
+  transfer_status: ANALOGY_DECLARED
+  is_premise: false
+  independent_target_derivation_required: true
+  bar_increment: 0

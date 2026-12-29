@@ -424,4 +424,4 @@ def test_lambda6_contracts_and_api_endpoints() -> None:
 
     r_p6 = client.get("/api/v2/programme/lambda6")
     assert r_p6.status_code == 200
-    assert r_p6.json()["result"]["separation_rules_count"] == 100
+    assert r_p6.json()["result"]["separation_rules_count"] == 136

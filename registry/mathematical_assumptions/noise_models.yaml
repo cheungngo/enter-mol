@@ -1,0 +1,10 @@
+- id: ASSUMP-NOISE-BOUNDED-NORM
+  name: Deterministic Norm-Bounded Observation Perturbation
+  condition: '||e|| <= delta'
+  population_distributional_assumption: false
+  bar_increment: 0
+- id: ASSUMP-NOISE-EXCHANGEABLE-CONFORMAL
+  name: Finite-Sample Exchangeable Conformal Nonconformity Scores
+  feasibility_condition: ceil((n + 1) * (1 - alpha)) <= n
+  shift_validity: false
+  bar_increment: 0

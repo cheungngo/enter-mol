@@ -1,0 +1,12 @@
+- id: ASSUMP-REG-LIPSCHITZ-CONTINUUM
+  name: Externally Verified Lipschitz Grid-to-Continuum Extension
+  formula: sup_x |f(x)| <= max_{x_i in G} |f(x_i)| + L * h
+  requires_verified_lipschitz_constant: true
+  source_sheet: Em11-B
+  bar_increment: 0
+- id: ASSUMP-REG-DERIVATIVE-SEPARATION
+  name: Derivative-Order Separated Regularity Requirement
+  note: Uniform convergence in value does not control gradient or Hessian errors without
+    higher-order Sobolev/Holder bounds.
+  source_sheet: Em08-B
+  bar_increment: 0

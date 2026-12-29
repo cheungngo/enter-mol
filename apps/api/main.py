@@ -1,4 +1,4 @@
-"""EnterMol v0.9.0 (`ENTER-MOL-Λ6` · `EC-2026 · EMOL04–EMOL09`) FastAPI modular-monolith entrypoint with 12-mode Companion 4.0 shell."""
+"""EnterMol v1.0.0 (`ENTER-MOL-Λ7` · `EC-2026 · EMOL04–EMOL09`) FastAPI modular-monolith entrypoint with 12-mode Companion 4.0 shell."""
 from __future__ import annotations
 
 from fastapi import FastAPI
@@ -16,7 +16,7 @@ app = FastAPI(
     version=__version__,
     description=(
         "Dependency-Aware Molecular Evidence Calculus 2.0, SIE 2.0 Loss-Specific Identifiability, "
-        "Shift-Aware Calibration 2.0, TRACE Unified Inference, Enter Molecular Calculus (EMC-I..EMC-XII), 100 Executable Separation Rules, 36 Modules, and 21-Workspace Companion 5.0 API."
+        "Shift-Aware Calibration 2.0, TRACE Unified Inference, Enter Molecular Calculus (EMC-I..EMC-XII), 136 Executable Separation Rules, 51 Algorithms, 36 Modules, and 21-Workspace Companion 5.0 API."
     ),
 )
 
@@ -35,7 +35,7 @@ _COMPANION_SHELL_HTML = """<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>λ EnterMol v0.9.0 (ENTER-MOL-Λ6) — Molecular Research Companion 5.0 (21 Workspaces)</title>
+  <title>λ EnterMol v1.0.0 (ENTER-MOL-Λ7) — Molecular Research Companion 5.0 (21 Workspaces)</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <style>
     :root { --paper: #f3eee6; --raised: #faf7f2; --ink: #1c1917; --muted: #57534e; --rule: #d6cfc4; --accent: #7c2d12; }
@@ -56,8 +56,8 @@ _COMPANION_SHELL_HTML = """<!DOCTYPE html>
       <div class="brand">
         <div class="lambda">λ</div>
         <div>
-          <div style="font-size:1.2rem;font-weight:600">EnterMol Companion 5.0 · v0.9.0 (ENTER-MOL-Λ6 · EC-2026 · EMOL04–EMOL09)</div>
-          <div style="font-size:0.85rem;color:var(--muted)">12 Algorithms · 68 Executable Separation Rules · 12 Reasoning Modes · Claim Challenge · BAR_INCREMENT = 0</div>
+          <div style="font-size:1.2rem;font-weight:600">EnterMol Companion 5.0 · v1.0.0 (ENTER-MOL-Λ7 · EC-2026 · EMOL04–EMOL09)</div>
+          <div style="font-size:0.85rem;color:var(--muted)">51 Algorithms · 136 Executable Separation Rules · 12 Reasoning Modes · Claim Challenge · BAR_INCREMENT = 0</div>
         </div>
       </div>
     </div>

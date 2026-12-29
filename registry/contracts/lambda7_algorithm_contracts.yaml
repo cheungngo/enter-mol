@@ -1,0 +1,692 @@
+- id: CONTRACT-ALG-EPROC-1
+  schema: ENTER-MOL-ALGORITHM-CONTRACT/3.0
+  algorithm_id: ALG-EPROC-1
+  name: Ville-Freedman Anytime-Valid Sequential Martingale E-Process
+  target_module: entermol.statistics.eprocess
+  source_records:
+  - sheet_id: Math07-A
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  - sheet_id: Dual-Ledger-DM-Mind-A
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  - sheet_id: Dual-Ledger-Analogue-Metro-A
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  transfer:
+    status: ANALOGY_DECLARED
+    independent_derivation_required: true
+    bar_increment: 0
+  prohibited_outputs:
+  - population_generalization
+  - mechanistic_identification
+  - clinical_validation
+  - formal_lean_kernel_proof
+  numerical_policy:
+    dtype: float64
+    intermediate_rounding: false
+    reject_nonfinite_inputs: true
+  separation_rules:
+  - SEP-112
+  - SEP-135
+- id: CONTRACT-ALG-FHJF-1
+  schema: ENTER-MOL-ALGORITHM-CONTRACT/3.0
+  algorithm_id: ALG-FHJF-1
+  name: Frechet-Hoeffding & Kantorovich Coupling Joint Selectivity Envelope
+  target_module: entermol.identifiability.frechet_joint_fibre
+  source_records:
+  - sheet_id: Big-Obs-Fibre-A
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  - sheet_id: Fibre-Res-A
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  transfer:
+    status: ANALOGY_DECLARED
+    independent_derivation_required: true
+    bar_increment: 0
+  prohibited_outputs:
+  - population_generalization
+  - mechanistic_identification
+  - clinical_validation
+  - formal_lean_kernel_proof
+  numerical_policy:
+    dtype: float64
+    intermediate_rounding: false
+    reject_nonfinite_inputs: true
+  separation_rules:
+  - SEP-113
+- id: CONTRACT-ALG-GRAM-1
+  schema: ENTER-MOL-ALGORITHM-CONTRACT/3.0
+  algorithm_id: ALG-GRAM-1
+  name: Schoenberg Euclidean Gram Embeddability & Frame Gauge Auditor
+  target_module: entermol.chemspace.embeddability
+  source_records:
+  - sheet_id: Math06-B
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  - sheet_id: Em08-C
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  - sheet_id: Math06-A
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  transfer:
+    status: ANALOGY_DECLARED
+    independent_derivation_required: true
+    bar_increment: 0
+  prohibited_outputs:
+  - population_generalization
+  - mechanistic_identification
+  - clinical_validation
+  - formal_lean_kernel_proof
+  numerical_policy:
+    dtype: float64
+    intermediate_rounding: false
+    reject_nonfinite_inputs: true
+  separation_rules:
+  - SEP-114
+- id: CONTRACT-ALG-HANKEL-PK-1
+  schema: ENTER-MOL-ALGORITHM-CONTRACT/3.0
+  algorithm_id: ALG-HANKEL-PK-1
+  name: Multi-Mode Hankel Matrix-Pencil PK/SPR Kinetics & Perturbation Auditor
+  target_module: entermol.exposure.hankel_kinetics
+  source_records:
+  - sheet_id: Em08-A
+    verification_level: CATALOGUE_METADATA_INSPECTED
+    is_premise: false
+  transfer:
+    status: ANALOGY_DECLARED
+    independent_derivation_required: true
+    bar_increment: 0
+  prohibited_outputs:
+  - population_generalization
+  - mechanistic_identification
+  - clinical_validation
+  - formal_lean_kernel_proof
+  numerical_policy:
+    dtype: float64
+    intermediate_rounding: false
+    reject_nonfinite_inputs: true
+  separation_rules:
+  - SEP-115
+- id: CONTRACT-ALG-ABBA-1
+  schema: ENTER-MOL-ALGORITHM-CONTRACT/3.0
+  algorithm_id: ALG-ABBA-1
+  name: ABBA Quartet & Thue-Morse Octet Plate Drift Cancellation Metrology
+  target_module: entermol.assays.drift_cancellation
+  source_records:
+  - sheet_id: Dual-Ledger-DM-Mind-Obs-A
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  - sheet_id: Dual-Ledger-DM-Mind-Obs-B
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  - sheet_id: En01-C
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  transfer:
+    status: ANALOGY_DECLARED
+    independent_derivation_required: true
+    bar_increment: 0
+  prohibited_outputs:
+  - population_generalization
+  - mechanistic_identification
+  - clinical_validation
+  - formal_lean_kernel_proof
+  numerical_policy:
+    dtype: float64
+    intermediate_rounding: false
+    reject_nonfinite_inputs: true
+  separation_rules:
+  - SEP-116
+- id: CONTRACT-ALG-HOLONOMY-1
+  schema: ENTER-MOL-ALGORITHM-CONTRACT/3.0
+  algorithm_id: ALG-HOLONOMY-1
+  name: Closed-Loop Orthogonal Procrustes Holonomy & Dihedral Jump Auditor
+  target_module: entermol.structure.procrustes_holonomy
+  source_records:
+  - sheet_id: P2-Holonomy-ST-v2
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  - sheet_id: Em10-B
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  - sheet_id: Chrono-NoClock-A
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  transfer:
+    status: ANALOGY_DECLARED
+    independent_derivation_required: true
+    bar_increment: 0
+  prohibited_outputs:
+  - population_generalization
+  - mechanistic_identification
+  - clinical_validation
+  - formal_lean_kernel_proof
+  numerical_policy:
+    dtype: float64
+    intermediate_rounding: false
+    reject_nonfinite_inputs: true
+  separation_rules:
+  - SEP-117
+  - SEP-134
+- id: CONTRACT-ALG-POOL-LP-1
+  schema: ENTER-MOL-ALGORITHM-CONTRACT/3.0
+  algorithm_id: ALG-POOL-LP-1
+  name: Fractional-Cover LP & MILP Multiplexed Assay Pooling Designer
+  target_module: entermol.assays.compressed_pooling
+  source_records:
+  - sheet_id: Math01-C
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  - sheet_id: Math01-B
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  - sheet_id: Oai380-A
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  transfer:
+    status: ANALOGY_DECLARED
+    independent_derivation_required: true
+    bar_increment: 0
+  prohibited_outputs:
+  - population_generalization
+  - mechanistic_identification
+  - clinical_validation
+  - formal_lean_kernel_proof
+  numerical_policy:
+    dtype: float64
+    intermediate_rounding: false
+    reject_nonfinite_inputs: true
+  separation_rules:
+  - SEP-108
+- id: CONTRACT-ALG-GNN-CONE-1
+  schema: ENTER-MOL-ALGORITHM-CONTRACT/3.0
+  algorithm_id: ALG-GNN-CONE-1
+  name: MPNN Receptive-Field Light-Cone & Boolean Walsh Stability Auditor
+  target_module: entermol.identifiability.lightcone_depth
+  source_records:
+  - sheet_id: Math04-B
+    verification_level: CATALOGUE_METADATA_INSPECTED
+    is_premise: false
+  - sheet_id: Oai274-A
+    verification_level: CATALOGUE_METADATA_INSPECTED
+    is_premise: false
+  - sheet_id: Oai119-A
+    verification_level: CATALOGUE_METADATA_INSPECTED
+    is_premise: false
+  transfer:
+    status: ANALOGY_DECLARED
+    independent_derivation_required: true
+    bar_increment: 0
+  prohibited_outputs:
+  - population_generalization
+  - mechanistic_identification
+  - clinical_validation
+  - formal_lean_kernel_proof
+  numerical_policy:
+    dtype: float64
+    intermediate_rounding: false
+    reject_nonfinite_inputs: true
+  separation_rules:
+  - SEP-118
+- id: CONTRACT-ALG-DYADIC-SAR-1
+  schema: ENTER-MOL-ALGORITHM-CONTRACT/3.0
+  algorithm_id: ALG-DYADIC-SAR-1
+  name: Dyadic Multiscale Chemical-Space Smoothing Residue Auditor
+  target_module: entermol.chemspace.dyadic_smoothing
+  source_records:
+  - sheet_id: Em09-A
+    verification_level: CATALOGUE_METADATA_INSPECTED
+    is_premise: false
+  - sheet_id: Em09-C
+    verification_level: CATALOGUE_METADATA_INSPECTED
+    is_premise: false
+  - sheet_id: Dual-Ledger-Smoothing-Residue-A
+    verification_level: CATALOGUE_METADATA_INSPECTED
+    is_premise: false
+  - sheet_id: Math05-A
+    verification_level: CATALOGUE_METADATA_INSPECTED
+    is_premise: false
+  transfer:
+    status: ANALOGY_DECLARED
+    independent_derivation_required: true
+    bar_increment: 0
+  prohibited_outputs:
+  - population_generalization
+  - mechanistic_identification
+  - clinical_validation
+  - formal_lean_kernel_proof
+  numerical_policy:
+    dtype: float64
+    intermediate_rounding: false
+    reject_nonfinite_inputs: true
+  separation_rules:
+  - SEP-046
+- id: CONTRACT-ALG-POLYPHARM-1
+  schema: ENTER-MOL-ALGORITHM-CONTRACT/3.0
+  algorithm_id: ALG-POLYPHARM-1
+  name: Pathway Knockdown Fragility, SVD Rescue & Survival Grid Auditor
+  target_module: entermol.network.pruning_fragility
+  source_records:
+  - sheet_id: Psy01-A
+    verification_level: CATALOGUE_METADATA_INSPECTED
+    is_premise: false
+  - sheet_id: Psy03-A
+    verification_level: CATALOGUE_METADATA_INSPECTED
+    is_premise: false
+  - sheet_id: Psy03-B
+    verification_level: CATALOGUE_METADATA_INSPECTED
+    is_premise: false
+  - sheet_id: Psy03-D
+    verification_level: CATALOGUE_METADATA_INSPECTED
+    is_premise: false
+  transfer:
+    status: ANALOGY_DECLARED
+    independent_derivation_required: true
+    bar_increment: 0
+  prohibited_outputs:
+  - population_generalization
+  - mechanistic_identification
+  - clinical_validation
+  - formal_lean_kernel_proof
+  numerical_policy:
+    dtype: float64
+    intermediate_rounding: false
+    reject_nonfinite_inputs: true
+  separation_rules:
+  - SEP-031
+  - SEP-119
+- id: CONTRACT-ALG-CP-TENSOR-1
+  schema: ENTER-MOL-ALGORITHM-CONTRACT/3.0
+  algorithm_id: ALG-CP-TENSOR-1
+  name: Completely-Positive Tensor Rank & Negative Inner-Product Cancellation Auditor
+  target_module: entermol.safety.cp_tensor_rank
+  source_records:
+  - sheet_id: Math04-A
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  - sheet_id: Oai379-A
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  - sheet_id: Oai379-E
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  transfer:
+    status: ANALOGY_DECLARED
+    independent_derivation_required: true
+    bar_increment: 0
+  prohibited_outputs:
+  - population_generalization
+  - mechanistic_identification
+  - clinical_validation
+  - formal_lean_kernel_proof
+  numerical_policy:
+    dtype: float64
+    intermediate_rounding: false
+    reject_nonfinite_inputs: true
+  separation_rules:
+  - SEP-062
+- id: CONTRACT-ALG-TRACE-SYNTH-1
+  schema: ENTER-MOL-ALGORITHM-CONTRACT/3.0
+  algorithm_id: ALG-TRACE-SYNTH-1
+  name: Compositional Holder Synthesis, Three-Ledger Accounting & 8-Check Offline
+    Replay
+  target_module: entermol.calculus.four_diagnostic_synthesis
+  source_records:
+  - sheet_id: Em07-Em13-Unified-Synthesis
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  - sheet_id: Math00-B
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  - sheet_id: I-C
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  - sheet_id: Enter-Lean-Export-Verifier-0
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  transfer:
+    status: ANALOGY_DECLARED
+    independent_derivation_required: true
+    bar_increment: 0
+  prohibited_outputs:
+  - population_generalization
+  - mechanistic_identification
+  - clinical_validation
+  - formal_lean_kernel_proof
+  numerical_policy:
+    dtype: float64
+    intermediate_rounding: false
+    reject_nonfinite_inputs: true
+  separation_rules:
+  - SEP-100
+  - SEP-120
+  - SEP-136
+- id: CONTRACT-ALG-NRR-1
+  schema: ENTER-MOL-ALGORITHM-CONTRACT/3.0
+  algorithm_id: ALG-NRR-1
+  name: Exact Deterministic Minimax Noisy Scalar Recovery Radius
+  target_module: entermol.identifiability.noisy_recovery
+  source_records:
+  - sheet_id: Em07-B
+    verification_level: THEOREM_TEXT_INSPECTED
+    is_premise: false
+  transfer:
+    status: ANALOGY_DECLARED
+    independent_derivation_required: true
+    bar_increment: 0
+  prohibited_outputs:
+  - population_generalization
+  - mechanistic_identification
+  - clinical_validation
+  - formal_lean_kernel_proof
+  numerical_policy:
+    dtype: float64
+    intermediate_rounding: false
+    reject_nonfinite_inputs: true
+  separation_rules:
+  - SEP-046
+  - SEP-121
+- id: CONTRACT-ALG-NPTO-1
+  schema: ENTER-MOL-ALGORITHM-CONTRACT/3.0
+  algorithm_id: ALG-NPTO-1
+  name: Nuisance-Projected Target Observability
+  target_module: entermol.identifiability.nuisance_projection
+  source_records:
+  - sheet_id: Em13-A
+    verification_level: THEOREM_TEXT_INSPECTED
+    is_premise: false
+  transfer:
+    status: ANALOGY_DECLARED
+    independent_derivation_required: true
+    bar_increment: 0
+  prohibited_outputs:
+  - population_generalization
+  - mechanistic_identification
+  - clinical_validation
+  - formal_lean_kernel_proof
+  numerical_policy:
+    dtype: float64
+    intermediate_rounding: false
+    reject_nonfinite_inputs: true
+  separation_rules:
+  - SEP-107
+  - SEP-121
+  - SEP-123
+- id: CONTRACT-ALG-NIW-1
+  schema: ENTER-MOL-ALGORITHM-CONTRACT/3.0
+  algorithm_id: ALG-NIW-1
+  name: Constructive Non-Identifiability Witness Generator
+  target_module: entermol.identifiability.witness_generator
+  source_records:
+  - sheet_id: Em07-A
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  - sheet_id: Math05-C
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  transfer:
+    status: ANALOGY_DECLARED
+    independent_derivation_required: true
+    bar_increment: 0
+  prohibited_outputs:
+  - population_generalization
+  - mechanistic_identification
+  - clinical_validation
+  - formal_lean_kernel_proof
+  numerical_policy:
+    dtype: float64
+    intermediate_rounding: false
+    reject_nonfinite_inputs: true
+  separation_rules:
+  - SEP-121
+  - SEP-122
+- id: CONTRACT-ALG-MSEC-1
+  schema: ENTER-MOL-ALGORITHM-CONTRACT/3.0
+  algorithm_id: ALG-MSEC-1
+  name: Minimum Missing-Evidence Supply Certificate
+  target_module: entermol.evidence.minimum_supply
+  source_records:
+  - sheet_id: Res-Supply-A
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  - sheet_id: Coeff-Supply-A
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  - sheet_id: Gate0-Supply-A
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  transfer:
+    status: ANALOGY_DECLARED
+    independent_derivation_required: true
+    bar_increment: 0
+  prohibited_outputs:
+  - population_generalization
+  - mechanistic_identification
+  - clinical_validation
+  - formal_lean_kernel_proof
+  numerical_policy:
+    dtype: float64
+    intermediate_rounding: false
+    reject_nonfinite_inputs: true
+  separation_rules:
+  - SEP-124
+- id: CONTRACT-ALG-BNF-1
+  schema: ENTER-MOL-ALGORITHM-CONTRACT/3.0
+  algorithm_id: ALG-BNF-1
+  name: Approximate Linear Recovery Bias-Noise Frontier
+  target_module: entermol.identifiability.bias_noise_frontier
+  source_records:
+  - sheet_id: Em07-B
+    verification_level: THEOREM_TEXT_INSPECTED
+    is_premise: false
+  transfer:
+    status: ANALOGY_DECLARED
+    independent_derivation_required: true
+    bar_increment: 0
+  prohibited_outputs:
+  - population_generalization
+  - mechanistic_identification
+  - clinical_validation
+  - formal_lean_kernel_proof
+  numerical_policy:
+    dtype: float64
+    intermediate_rounding: false
+    reject_nonfinite_inputs: true
+  separation_rules:
+  - SEP-121
+- id: CONTRACT-ALG-EMI-1
+  schema: ENTER-MOL-ALGORITHM-CONTRACT/3.0
+  algorithm_id: ALG-EMI-1
+  name: Ensemble Moment LP Identification Engine
+  target_module: entermol.ensembles.moment_identification
+  source_records:
+  - sheet_id: Em09-B
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  - sheet_id: Math05-B
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  transfer:
+    status: ANALOGY_DECLARED
+    independent_derivation_required: true
+    bar_increment: 0
+  prohibited_outputs:
+  - population_generalization
+  - mechanistic_identification
+  - clinical_validation
+  - formal_lean_kernel_proof
+  numerical_policy:
+    dtype: float64
+    intermediate_rounding: false
+    reject_nonfinite_inputs: true
+  separation_rules:
+  - SEP-072
+  - SEP-127
+- id: CONTRACT-ALG-JEND-1
+  schema: ENTER-MOL-ALGORITHM-CONTRACT/3.0
+  algorithm_id: ALG-JEND-1
+  name: Joint Evidence Nullspace and Duplication Auditor
+  target_module: entermol.evidence.joint_nullspace
+  source_records:
+  - sheet_id: Fibre-Res-A
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  - sheet_id: Math05-B
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  - sheet_id: ST4b-Supply-A
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  transfer:
+    status: ANALOGY_DECLARED
+    independent_derivation_required: true
+    bar_increment: 0
+  prohibited_outputs:
+  - population_generalization
+  - mechanistic_identification
+  - clinical_validation
+  - formal_lean_kernel_proof
+  numerical_policy:
+    dtype: float64
+    intermediate_rounding: false
+    reject_nonfinite_inputs: true
+  separation_rules:
+  - SEP-061
+  - SEP-125
+- id: CONTRACT-ALG-RDSS-1
+  schema: ENTER-MOL-ALGORITHM-CONTRACT/3.0
+  algorithm_id: ALG-RDSS-1
+  name: Resolution-Dependent Value and Derivative Stability Auditor
+  target_module: entermol.calculus.resolution_stability
+  source_records:
+  - sheet_id: Em08-B
+    verification_level: CATALOGUE_METADATA_INSPECTED
+    is_premise: false
+  - sheet_id: Em11-B
+    verification_level: CATALOGUE_METADATA_INSPECTED
+    is_premise: false
+  transfer:
+    status: ANALOGY_DECLARED
+    independent_derivation_required: true
+    bar_increment: 0
+  prohibited_outputs:
+  - population_generalization
+  - mechanistic_identification
+  - clinical_validation
+  - formal_lean_kernel_proof
+  numerical_policy:
+    dtype: float64
+    intermediate_rounding: false
+    reject_nonfinite_inputs: true
+  separation_rules:
+  - SEP-128
+  - SEP-129
+- id: CONTRACT-ALG-OPSR-1
+  schema: ENTER-MOL-ALGORITHM-CONTRACT/3.0
+  algorithm_id: ALG-OPSR-1
+  name: Observation-Preserving Minimum-Norm Scientific Repair
+  target_module: entermol.calculus.observation_preserving_repair
+  source_records:
+  - sheet_id: XXIII-E
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  - sheet_id: Em09-A
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  transfer:
+    status: ANALOGY_DECLARED
+    independent_derivation_required: true
+    bar_increment: 0
+  prohibited_outputs:
+  - population_generalization
+  - mechanistic_identification
+  - clinical_validation
+  - formal_lean_kernel_proof
+  numerical_policy:
+    dtype: float64
+    intermediate_rounding: false
+    reject_nonfinite_inputs: true
+  separation_rules:
+  - SEP-126
+- id: CONTRACT-ALG-WCA-1
+  schema: ENTER-MOL-ALGORITHM-CONTRACT/3.0
+  algorithm_id: ALG-WCA-1
+  name: Multi-Stage Workflow Topological Confluence Auditor
+  target_module: entermol.calculus.workflow_confluence
+  source_records:
+  - sheet_id: X-Residual-B
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  transfer:
+    status: ANALOGY_DECLARED
+    independent_derivation_required: true
+    bar_increment: 0
+  prohibited_outputs:
+  - population_generalization
+  - mechanistic_identification
+  - clinical_validation
+  - formal_lean_kernel_proof
+  numerical_policy:
+    dtype: float64
+    intermediate_rounding: false
+    reject_nonfinite_inputs: true
+  separation_rules:
+  - SEP-079
+  - SEP-133
+- id: CONTRACT-ALG-TAWA-1
+  schema: ENTER-MOL-ALGORITHM-CONTRACT/3.0
+  algorithm_id: ALG-TAWA-1
+  name: Temporal Aliasing and Winding Ambiguity Auditor
+  target_module: entermol.statistics.temporal_aliasing
+  source_records:
+  - sheet_id: Em10-A
+    verification_level: CATALOGUE_METADATA_INSPECTED
+    is_premise: false
+  - sheet_id: Em10-B
+    verification_level: CATALOGUE_METADATA_INSPECTED
+    is_premise: false
+  transfer:
+    status: ANALOGY_DECLARED
+    independent_derivation_required: true
+    bar_increment: 0
+  prohibited_outputs:
+  - population_generalization
+  - mechanistic_identification
+  - clinical_validation
+  - formal_lean_kernel_proof
+  numerical_policy:
+    dtype: float64
+    intermediate_rounding: false
+    reject_nonfinite_inputs: true
+  separation_rules:
+  - SEP-134
+- id: CONTRACT-ALG-SCRF-1
+  schema: ENTER-MOL-ALGORITHM-CONTRACT/3.0
+  algorithm_id: ALG-SCRF-1
+  name: Scientific Claim Dual-Norm and Lipschitz Robustness Frontier
+  target_module: entermol.evidence.claim_robustness
+  source_records:
+  - sheet_id: Math08-A
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  - sheet_id: Em07-B
+    verification_level: INDEPENDENTLY_DERIVED
+    is_premise: false
+  transfer:
+    status: ANALOGY_DECLARED
+    independent_derivation_required: true
+    bar_increment: 0
+  prohibited_outputs:
+  - population_generalization
+  - mechanistic_identification
+  - clinical_validation
+  - formal_lean_kernel_proof
+  numerical_policy:
+    dtype: float64
+    intermediate_rounding: false
+    reject_nonfinite_inputs: true
+  separation_rules:
+  - SEP-128

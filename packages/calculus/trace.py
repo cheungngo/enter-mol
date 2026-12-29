@@ -1,14 +1,12 @@
-"""Section 4 & 11 — Contract-Checked Unified Scientific Inference Engine: TRACE 2.0 (`ENTER-MOL-Λ6`).
+"""Section 4, 11 & 14 — Contract-Checked Unified Scientific Inference Engine: TRACE 3.0 (`ENTER-MOL-Λ7`).
 
-Resolves all audited defects (`ALG-001`..`ALG-006`, `ALG-018`, `ALG-019`) and implements Λ6 contracts:
-- `ALG-001` (`SEP-081`): `load_trace_observations` raises `FileNotFoundError` on missing files; synthetic demos use `TRACE.demo()`.
-- `ALG-002` (`SEP-093`): `observed_coverage` and split flags default to `None` (`UNEVALUATED`); supports typed `CoverageEvidence`.
-- `ALG-003` & `ALG-004` (`SEP-082`, `SEP-083`, `SEP-094`): Host registration requires registry verification (never `bool(host)`),
-  `CONDITIONAL` compatibility requires `compatibility_conditions_verified=True`, and unperformed identity audits stay `UNEVALUATED`.
-- `ALG-005` & `ALG-018` (`SEP-084`, `SEP-085`): `exact_observations` excludes censored rows from point-valued fibres and raises
-  `EpistemicInvariantError` on missing `rep_key` (never inventing `K0`, `X0`, or `O0`).
-- `ALG-006`: `select_numeric_bound` and categorical classification dispatch match the requested `loss`.
-- `ALG-019` (`SEP-095`): Canonical SHA-256 `input_snapshot_digest` binds every stage and auto-invalidates stale caches on mutation.
+Preserves all Λ6 scientific-correctness invariants (`ALG-001`..`ALG-006`, `ALG-018`, `ALG-019`, `SEP-081`..`SEP-100`)
+and adds Λ7 upgrades (`UPG-01`, `UPG-16`, `UPG-24`):
+- Multi-ledger measurement accounting (`exact`, `interval`, `missing`, `incompatible`, `unresolved`) that keeps
+  `exact_observations` strictly censored-free (`SEP-084`) while wiring `audit_interval_fibres` (`ALG-CENS-2`)
+  onto eligible exact + censored/interval records.
+- Claim-specific `claim_verdicts` (`observed_sample_bound`, `interval_censored_bound`, `population_generalization`,
+  `structural_identifiability`, `numerical_stability`, `cross_host_transport`, `formal_proof`).
 """
 from __future__ import annotations
 
@@ -33,7 +31,9 @@ from entermol.calculus.quotient_lattice import (
     build_molecular_quotient_lattice,
 )
 from entermol.calculus.recovery import compute_recoverability_deficit
+from entermol.core.measurement import Observation, ObservationKind
 from entermol.core.schemas.lifted import EpistemicInvariantError
+from entermol.identifiability.interval_bounds import audit_interval_fibres
 from entermol.identifiability.loss_bounds import audit_categorical_fibres, audit_fibres
 
 
@@ -123,6 +123,8 @@ def exact_observations(
             continue
         if bool(row.get("censored", False)) or row.get("censor_direction") is not None:
             continue
+        if row.get("y_lower") is not None or row.get("y_upper") is not None:
+            continue
         key = row.get("rep_key")
         if key is None or (isinstance(key, str) and key.strip() == ""):
             raise EpistemicInvariantError(f"Missing representation key at row {index} (SEP-085).")
@@ -159,6 +161,83 @@ def exact_categorical_observations(
     if not selected:
         raise EpistemicInvariantError("No eligible exact categorical observations.")
     return selected
+
+
+def _extract_interval_ledger_records(
+    rows: list[dict[str, object]],
+    endpoint: str,
+    host: str,
+) -> tuple[list[tuple[object, Observation]], dict[str, int]]:
+    """Classify every numeric row into multi-ledger counts and construct Observation intervals (`UPG-01`, `UPG-16`)."""
+    records: list[tuple[object, Observation]] = []
+    counts = {
+        "exact": 0,
+        "interval_only": 0,
+        "missing": 0,
+        "incompatible": 0,
+        "unresolved": 0,
+    }
+    for index, row in enumerate(rows):
+        if bool(row.get("incompatible", False)):
+            counts["incompatible"] += 1
+            continue
+        key = row.get("rep_key")
+        y_val = row.get("y")
+        y_lo = row.get("y_lower")
+        y_hi = row.get("y_upper")
+        is_cens = bool(row.get("censored", False))
+        c_dir = row.get("censor_direction")
+
+        if y_val is None and y_lo is None and y_hi is None:
+            counts["missing"] += 1
+            continue
+
+        if key is None or (isinstance(key, str) and key.strip() == ""):
+            raise EpistemicInvariantError(f"Missing representation key at row {index} (SEP-085).")
+
+        if y_lo is not None or y_hi is not None:
+            lo_f = float(y_lo) if y_lo is not None else None  # type: ignore[arg-type]
+            hi_f = float(y_hi) if y_hi is not None else None  # type: ignore[arg-type]
+            if lo_f is not None and hi_f is not None:
+                kind = ObservationKind.EXACT if math.isclose(lo_f, hi_f, abs_tol=1e-15) else ObservationKind.INTERVAL
+            elif lo_f is not None:
+                kind = ObservationKind.RIGHT_CENSORED
+            else:
+                kind = ObservationKind.LEFT_CENSORED
+            records.append((key, Observation(kind, lo_f, hi_f, "declared_unit", endpoint, host, str(row.get("id", index)))))
+            if kind == ObservationKind.EXACT and not is_cens and c_dir is None:
+                counts["exact"] += 1
+            else:
+                counts["interval_only"] += 1
+            continue
+
+        if isinstance(y_val, bool):
+            counts["incompatible"] += 1
+            continue
+        try:
+            num = float(y_val)  # type: ignore[arg-type]
+        except (TypeError, ValueError):
+            counts["incompatible"] += 1
+            continue
+        if not math.isfinite(num):
+            raise EpistemicInvariantError(f"Non-finite measurement at row {index}.")
+
+        if not is_cens and c_dir is None:
+            records.append((key, Observation(ObservationKind.EXACT, num, num, "declared_unit", endpoint, host, str(row.get("id", index)))))
+            counts["exact"] += 1
+        else:
+            dir_norm = str(c_dir).strip().lower() if c_dir is not None else ""
+            if dir_norm in ("left", "<", "<=", "upper_bound"):
+                records.append((key, Observation(ObservationKind.LEFT_CENSORED, None, num, "declared_unit", endpoint, host, str(row.get("id", index)))))
+                counts["interval_only"] += 1
+            elif dir_norm in ("right", ">", ">=", "lower_bound"):
+                records.append((key, Observation(ObservationKind.RIGHT_CENSORED, num, None, "declared_unit", endpoint, host, str(row.get("id", index)))))
+                counts["interval_only"] += 1
+            else:
+                # Direction of censoring not supplied -> remains unresolved rather than guessed!
+                counts["unresolved"] += 1
+
+    return records, counts
 
 
 def select_numeric_bound(report: dict[str, object], loss: str) -> float:
@@ -216,12 +295,14 @@ class TraceProblem:
     host_registered: bool | None = None
     host_compatible: str = "CONDITIONAL"
     compatibility_conditions_verified: bool = False
+    host_bounds: tuple[float, float] | None = None
     data_origin: str = "USER_SUPPLIED"
     _cached_snapshot_digest: str = field(default="", init=False, repr=False)
     _identity_report: dict[str, object] = field(default_factory=dict, init=False, repr=False)
     _measurement_report: dict[str, object] = field(default_factory=dict, init=False, repr=False)
     _comparability_report: dict[str, object] = field(default_factory=dict, init=False, repr=False)
     _fibre_report: dict[str, object] = field(default_factory=dict, init=False, repr=False)
+    _interval_fibre_report: dict[str, object] = field(default_factory=dict, init=False, repr=False)
     _recovery_report: dict[str, object] = field(default_factory=dict, init=False, repr=False)
     _shift_report: dict[str, object] = field(default_factory=dict, init=False, repr=False)
     _calibration_report: dict[str, object] = field(default_factory=dict, init=False, repr=False)
@@ -253,29 +334,28 @@ class TraceProblem:
             if self.coverage_evidence is not None
             else None
         )
-        canonical = json.dumps(
-            {
-                "endpoint": self.endpoint,
-                "host": self.host,
-                "representation": self.representation,
-                "loss": self.loss,
-                "claim_id": self.claim_id,
-                "nominal_coverage": self.nominal_coverage,
-                "observed_coverage": self.observed_coverage,
-                "coverage_evidence": cov_payload,
-                "has_random_split": self.has_random_split,
-                "has_scaffold_split": self.has_scaffold_split,
-                "has_temporal_split": self.has_temporal_split,
-                "independently_replicated": self.independently_replicated,
-                "host_registered": self.host_registered,
-                "host_compatible": self.host_compatible,
-                "compatibility_conditions_verified": self.compatibility_conditions_verified,
-                "data_origin": self.data_origin,
-                "observations": self.observations,
-            },
-            sort_keys=True,
-            default=str,
-        )
+        payload_dict: dict[str, object] = {
+            "endpoint": self.endpoint,
+            "host": self.host,
+            "representation": self.representation,
+            "loss": self.loss,
+            "claim_id": self.claim_id,
+            "nominal_coverage": self.nominal_coverage,
+            "observed_coverage": self.observed_coverage,
+            "coverage_evidence": cov_payload,
+            "has_random_split": self.has_random_split,
+            "has_scaffold_split": self.has_scaffold_split,
+            "has_temporal_split": self.has_temporal_split,
+            "independently_replicated": self.independently_replicated,
+            "host_registered": self.host_registered,
+            "host_compatible": self.host_compatible,
+            "compatibility_conditions_verified": self.compatibility_conditions_verified,
+            "data_origin": self.data_origin,
+            "observations": self.observations,
+        }
+        if self.host_bounds is not None:
+            payload_dict["host_bounds"] = list(self.host_bounds)
+        canonical = json.dumps(payload_dict, sort_keys=True, default=str)
         return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
     def _ensure_fresh_snapshot(self) -> str:
@@ -289,6 +369,7 @@ class TraceProblem:
             self._measurement_report = {}
             self._comparability_report = {}
             self._fibre_report = {}
+            self._interval_fibre_report = {}
             self._recovery_report = {}
             self._shift_report = {}
             self._calibration_report = {}
@@ -296,7 +377,6 @@ class TraceProblem:
             self._premise_report = {}
             self._executed_stages = set()
             self._cached_snapshot_digest = live_digest
-            # Re-execute any previously explicitly invoked stages on the fresh snapshot so nothing goes stale
             if "identity" in stages_to_rerun:
                 self.audit_identity()
             if "measurement" in stages_to_rerun:
@@ -385,20 +465,66 @@ class TraceProblem:
         digest = self._ensure_fresh_snapshot()
         self._executed_stages.add("measurement")
         n_total = len(self.observations)
-        n_censored = sum(1 for r in self.observations if bool(r.get("censored", False)) or r.get("censor_direction") is not None)
-        n_missing = sum(1 for r in self.observations if r.get("y") is None)
-        n_exact = n_total - n_missing - sum(
-            1 for r in self.observations if r.get("y") is not None and (bool(r.get("censored", False)) or r.get("censor_direction") is not None)
+        n_incompatible = sum(1 for r in self.observations if bool(r.get("incompatible", False)))
+        n_censored = sum(
+            1
+            for r in self.observations
+            if not bool(r.get("incompatible", False))
+            and (
+                bool(r.get("censored", False))
+                or r.get("censor_direction") is not None
+                or r.get("y_lower") is not None
+                or r.get("y_upper") is not None
+            )
         )
+        n_missing = sum(
+            1
+            for r in self.observations
+            if not bool(r.get("incompatible", False))
+            and r.get("y") is None
+            and r.get("y_lower") is None
+            and r.get("y_upper") is None
+        )
+        n_exact = sum(
+            1
+            for r in self.observations
+            if not bool(r.get("incompatible", False))
+            and r.get("y") is not None
+            and not bool(r.get("censored", False))
+            and r.get("censor_direction") is None
+            and r.get("y_lower") is None
+            and r.get("y_upper") is None
+        )
+        n_unresolved = sum(
+            1
+            for r in self.observations
+            if not bool(r.get("incompatible", False))
+            and r.get("y") is not None
+            and bool(r.get("censored", False))
+            and r.get("censor_direction") is None
+            and r.get("y_lower") is None
+            and r.get("y_upper") is None
+        )
+        n_interval_eligible = n_exact + (n_censored - n_unresolved)
         self._measurement_report = {
             "endpoint": self.endpoint,
             "total_records": n_total,
             "eligible_exact_records": n_exact,
             "excluded_censored_records": n_censored,
             "excluded_missing_records": n_missing,
-            "complete_dataset_exact": (n_censored == 0 and n_missing == 0),
+            "incompatible_records": n_incompatible,
+            "unresolved_censored_direction_records": n_unresolved,
+            "eligible_interval_records": n_interval_eligible,
+            "complete_dataset_exact": (n_censored == 0 and n_missing == 0 and n_incompatible == 0),
             "censored_pooled_as_exact": False,
             "zero_imputation_performed": False,
+            "measurement_ledgers": {
+                "exact": {"eligible_records": n_exact, "sample_bound": None},
+                "interval": {"eligible_records": n_interval_eligible, "sample_bound": None},
+                "missing": {"records": n_missing},
+                "incompatible": {"records": n_incompatible},
+                "unresolved": {"records": n_unresolved},
+            },
             "input_snapshot_digest": digest,
         }
         return self
@@ -428,6 +554,7 @@ class TraceProblem:
             cert["selected_exact_bound"] = float(cert["empirical_01_error_lower_bound"])  # type: ignore[arg-type]
             cert["input_snapshot_digest"] = digest
             self._fibre_report = cert
+            self._interval_fibre_report = {}
         else:
             num_obs = exact_observations(self.observations)
             cert_n = dict(audit_fibres(num_obs))
@@ -435,6 +562,13 @@ class TraceProblem:
             cert_n["selected_exact_bound"] = select_numeric_bound(cert_n, self.loss)
             cert_n["input_snapshot_digest"] = digest
             self._fibre_report = cert_n
+
+            # Wire UPG-01 & UPG-16 interval/censored fibre audit alongside exact-only ledger!
+            iv_records, _ = _extract_interval_ledger_records(self.observations, self.endpoint, self.host)
+            if iv_records:
+                iv_cert = dict(audit_interval_fibres(iv_records, host_bounds=self.host_bounds))
+                iv_cert["input_snapshot_digest"] = digest
+                self._interval_fibre_report = iv_cert
         return self
 
     def estimate_recovery_bounds(self) -> TraceProblem:
@@ -452,7 +586,11 @@ class TraceProblem:
         eligible_rows = [
             r
             for r in self.observations
-            if r.get("y") is not None and not bool(r.get("censored", False)) and r.get("censor_direction") is None
+            if r.get("y") is not None
+            and not bool(r.get("censored", False))
+            and r.get("censor_direction") is None
+            and r.get("y_lower") is None
+            and r.get("y_upper") is None
         ]
         if len(eligible_rows) < 2:
             self._recovery_report = {
@@ -571,7 +709,6 @@ class TraceProblem:
         elif cal_status == "FAILED":
             cal_state = "contradicted"
         else:
-            # USER_REPORTED_WITHIN_TOLERANCE or UNEVALUATED cannot satisfy strict VERIFIED premise (SEP-093)!
             cal_state = "missing"
 
         temporal_state = "verified" if self.has_temporal_split is True else "missing"
@@ -607,7 +744,6 @@ class TraceProblem:
         # NOTE: audit_identity() is NOT silently fabricated if unperformed (`ALG-004`, `SEP-094`)!
         self.check_premises()
 
-        # Verify every populated stage report matches the live input snapshot digest (`ALG-019`, `SEP-095`)
         for stage_name, rep in (
             ("measurement", self._measurement_report),
             ("comparability", self._comparability_report),
@@ -621,6 +757,8 @@ class TraceProblem:
                 raise EpistemicInvariantError(f"Snapshot digest mismatch in TRACE stage {stage_name!r} (SEP-095).")
         if self._identity_report and self._identity_report.get("input_snapshot_digest") != digest:
             raise EpistemicInvariantError("Snapshot digest mismatch in TRACE stage 'identity' (SEP-095).")
+        if self._interval_fibre_report and self._interval_fibre_report.get("input_snapshot_digest") != digest:
+            raise EpistemicInvariantError("Snapshot digest mismatch in TRACE stage 'interval_fibres' (SEP-095).")
 
         is_cat = self.loss in ("classification_error", "zero_one_error")
         if is_cat:
@@ -644,8 +782,31 @@ class TraceProblem:
                 "n_observed": len(ys),
                 "n_excluded_censored": self._measurement_report["excluded_censored_records"],
                 "n_excluded_missing": self._measurement_report["excluded_missing_records"],
+                "manski_mean_lower_bound": self._interval_fibre_report.get("manski_mean_lower_bound"),
+                "manski_mean_upper_bound": self._interval_fibre_report.get("manski_mean_upper_bound"),
             }
             singleton_frac = float(self._fibre_report["singleton_fraction"])  # type: ignore[arg-type]
+
+        exact_bound_val = self._fibre_report.get("selected_exact_bound")
+        interval_bound_val = None
+        if self._interval_fibre_report:
+            if self.loss == "minimax_error":
+                interval_bound_val = self._interval_fibre_report.get("certified_minimax_absolute_bound")
+            elif self.loss == "rmse":
+                interval_bound_val = self._interval_fibre_report.get("certified_rmse_lower_bound")
+            else:
+                interval_bound_val = self._interval_fibre_report.get("certified_b2_squared_lower_bound")
+
+        measurement_out = copy.deepcopy(self._measurement_report)
+        ledgers = dict(measurement_out["measurement_ledgers"])  # type: ignore[arg-type]
+        ledgers["exact"] = {"eligible_records": measurement_out["eligible_exact_records"], "sample_bound": exact_bound_val}
+        ledgers["interval"] = {
+            "eligible_records": measurement_out["eligible_interval_records"],
+            "sample_bound": interval_bound_val,
+            "manski_mean_lower_bound": self._interval_fibre_report.get("manski_mean_lower_bound"),
+            "manski_mean_upper_bound": self._interval_fibre_report.get("manski_mean_upper_bound"),
+        }
+        measurement_out["measurement_ledgers"] = ledgers
 
         identity_status = str(self._identity_report.get("status", "UNEVALUATED"))
         identity_policy = str(self._identity_report.get("policy", "UNPERFORMED"))
@@ -654,12 +815,17 @@ class TraceProblem:
         strict_closed = bool(self._premise_report["closed"])
         is_demo = self.data_origin == "SYNTHETIC_FIXTURE"
 
-        # Construct Λ6 Established Results vs Open Obstructions
         established: list[str] = [
             f"Observed-sample {self.loss} fibre lower bound computed over {self._measurement_report['eligible_exact_records']} exact observations."
         ]
+        if self._interval_fibre_report and int(self._measurement_report["eligible_interval_records"]) > int(self._measurement_report["eligible_exact_records"]):  # type: ignore[arg-type]
+            established.append(
+                f"Interval/censoring-compatible fibre lower bound certified across {self._measurement_report['eligible_interval_records']} eligible observations."
+            )
         if self._recovery_report.get("nested_information_verified") is True:
             established.append("Exact nested squared-loss Pythagorean recoverability deficit verified.")
+        elif self._recovery_report.get("join_lattice_decomposition") is not None:
+            established.append("Join-lattice bidirectional non-nested risk decomposition verified.")
         if identity_status == "VERIFIED":
             established.append("Molecular Quotient Lattice (MQL) structure identity and cross-split disjointness verified.")
 
@@ -673,9 +839,11 @@ class TraceProblem:
         if identity_status != "VERIFIED":
             obstructions.append({"code": f"IDENTITY_{identity_status}", "rule": "SEP-094", "detail": f"Identity audit status is {identity_status!r}."})
         if int(self._measurement_report["excluded_censored_records"]) > 0:  # type: ignore[arg-type]
-            obstructions.append({"code": "CENSORED_RECORDS_EXCLUDED", "rule": "SEP-084", "detail": "Censored measurements were excluded from point-valued fibre bounds and require interval analysis."})
+            obstructions.append({"code": "CENSORED_RECORDS_EXCLUDED", "rule": "SEP-084", "detail": "Censored measurements were excluded from point-valued fibre bounds and routed to the separate interval ledger."})
+        if "UNBOUNDED_CENSORED_RAY" in (self._interval_fibre_report.get("obstructions") or []):  # type: ignore[operator]
+            obstructions.append({"code": "UNBOUNDED_CENSORED_RAY", "rule": "SEP-101", "detail": "One-sided censored rays lack registered host bounds [a, b]; distribution-free upper mean/variance bounds are unbounded."})
         if self._recovery_report.get("status") == "NON_NESTED_INFORMATION":
-            obstructions.append({"code": "NON_NESTED_REPRESENTATION", "rule": "SEP-086", "detail": "Representation partition does not refine fine state keys; recoverability deficit is undefined."})
+            obstructions.append({"code": "NON_NESTED_REPRESENTATION", "rule": "SEP-086", "detail": "Representation partition does not refine fine state keys; one-way recoverability deficit is undefined (join-lattice pair reported)."})
         cal_st = str(self._calibration_report.get("status", "UNEVALUATED"))
         if cal_st != "VERIFIED":
             obstructions.append({"code": f"CALIBRATION_{cal_st}", "rule": "SEP-093", "detail": f"Calibration status is {cal_st!r} (provenance: {self._calibration_report.get('provenance')})."})
@@ -696,9 +864,59 @@ class TraceProblem:
             sci_status = ScientificStatus.PARTIAL.value
             research_use = "EXPLORATORY"
 
+        # Claim-specific verdicts (`UPG-24`)
+        host_p_state = str(self._comparability_report["premise_state"])
+        claim_verdicts: dict[str, dict[str, str]] = {
+            "observed_sample_bound": {
+                "status": ScientificStatus.DEMONSTRATION_ONLY.value if is_demo else ScientificStatus.VERIFIED.value,
+            },
+            "interval_censored_bound": {
+                "status": (
+                    ScientificStatus.DEMONSTRATION_ONLY.value
+                    if is_demo
+                    else str(self._interval_fibre_report.get("scientific_status", ScientificStatus.UNEVALUATED.value))
+                ),
+            },
+            "population_generalization": {
+                "status": (
+                    ScientificStatus.DEMONSTRATION_ONLY.value
+                    if is_demo
+                    else (
+                        ScientificStatus.VERIFIED.value
+                        if (cal_st == "VERIFIED" and self.has_temporal_split is True and self.independently_replicated is True)
+                        else (ScientificStatus.CONTRADICTED.value if cal_st == "FAILED" else ScientificStatus.UNEVALUATED.value)
+                    )
+                ),
+            },
+            "structural_identifiability": {
+                "status": (
+                    ScientificStatus.DEMONSTRATION_ONLY.value
+                    if is_demo
+                    else (ScientificStatus.PARTIAL.value if singleton_frac < 1.0 else ScientificStatus.CONDITIONAL.value)
+                ),
+            },
+            "numerical_stability": {
+                "status": ScientificStatus.UNEVALUATED.value,
+            },
+            "cross_host_transport": {
+                "status": (
+                    ScientificStatus.DEMONSTRATION_ONLY.value
+                    if is_demo
+                    else (
+                        ScientificStatus.VERIFIED.value
+                        if host_p_state == "verified"
+                        else (ScientificStatus.INCOMPATIBLE.value if host_p_state == "incompatible" else ScientificStatus.UNEVALUATED.value)
+                    )
+                ),
+            },
+            "formal_proof": {
+                "status": ScientificStatus.UNEVALUATED.value,
+            },
+        }
+
         cert: dict[str, object] = {
             "schema": "enter-mol-trace/1.0",
-            "contract_version": "enter-mol-trace/2.0-lambda6",
+            "contract_version": "enter-mol-trace/3.0-lambda7",
             "contract_id": ALGORITHM_CONTRACTS["TRACE"].algorithm_id,
             "input_snapshot_digest": digest,
             "data_origin": self.data_origin,
@@ -708,7 +926,8 @@ class TraceProblem:
             "representation": self.representation,
             "loss": self.loss,
             "target_estimate_summary": y_hat_summary,
-            "measurement": self._measurement_report,
+            "measurement": measurement_out,
+            "measurement_ledgers": ledgers,
             "host": {
                 "host_id": self.host,
                 "registered": bool(self._comparability_report["registered"]),
@@ -721,9 +940,11 @@ class TraceProblem:
             },
             "identifiability": {
                 "selected_loss": self.loss,
-                "exact_bound": self._fibre_report.get("selected_exact_bound"),
+                "exact_bound": exact_bound_val,
+                "interval_ledger_bound": interval_bound_val,
                 "minimax_bound": self._fibre_report.get("empirical_minimax_absolute_bound"),
                 "recoverability_deficit": self._recovery_report.get("empirical_recoverability_deficit"),
+                "join_lattice_decomposition": self._recovery_report.get("join_lattice_decomposition"),
                 "empirical_risk_contrast": self._recovery_report.get("empirical_risk_contrast"),
                 "singleton_fraction": singleton_frac,
                 "population_guarantee": False,
@@ -749,8 +970,16 @@ class TraceProblem:
                 "unresolved_premises": unresolved_count,
                 "closure": self._premise_report,
             },
+            "claim_verdicts": claim_verdicts,
             "established_results": established,
             "open_obstructions": obstructions,
+            "governance": {
+                "transfer_status": "ANALOGY_DECLARED",
+                "is_premise": False,
+                "bar_increment": 0,
+                "formal_lean_kernel_compiled": False,
+                "host_c_created": False,
+            },
             "verdict": {
                 "data_origin": self.data_origin,
                 "research_use": research_use,
@@ -784,6 +1013,7 @@ class TRACE:
         host_registered: bool | None = None,
         host_compatible: str = "CONDITIONAL",
         compatibility_conditions_verified: bool = False,
+        host_bounds: tuple[float, float] | None = None,
     ) -> TraceProblem:
         obs_rows = load_trace_observations(observations)
         return TraceProblem(
@@ -803,6 +1033,7 @@ class TRACE:
             host_registered=host_registered,
             host_compatible=host_compatible,
             compatibility_conditions_verified=compatibility_conditions_verified,
+            host_bounds=host_bounds,
             data_origin="USER_SUPPLIED",
         )
 

@@ -1,18 +1,28 @@
-"""EMC-II / Section 4 — Molecular Quotient Lattice (MQL).
+"""EMC-II / Section 4 — Molecular Quotient Lattice (MQL 2.0, `ALG-MQL-2`, `UPG-12`, `X-Enter`).
 
-Constructs non-destructive equivalence partitions M / ~_p across multiple molecular
-identity policies (`exact`, `stereochemical`, `tautomer`, `parent`, `connectivity`, `representation`),
-verifies partial-order refinement Pi_i <= Pi_j without forcing a false total hierarchy,
-and quantifies policy-sensitive duplication, measurement conflicts, and cross-split leakage.
+Constructs non-destructive equivalence partitions M / ~_p across molecular identity policies,
+supports RDKit canonicalization when installed (explicitly reporting `canonicalization_backend`),
+maintains full IEEE-754 float64 precision (`SEP-088`), and implements the `X-Enter` positive
+gauge-orbit readout constancy test (`EMC01-A`).
 """
 from __future__ import annotations
 
 from collections import defaultdict
 from dataclasses import dataclass
+import math
 import re
+import numpy as np
 
 from entermol.core.schemas.lifted import EpistemicInvariantError
 from entermol.identifiability.multiscale import verify_partition_refinement
+
+try:
+    from rdkit import Chem  # type: ignore[import-not-found]
+
+    _HAS_RDKIT = True
+except Exception:
+    Chem = None
+    _HAS_RDKIT = False
 
 KNOWN_SALT_COUNTERIONS = frozenset(
     {
@@ -48,7 +58,6 @@ def _neutralize_simple_charges(smi: str) -> str:
 
 
 def _normalize_simple_tautomer(smi: str) -> str:
-    # Keto-enol / amide-imidol canonical proxy without collapsing distinct connectivity skeletons
     return smi.replace("C(=O)N", "C(O)=N").replace("c1[nH]cnc2", "c1nc[nH]c2")
 
 
@@ -61,10 +70,27 @@ def _extract_parent_component(smi: str) -> str:
     return _neutralize_simple_charges(_strip_isotopes(chosen))
 
 
-def compute_policy_key(raw_smiles: str, policy: str) -> str:
+def compute_policy_key(raw_smiles: str, policy: str, use_rdkit_if_available: bool = True) -> str:
     s = raw_smiles.strip()
     if not s:
         raise EpistemicInvariantError("Empty SMILES supplied to Molecular Quotient Lattice.")
+
+    if use_rdkit_if_available and _HAS_RDKIT and Chem is not None and policy in ("exact", "stereochemical", "parent", "connectivity"):
+        mol = Chem.MolFromSmiles(s)
+        if mol is not None:
+            if policy == "exact":
+                return str(Chem.MolToSmiles(mol, isomericSmiles=True, canonical=True))
+            for atom in mol.GetAtoms():
+                atom.SetIsotope(0)
+            if policy == "stereochemical":
+                return str(Chem.MolToSmiles(mol, isomericSmiles=True, canonical=True))
+            frags = Chem.GetMolFrags(mol, asMols=True)
+            parent_mol = max(frags, key=lambda m: m.GetNumHeavyAtoms()) if len(frags) > 1 else mol
+            if policy == "parent":
+                return str(Chem.MolToSmiles(parent_mol, isomericSmiles=True, canonical=True))
+            if policy == "connectivity":
+                return str(Chem.MolToSmiles(parent_mol, isomericSmiles=False, canonical=True))
+
     if policy == "exact":
         return s
     if policy == "stereochemical":
@@ -76,7 +102,6 @@ def compute_policy_key(raw_smiles: str, policy: str) -> str:
     if policy == "connectivity":
         return _normalize_simple_tautomer(_strip_stereo(_extract_parent_component(s)))
     if policy == "representation":
-        # Coarse 2D topological bag-of-heavy-elements + ring/branch signature
         conn = _normalize_simple_tautomer(_strip_stereo(_extract_parent_component(s)))
         atoms = sorted(re.findall(r"Cl|Br|[BCNOPSFIcnops]", conn))
         rings = len(re.findall(r"\d", conn))
@@ -118,12 +143,11 @@ def build_molecular_quotient_lattice(
         policy_summaries[pol] = {
             "unique_equivalence_classes": len(groups),
             "duplicate_record_count": dup_records,
-            "duplicate_fraction": round(dup_records / float(len(records)), 6),
+            "duplicate_fraction": dup_records / float(len(records)),
             "conflicting_measurement_classes": conflicting_classes,
             "cross_split_leakage_classes": cross_split_classes,
         }
 
-    # Partial-order edges Pi_fine <= Pi_coarse (preserving incomparable pairs!)
     refinement_edges: list[dict[str, object]] = []
     incomparable_pairs: list[tuple[str, str]] = []
     for i, p_a in enumerate(policies):
@@ -141,10 +165,59 @@ def build_molecular_quotient_lattice(
 
     return {
         "algorithm": "MQL",
+        "algorithm_id": "ALG-MQL-2",
         "emc_branch": "EMC-II",
+        "canonicalization_backend": "RDKIT_EXACT" if _HAS_RDKIT else "REGEX_PROXY_CONDITIONAL",
         "n_records": len(records),
         "policies": policy_summaries,
         "partial_order_refinements": refinement_edges,
         "incomparable_policy_pairs": [list(p) for p in incomparable_pairs],
         "destructive_merge_performed": False,
+    }
+
+
+def audit_gauge_orbit_readout_closure(
+    orbit_readouts_by_entity: dict[str, list[float]],
+    max_orbit_to_contrast_ratio: float = 0.10,
+) -> dict[str, object]:
+    """`X-Enter` Positive Gauge-Orbit Readout Constancy vs Between-Entity Contrast Test (`EMC01-A`).
+
+    Verifies two complementary requirements simultaneously:
+    1. Within-orbit constancy: max_g (max(orbit_g) - min(orbit_g)) is small across tautomer/conformer nuisance orbits.
+    2. Non-trivial between-orbit contrast: max_g mean(orbit_g) - min_g mean(orbit_g) > 0 (rejecting constant predictors!).
+    """
+    if len(orbit_readouts_by_entity) < 2:
+        raise EpistemicInvariantError("audit_gauge_orbit_readout_closure requires >= 2 distinct entities.")
+    if not math.isfinite(max_orbit_to_contrast_ratio) or max_orbit_to_contrast_ratio <= 0.0:
+        raise EpistemicInvariantError("max_orbit_to_contrast_ratio must be finite and > 0.")
+
+    orbit_spreads: dict[str, float] = {}
+    orbit_means: list[float] = []
+    for eid, vals in orbit_readouts_by_entity.items():
+        if not vals:
+            raise EpistemicInvariantError(f"Empty orbit readout list for entity {eid!r}.")
+        arr = np.asarray(vals, dtype=np.float64)
+        if not np.isfinite(arr).all():
+            raise EpistemicInvariantError(f"Non-finite orbit readout on entity {eid!r}.")
+        orbit_spreads[eid] = float(np.max(arr) - np.min(arr))
+        orbit_means.append(float(np.mean(arr)))
+
+    max_orbit_spread = max(orbit_spreads.values())
+    between_contrast = max(orbit_means) - min(orbit_means)
+    non_degenerate = between_contrast > 1e-12
+    ratio = (max_orbit_spread / between_contrast) if non_degenerate else math.inf
+    orbit_closed = non_degenerate and (ratio <= max_orbit_to_contrast_ratio)
+
+    return {
+        "algorithm_id": "ALG-MQL-2",
+        "source_sheet": "X-Enter",
+        "n_entities": len(orbit_readouts_by_entity),
+        "max_gauge_orbit_spread": max_orbit_spread,
+        "between_entity_contrast_spread": between_contrast,
+        "orbit_to_contrast_ratio": ratio if math.isfinite(ratio) else None,
+        "non_degenerate_contrast": non_degenerate,
+        "gauge_orbit_closure_verified": orbit_closed,
+        "per_entity_orbit_spread": orbit_spreads,
+        "transfer_status": "ANALOGY_DECLARED",
+        "bar_increment": 0,
     }

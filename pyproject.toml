@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "enter-mol"
-version = "0.9.0"
-description = "EnterMol (ENTER-MOL-Λ6 · EC-2026 · EMOL04–EMOL09) — Unified TRACE Scientific Inference Engine, Enter Molecular Calculus (EMC-I..EMC-XII), 36 Logical Modules (M01..M36), 100 Executable Separation Rules, and 21-Workspace Research Companion."
+version = "1.0.0"
+description = "EnterMol (ENTER-MOL-Λ7 · EC-2026 · EMOL04–EMOL09) — Unified TRACE 3.0 Scientific Inference Engine, Enter Molecular Calculus, Minimax Noisy Recovery & Evidence Sufficiency, 36 Logical Modules (M01..M36), 51 Registered Algorithms, 136 Executable Separation Rules, and 21-Workspace Research Companion."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
@@ -171,6 +171,7 @@ packages = [
   "entermol.therapeutics.selectivity",
   "entermol.translation",
   "entermol.transport",
+  "entermol.verification",
   "entermol.visualization",
   "entermol.visualization.charts",
   "entermol.visualization.graphs",

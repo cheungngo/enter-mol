@@ -1,4 +1,4 @@
-"""Central `ScientificRegistry` v0.9.0 (`ENTER-MOL-Λ6` · `EC-2026 · EMOL04–EMOL09`) loading and cross-validating all YAML records in `registry/`."""
+"""Central `ScientificRegistry` v1.0.0 (`ENTER-MOL-Λ7` · `EC-2026 · EMOL04–EMOL09 · Λ7`) loading and cross-validating all YAML records in `registry/`."""
 from __future__ import annotations
 
 import os
@@ -38,7 +38,7 @@ def _default_registry_dir() -> Path:
 
 
 class ScientificRegistry:
-    """Versioned Scientific Evidence Registry at the center of EnterMol v0.9.0 (`ENTER-MOL-Λ6`)."""
+    """Versioned Scientific Evidence Registry at the center of EnterMol v1.0.0 (`ENTER-MOL-Λ7`)."""
 
     def __init__(
         self,
@@ -74,6 +74,10 @@ class ScientificRegistry:
         resolution_ladder_v1: dict[str, dict[str, object]] | None = None,
         resolution_ladder_v2: dict[str, dict[str, object]] | None = None,
         representation_compatibility: dict[str, dict[str, object]] | None = None,
+        grok_crosswalk: dict[str, dict[str, object]] | None = None,
+        grok_crosswalk_locks: dict[str, object] | None = None,
+        lambda7_contracts: dict[str, dict[str, object]] | None = None,
+        mathematical_assumptions: dict[str, dict[str, object]] | None = None,
     ) -> None:
         self.models = models
         self.papers = papers
@@ -107,6 +111,10 @@ class ScientificRegistry:
         self.resolution_ladder_v1 = resolution_ladder_v1 or {}
         self.resolution_ladder_v2 = resolution_ladder_v2 or {}
         self.representation_compatibility = representation_compatibility or {}
+        self.grok_crosswalk = grok_crosswalk or {}
+        self.grok_crosswalk_locks = grok_crosswalk_locks or {}
+        self.lambda7_contracts = lambda7_contracts or {}
+        self.mathematical_assumptions = mathematical_assumptions or {}
 
     @classmethod
     def load(cls, registry_dir: Path | None = None) -> ScientificRegistry:
@@ -157,7 +165,9 @@ class ScientificRegistry:
         hypotheses: dict[str, HypothesisRecord] = _load_collection("hypotheses", HypothesisRecord)  # type: ignore[assignment]
         problems: dict[str, OpenProblemRecord] = _load_collection("problems", OpenProblemRecord)  # type: ignore[assignment]
         hosts: dict[str, ScientificHost] = _load_collection("hosts", ScientificHost)  # type: ignore[assignment]
-        bridges: dict[str, ConditionalBridgeContract] = _load_collection("bridges", ConditionalBridgeContract)  # type: ignore[assignment]
+        bridges: dict[str, ConditionalBridgeContract] = _load_collection(
+            "bridges", ConditionalBridgeContract, exclude_names={"grok_manuscript_crosswalk.yaml"}
+        )  # type: ignore[assignment]
         metrics: dict[str, MetricProfileRecord] = _load_collection("metrics", MetricProfileRecord)  # type: ignore[assignment]
         licenses: dict[str, LicensePolicyRecord] = _load_collection("licenses", LicensePolicyRecord)  # type: ignore[assignment]
 
@@ -208,6 +218,31 @@ class ScientificRegistry:
         resolution_ladder_v2 = _load_dict_collection("representations/resolution_ladder_v2.yaml")
         representation_compatibility = _load_dict_collection("representations/compatibility.yaml")
 
+        grok_crosswalk: dict[str, dict[str, object]] = {}
+        grok_crosswalk_locks: dict[str, object] = {}
+        cw_file = root / "bridges" / "grok_manuscript_crosswalk.yaml"
+        if cw_file.exists():
+            cw_raw = yaml.safe_load(cw_file.read_text(encoding="utf-8")) or {}
+            grok_crosswalk_locks = dict(cw_raw.get("standing_ledger_locks", {}))
+            for entry in cw_raw.get("entries", []):
+                bid = str(entry["bridge_id"])
+                if bid in grok_crosswalk:
+                    raise EpistemicInvariantError(f"Duplicate grok_crosswalk bridge_id {bid!r}.")
+                grok_crosswalk[bid] = dict(entry)
+
+        lambda7_contracts = _load_dict_collection("contracts/lambda7_algorithm_contracts.yaml")
+
+        mathematical_assumptions: dict[str, dict[str, object]] = {}
+        ma_dir = root / "mathematical_assumptions"
+        if ma_dir.exists():
+            for f in sorted(ma_dir.glob("*.yaml")):
+                items = yaml.safe_load(f.read_text(encoding="utf-8")) or []
+                for item in items:
+                    aid = str(item["id"])
+                    if aid in mathematical_assumptions:
+                        raise EpistemicInvariantError(f"Duplicate mathematical assumption ID {aid!r}.")
+                    mathematical_assumptions[aid] = dict(item)
+
         reg = cls(
             models=models,
             papers=papers,
@@ -241,6 +276,10 @@ class ScientificRegistry:
             resolution_ladder_v1=resolution_ladder_v1,
             resolution_ladder_v2=resolution_ladder_v2,
             representation_compatibility=representation_compatibility,
+            grok_crosswalk=grok_crosswalk,
+            grok_crosswalk_locks=grok_crosswalk_locks,
+            lambda7_contracts=lambda7_contracts,
+            mathematical_assumptions=mathematical_assumptions,
         )
         reg.verify_integrity()
         return reg
@@ -258,7 +297,7 @@ class ScientificRegistry:
         raise EpistemicInvariantError(f"Unregistered model identifier or slug: {id_or_slug!r}")
 
     def verify_integrity(self, strict: bool = False) -> dict[str, object]:
-        """Cross-check foreign keys, global ID uniqueness, 100 separation rules, executable EMC formulas, and standing ledger locks."""
+        """Cross-check foreign keys, global ID uniqueness, 136 separation rules, crosswalk governance locks, and executable EMC formulas."""
         global_ids: set[str] = set()
         for bucket_name, bucket in (
             ("models", self.models),
@@ -292,6 +331,9 @@ class ScientificRegistry:
             ("resolution_ladder_v1", self.resolution_ladder_v1),
             ("resolution_ladder_v2", self.resolution_ladder_v2),
             ("representation_compatibility", self.representation_compatibility),
+            ("grok_crosswalk", self.grok_crosswalk),
+            ("lambda7_contracts", self.lambda7_contracts),
+            ("mathematical_assumptions", self.mathematical_assumptions),
         ):
             for k in bucket:
                 if k in global_ids:
@@ -341,6 +383,28 @@ class ScientificRegistry:
             if suite.get("bar_increment") != 0:
                 raise EpistemicInvariantError(f"EMOL suite {suite_id} violated BAR_INCREMENT = 0.")
 
+        for aid, alg in self.algorithms.items():
+            if alg.get("bar_increment") != 0:
+                raise EpistemicInvariantError(f"Algorithm {aid} violated BAR_INCREMENT = 0.")
+
+        if self.grok_crosswalk_locks:
+            if (
+                self.grok_crosswalk_locks.get("bar_increment") != 0
+                or self.grok_crosswalk_locks.get("is_premise") is not False
+                or self.grok_crosswalk_locks.get("host_c_created") is not False
+                or self.grok_crosswalk_locks.get("transfer_status") != "ANALOGY_DECLARED"
+            ):
+                raise EpistemicInvariantError("grok_manuscript_crosswalk standing_ledger_locks violated.")
+
+        for cw_id, cw in self.grok_crosswalk.items():
+            if cw.get("bar_increment") != 0 or cw.get("is_premise") is not False or cw.get("transfer_status") != "ANALOGY_DECLARED":
+                raise EpistemicInvariantError(f"Grok crosswalk {cw_id} violated standing analogy/non-premise locks.")
+
+        for l7_id, l7 in self.lambda7_contracts.items():
+            transfer = dict(l7.get("transfer", {})) if isinstance(l7.get("transfer"), dict) else {}
+            if transfer.get("bar_increment") != 0 or transfer.get("status") != "ANALOGY_DECLARED":
+                raise EpistemicInvariantError(f"Lambda7 contract {l7_id} violated transfer locks.")
+
         exec_formulas_check = verify_all_executable_formulas(self.equations)
         alg_contracts_check = verify_algorithm_contracts()
 
@@ -353,9 +417,9 @@ class ScientificRegistry:
 
         return {
             "verified": True,
-            "version": "0.9.0",
-            "release_codename": "ENTER-MOL-Λ6",
-            "programme_id": "EC-2026 · EMOL04–EMOL09",
+            "version": "1.0.0",
+            "release_codename": "ENTER-MOL-Λ7",
+            "programme_id": "EC-2026 · EMOL04–EMOL09 · Λ7",
             "separation_rules_enforced": len(SEPARATION_RULES),
             "logical_modules_registered": len(LOGICAL_MODULE_REGISTRY),
             "executable_formulas_verified": exec_formulas_check["executable_count"],
@@ -393,6 +457,9 @@ class ScientificRegistry:
                 "resolution_ladder_v1": len(self.resolution_ladder_v1),
                 "resolution_ladder_v2": len(self.resolution_ladder_v2),
                 "representation_compatibility": len(self.representation_compatibility),
+                "grok_crosswalk": len(self.grok_crosswalk),
+                "lambda7_contracts": len(self.lambda7_contracts),
+                "mathematical_assumptions": len(self.mathematical_assumptions),
             },
             "automatic_contradiction_resolution": False,
             "bar_increment_lock": 0,

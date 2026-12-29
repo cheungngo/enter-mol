@@ -1,8 +1,11 @@
-"""Molecular Evidence Calculus 2.0 (MEC 2.0): 68 separation rules, EMOL03_R2 reconciliation,
-host compatibility, 15-relation dependency graphs, matrix n_eff, minimal-premise extraction,
-verdict engine (E0..E7), information-value VOI_c, conditional bridges, and open problem ledgers."""
+"""Molecular Evidence Calculus (`ENTER-MOL-Λ7`): 136 separation rules (`SEP-001`..`SEP-136`),
+minimum missing-evidence supply (`ALG-MSEC-1`), joint evidence nullspace & duplication (`ALG-JEND-1`),
+claim robustness frontier (`ALG-SCRF-1`), Schur-complement Fisher experimental design (`ALG-VOI-2`),
+EMOL03_R2 reconciliation, host compatibility, 15-relation dependency graphs, matrix n_eff,
+minimal-premise extraction, verdict engine (E0..E7), conditional bridges, and open problem ledgers."""
 
 from entermol.evidence.bridge_contracts import BridgeEvaluationReport, evaluate_bridge
+from entermol.evidence.claim_robustness import compute_claim_robustness_frontier
 from entermol.evidence.claims.separation import (
     SEPARATION_RULES,
     SEPARATION_RULES_BY_ID,
@@ -29,11 +32,15 @@ from entermol.evidence.host_compatibility import (
 )
 from entermol.evidence.information_value import (
     CandidateEvidenceSource,
+    design_nuisance_projected_fisher_experiments,
+    projected_schur_fisher_matrix,
     rank_evidence_acquisition_candidates,
 )
+from entermol.evidence.joint_nullspace import audit_joint_evidence_nullspace
 from entermol.evidence.lineage.graph import PremiseClosureEngine
 from entermol.evidence.lineage_graph import DependencyRelation, ProvenanceDependencyEdge
 from entermol.evidence.minimal_premises import extract_minimal_premises
+from entermol.evidence.minimum_supply import compute_minimum_missing_evidence_certificate
 from entermol.evidence.verdict_engine import EvidenceLadderLevel, evaluate_statistical_verdict
 from entermol.evidence.verification.problem_ledger import (
     MilestoneSpec,
@@ -67,14 +74,19 @@ __all__ = [
     "SeparationRuleEngine",
     "SeparationViolation",
     "SuppliedReportAssessment",
+    "audit_joint_evidence_nullspace",
     "audit_study_evidence_multiplication",
+    "compute_claim_robustness_frontier",
     "compute_correlated_effective_evidence",
+    "compute_minimum_missing_evidence_certificate",
+    "design_nuisance_projected_fisher_experiments",
     "evaluate_bridge",
     "evaluate_pilot_formula",
     "evaluate_statistical_verdict",
     "evaluate_witness_vs_reconstruction",
     "extract_minimal_premises",
     "problem_progress",
+    "projected_schur_fisher_matrix",
     "rank_evidence_acquisition_candidates",
     "summarize_emol03_r2_reconciliation",
 ]

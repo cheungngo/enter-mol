@@ -848,8 +848,8 @@ def v2_programme_lambda5() -> dict[str, object]:
     return build_api_v2_envelope(
         result={
             "programme_id": "EC-2026 · EMOL04–EMOL09",
-            "release_codename": "ENTER-MOL-Λ6",
-            "version": "0.9.0",
+            "release_codename": "ENTER-MOL-Λ7",
+            "version": "1.0.0",
             "suites": list(reg.emol_suites.values()),
             "algorithms": list(reg.algorithms.values()),
             "manuscripts_count": len(reg.emc_manuscripts),
@@ -1069,8 +1069,8 @@ def v2_programme_lambda6() -> dict[str, object]:
     return build_api_v2_envelope(
         result={
             "programme_id": "EC-2026 · EMOL04–EMOL09",
-            "release_codename": "ENTER-MOL-Λ6",
-            "version": "0.9.0",
+            "release_codename": "ENTER-MOL-Λ7",
+            "version": "1.0.0",
             "suites": list(reg.emol_suites.values()),
             "algorithm_contracts_count": len(reg.algorithm_contracts),
             "separation_rules_count": len(reg.separation_rules_catalog),
@@ -1112,4 +1112,146 @@ def v2_representation_ladders() -> dict[str, object]:
         },
         status="VERSIONED_LADDERS_LOADED",
         applicable_rules=["SEP-087", "SEP-097"],
+    )
+
+
+class NoisyRecoveryRequest(BaseModel):
+    observations: list[list[float]] = [[0.0], [0.1], [1.0]]
+    targets: list[float] = [2.0, 5.0, 8.0]
+    noise_radius: float = 0.05
+    observation_norm: str = "l2"
+
+
+class NuisanceProjectionRequest(BaseModel):
+    target_operator: list[list[float]] = [[1.0, 0.0], [0.0, 1.0], [1.0, 1.0]]
+    nuisance_operator: list[list[float]] = [[0.0], [1.0], [1.0]]
+    noise_radius: float = 0.05
+
+
+class NonIdentifiabilityWitnessRequest(BaseModel):
+    observation_operator: list[list[float]] = [[1.0, 1.0]]
+    target_operator: list[float] = [1.0, -1.0]
+    step_scale: float = 1.0
+
+
+class MinimumSupplyRequest(BaseModel):
+    target_values: list[float] = [1.0, 2.0, 3.0]
+    candidate_evidence_observations: dict[str, list[list[float]]] = {
+        "ASSAY_E1": [[0.0], [0.0], [1.0]],
+        "ASSAY_E2": [[0.0], [1.0], [1.0]],
+    }
+    candidate_costs: dict[str, float] | None = None
+
+
+class CertificateReplayRequest(BaseModel):
+    certificate: dict[str, object] | None = None
+
+
+@router.get("/programme/lambda7")
+def v2_programme_lambda7() -> dict[str, object]:
+    reg = get_registry()
+    return build_api_v2_envelope(
+        result={
+            "programme_id": "EC-2026 · EMOL04–EMOL09 · Λ7",
+            "release_codename": "ENTER-MOL-Λ7",
+            "version": "1.0.0",
+            "algorithms_count": len(reg.algorithms),
+            "separation_rules_count": len(reg.separation_rules_catalog),
+            "grok_crosswalk_count": len(reg.grok_crosswalk),
+            "lambda7_contracts_count": len(reg.lambda7_contracts),
+            "mathematical_assumptions_count": len(reg.mathematical_assumptions),
+            "manuscripts_count": len(reg.emc_manuscripts),
+            "workspaces_count": len(COMPANION_21_WORKSPACES),
+        },
+        status="REGISTERED_PROGRAMME",
+        applicable_rules=["SEP-100", "SEP-120", "SEP-121", "SEP-136"],
+    )
+
+
+@router.get("/crosswalk/grok")
+def v2_grok_crosswalk() -> dict[str, object]:
+    reg = get_registry()
+    return build_api_v2_envelope(
+        result={
+            "schema": "ENTER-MOL-GROK-CROSSWALK/1.0",
+            "standing_ledger_locks": reg.grok_crosswalk_locks,
+            "entries": list(reg.grok_crosswalk.values()),
+            "count": len(reg.grok_crosswalk),
+        },
+        status="GROK_CROSSWALK_LOADED",
+        applicable_rules=["SEP-040", "SEP-124", "SEP-136"],
+    )
+
+
+@router.post("/identifiability/noisy-recovery")
+def v2_noisy_recovery(req: NoisyRecoveryRequest) -> dict[str, object]:
+    from entermol.identifiability.noisy_recovery import audit_noisy_scalar_recovery
+
+    return build_api_v2_envelope(
+        result=audit_noisy_scalar_recovery(
+            observations=req.observations,
+            targets=req.targets,
+            noise_radius=req.noise_radius,
+            observation_norm=req.observation_norm,
+        ),
+        status="NOISY_RECOVERY_EVALUATED",
+        applicable_rules=["SEP-046", "SEP-121"],
+    )
+
+
+@router.post("/identifiability/nuisance-projection")
+def v2_nuisance_projection(req: NuisanceProjectionRequest) -> dict[str, object]:
+    from entermol.identifiability.nuisance_projection import audit_nuisance_observability
+
+    return build_api_v2_envelope(
+        result=audit_nuisance_observability(
+            target_operator=req.target_operator,
+            nuisance_operator=req.nuisance_operator,
+            noise_radius=req.noise_radius,
+        ),
+        status="NUISANCE_PROJECTION_EVALUATED",
+        applicable_rules=["SEP-107", "SEP-121", "SEP-123"],
+    )
+
+
+@router.post("/identifiability/witness")
+def v2_nonidentifiability_witness(req: NonIdentifiabilityWitnessRequest) -> dict[str, object]:
+    from entermol.identifiability.witness_generator import generate_nonidentifiability_witness_pair
+
+    return build_api_v2_envelope(
+        result=generate_nonidentifiability_witness_pair(
+            observation_operator=req.observation_operator,
+            target_operator=req.target_operator,
+            step_scale=req.step_scale,
+        ),
+        status="WITNESS_EVALUATED",
+        applicable_rules=["SEP-121", "SEP-122"],
+    )
+
+
+@router.post("/evidence/minimum-supply")
+def v2_minimum_supply(req: MinimumSupplyRequest) -> dict[str, object]:
+    from entermol.evidence.minimum_supply import compute_minimum_missing_evidence_certificate
+
+    return build_api_v2_envelope(
+        result=compute_minimum_missing_evidence_certificate(
+            target_values=req.target_values,
+            candidate_evidence_observations=req.candidate_evidence_observations,
+            candidate_costs=req.candidate_costs,
+        ),
+        status="MINIMUM_SUPPLY_EVALUATED",
+        applicable_rules=["SEP-124"],
+    )
+
+
+@router.post("/verification/replay-certificate")
+def v2_replay_certificate(req: CertificateReplayRequest) -> dict[str, object]:
+    from entermol.calculus.trace import TRACE
+    from entermol.verification.certificate_replay import verify_trace_certificate_offline
+
+    cert_payload = req.certificate if req.certificate is not None else TRACE.demo().certificate().to_dict()
+    return build_api_v2_envelope(
+        result=verify_trace_certificate_offline(cert_payload),
+        status="CERTIFICATE_REPLAY_EVALUATED",
+        applicable_rules=["SEP-100", "SEP-120", "SEP-136"],
     )
